@@ -34,11 +34,11 @@
       line-height: 1.6;
     }
     .container { max-width: 1040px; margin: auto; padding: 20px; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
     .btn-nav {
       display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); text-decoration: none;
       font-weight: 800; font-size: 13.5px; background: #fff; padding: 8px 16px; border-radius: 999px;
-      border: 1.5px solid var(--line);
+      border: 1.5px solid var(--line); cursor: pointer;
     }
 
     .hero {
@@ -79,11 +79,15 @@
     }
     .tutor-card-icon { width: 48px; height: 48px; border-radius: 14px; background: var(--green-soft); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 12px; }
     .tutor-card h3 { margin: 0 0 6px; color: var(--green-dark); font-size: 18px; }
-    .tutor-card p { margin: 0 0 16px; color: var(--muted); font-size: 13px; flex-grow: 1; }
+    .tutor-card p { margin: 0 0 14px; color: var(--muted); font-size: 13px; flex-grow: 1; }
+    .card-actions { display: flex; flex-direction: column; gap: 8px; }
 
     .btn-action {
       display: block; text-align: center; background: var(--green); color: #fff; border: 0;
-      padding: 12px; border-radius: 14px; font-weight: 800; font-size: 14px; text-decoration: none; cursor: pointer;
+      padding: 11px 12px; border-radius: 14px; font-weight: 800; font-size: 13.5px; text-decoration: none; cursor: pointer;
+    }
+    .btn-action.secondary {
+      background: #fff; color: var(--green-dark); border: 1.5px solid var(--line); padding: 9px 12px; font-size: 12.5px;
     }
     .btn-action.orange { background: var(--orange); }
     .btn-action.purple { background: var(--purple); }
@@ -161,7 +165,10 @@
   <div class="container">
     <div class="top-bar">
       <a href="index.html" class="btn-nav">← Beranda Website</a>
-      <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Bantuan WA</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
+        <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Bantuan WA</a>
+      </div>
     </div>
 
     <div class="hero">
@@ -227,7 +234,9 @@
             <h3 style="color:#9f1239;">RPP Hari Ini &amp; Radar Red Flag</h3>
             <p>Cek RPP Sentra (07.15–11.00), Bank 40 minggu (Bayi–TK B &amp; Daycare SD), peringatan dini PAUD, &amp; konseling.</p>
           </div>
-          <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka Radar &amp; RPP →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka Radar &amp; RPP →</button>
+          </div>
         </div>
 
         <!-- 1. KARTU EKSEKUTIF YAYASAN -->
@@ -237,7 +246,9 @@
             <h3 style="color:#fcd34d;">Neraca & Cash-Out Yayasan</h3>
             <p style="color:#cbd5e1;">Eksklusif Yayasan: Input pengeluaran (Cash-Out), Buku Kas Terpadu, Grafik Arus Kas 1 Tahun, & Neraca Rekening.</p>
           </div>
-          <a href="yayasan-keuangan.html" class="btn-action" style="background:#d97706; color:#fff;">Buka Ruang Yayasan →</a>
+          <div class="card-actions">
+            <a href="yayasan-keuangan.html" class="btn-action" style="background:#d97706; color:#fff;">Buka Ruang Yayasan →</a>
+          </div>
         </div>
 
         <!-- 2. KARTU KEUANGAN SANTRI -->
@@ -247,7 +258,9 @@
             <h3>Pemasukan Santri (Cash-In)</h3>
             <p>Khusus Staff Keuangan & Yayasan: Pencatatan Uang Pendaftaran, SPP, Sarpras, Kegiatan 1 Tahun, & Kwitansi WA.</p>
           </div>
-          <a href="keuangan.html" class="btn-action" style="background:#0f172a;">Buka Modul Pemasukan →</a>
+          <div class="card-actions">
+            <a href="keuangan.html" class="btn-action" style="background:#0f172a;">Buka Modul Pemasukan →</a>
+          </div>
         </div>
 
         <!-- 3. CCTV -->
@@ -257,7 +270,9 @@
             <h3 style="color:#0369a1;">Pantauan CCTV Unit</h3>
             <p id="descCctvUnit">Akses kamera ruang belajar sesuai unit penempatan Anda (24 jam khusus Pimpinan/Yayasan).</p>
           </div>
-          <button type="button" onclick="bukaModalCCTV()" class="btn-action" style="background:#0284c7;">Buka Layar CCTV →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalCCTV()" class="btn-action" style="background:#0284c7;">Buka Layar CCTV →</button>
+          </div>
         </div>
 
         <!-- 4. BUKU PENGHUBUNG DAYCARE & PAUD -->
@@ -267,7 +282,22 @@
             <h3 style="color:#92400e;">Buku Penghubung Daycare & PAUD</h3>
             <p>Input cepat (60 detik) laporan harian makan, tidur, BAK/BAB, stimulasi adab/belajar, & mood anak untuk orang tua.</p>
           </div>
-          <button type="button" onclick="bukaModalBukuPenghubung()" class="btn-action" style="background:#d97706;">Buka Buku Penghubung →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalBukuPenghubung()" class="btn-action" style="background:#d97706;">Buka Buku Penghubung →</button>
+            <a href="raport-paud-daycare.html" class="btn-action secondary">🖨️ Rapor PAUD Sentra &amp; Daycare Bayi</a>
+          </div>
+        </div>
+
+        <!-- 4B. RAPOR PAUD SENTRA & DAYCARE BAYI (KHUSUS TUTOR PAUD & DAYCARE) -->
+        <div class="tutor-card" id="cardRaporPaudDaycare" style="border: 2px solid #0d7a5f; background: #f0fdf4; display: none;">
+          <div>
+            <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📋</div>
+            <h3>Rapor Sentra &amp; Daycare Bayi</h3>
+            <p>Cetak &amp; terbitkan rapor predikat + narasi murni untuk Bayi, KP, PG, TK A, serta Psikotes Kesiapan SD (TK B).</p>
+          </div>
+          <div class="card-actions">
+            <a href="raport-paud-daycare.html" class="btn-action">Buka &amp; Print Rapor PAUD/Daycare →</a>
+          </div>
         </div>
 
         <!-- 5. ANALISA PAUD -->
@@ -277,7 +307,9 @@
             <h3 style="color:#6b21a8;">Analisa & Deteksi Dini PAUD</h3>
             <p>Dashboard Well-Being Index, peringatan dini hambatan emosi/makan, & draf narasi raport bulanan Daycare/PAUD.</p>
           </div>
-          <button type="button" onclick="bukaModalAnalisaPaud()" class="btn-action" style="background:#9333ea;">Buka Analisa Tumbuh Kembang →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalAnalisaPaud()" class="btn-action" style="background:#9333ea;">Buka Analisa Tumbuh Kembang →</button>
+          </div>
         </div>
 
         <!-- 6. TAHFIDZ & MENGAJI -->
@@ -287,7 +319,9 @@
             <h3>Tahfidz & Mengaji Al-Qur'an</h3>
             <p>Catat target bulanan, setoran hafalan, kemajuan Iqro/Tilawah, grafik pertumbuhan, & cetak raport mengaji santri.</p>
           </div>
-          <button type="button" onclick="bukaModalQuran()" class="btn-action emerald">Buka Buku Penghubung Qur'an →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalQuran()" class="btn-action emerald">Buka Buku Penghubung Qur'an →</button>
+          </div>
         </div>
 
         <!-- 7. SCAN ABSEN MAPEL -->
@@ -297,7 +331,9 @@
             <h3>Scan Absen, Jurnal & Tugas</h3>
             <p>Scan kartu santri per mapel, evaluasi karakter/adab, & berikan tugas rumah. Otomatis menyesuaikan jika anak memiliki target PPI.</p>
           </div>
-          <button type="button" onclick="bukaModalScanMapel()" class="btn-action">Mulai Presensi Kelas →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalScanMapel()" class="btn-action">Mulai Presensi Kelas →</button>
+          </div>
         </div>
 
         <!-- 7B. INPUT NILAI MAPEL -->
@@ -307,7 +343,9 @@
             <h3>Input Nilai Siswa (Mapel)</h3>
             <p>Masukkan nilai Formatif, Sumatif, UTS, atau UAS per mata pelajaran agar tampil di Portal Walisantri.</p>
           </div>
-          <button type="button" onclick="bukaModalInputNilai()" class="btn-action">+ Input Nilai Mapel →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalInputNilai()" class="btn-action">+ Input Nilai Mapel →</button>
+          </div>
         </div>
 
         <!-- 7C. INPUT & CETAK RAPORT DIGITAL 6 TEMPLATE -->
@@ -317,7 +355,10 @@
             <h3>Raport Digital (6 Template)</h3>
             <p>Input, terbitkan, & cetak rapor Daycare, PAUD, Paket A (1–3 & 4–6), Paket B (7–9), dan Paket C (10–12).</p>
           </div>
-          <button type="button" onclick="bukaModalRaportDigital6()" class="btn-action blue">Kelola Raport Digital →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalRaportDigital6()" class="btn-action blue">Kelola Raport Digital →</button>
+            <a href="raport-paud-daycare.html" class="btn-action secondary" id="linkRaporPaudDiKartu6" style="display:none;">🖨️ Cetak Rapor PAUD &amp; Daycare Bayi</a>
+          </div>
         </div>
 
         <!-- 7D. RAPOR STANDAR DINAS -->
@@ -327,7 +368,9 @@
             <h3>Rapor Standar Dinas</h3>
             <p>Cetak rapor A4 dengan logo lembaga, atur jarak print, ubah Kepala PKBM/Wali/Tutor dinamis, &amp; tarik nilai harian.</p>
           </div>
-          <a href="raport-dinas.html" class="btn-action">Buka Rapor Dinas →</a>
+          <div class="card-actions">
+            <a href="raport-dinas.html" class="btn-action">Buka Rapor Dinas →</a>
+          </div>
         </div>
 
         <!-- 8. ABSEN STATUS -->
@@ -337,7 +380,9 @@
             <h3>Absensi Tidak Masuk / Terlambat</h3>
             <p>Catat jika santri Sakit, Izin, Terlambat, atau Tanpa Keterangan agar terhitung otomatis di Buku Penghubung Orang Tua.</p>
           </div>
-          <button type="button" onclick="bukaModalAbsenStatus()" class="btn-action" style="background:#e11d48;">+ Input Sakit / Izin / Alpa</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalAbsenStatus()" class="btn-action" style="background:#e11d48;">+ Input Sakit / Izin / Alpa</button>
+          </div>
         </div>
 
         <!-- 9. CETAK RAPORT LAMA -->
@@ -347,7 +392,9 @@
             <h3 id="titleCetakRaport">Cetak Raport Bulanan & PPI</h3>
             <p id="descCetakRaport">Tarik rekap data jurnal bulanan dan cetak raport sesuai jenjang & fase kelas santri.</p>
           </div>
-          <button type="button" onclick="bukaModalCetakRaport()" class="btn-action blue">Buka Menu Cetak →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalCetakRaport()" class="btn-action blue">Buka Menu Cetak →</button>
+          </div>
         </div>
 
         <!-- 10. KONSELING -->
@@ -357,7 +404,9 @@
             <h3>Konseling & Eskalasi</h3>
             <p>Catat permasalahan santri, beri penanganan awal (SOAP), dan teruskan kasus ke level selanjutnya.</p>
           </div>
-          <button type="button" onclick="bukaModalKonseling()" class="btn-action orange">+ Buat Catatan Kasus</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalKonseling()" class="btn-action orange">+ Buat Catatan Kasus</button>
+          </div>
         </div>
 
         <!-- 11. PANTAU KASUS -->
@@ -367,7 +416,9 @@
             <h3>Pantau Kasus (Pejabat)</h3>
             <p>Dashboard monitoring riwayat eskalasi penanganan santri lintas level (Kurikulum, Kaur, Kepala PKBM, Yayasan).</p>
           </div>
-          <button type="button" onclick="bukaModalPantauKasus()" class="btn-action red">Buka Pemantauan Kasus</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalPantauKasus()" class="btn-action red">Buka Pemantauan Kasus</button>
+          </div>
         </div>
 
         <!-- 12. TARGET PPI -->
@@ -377,7 +428,9 @@
             <h3>Manajemen Target PPI (PDPD)</h3>
             <p>Buat dan rancang target Program Pembelajaran Individual (PPI) baru untuk santri PDPD/Inklusi lintas Paket A & B.</p>
           </div>
-          <button type="button" onclick="bukaModalPPI()" class="btn-action teal">+ Rancang Target PPI Baru</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalPPI()" class="btn-action teal">+ Rancang Target PPI Baru</button>
+          </div>
         </div>
 
         <!-- 13. MONITORING TTD & BALAS RESPON ORTU -->
@@ -387,7 +440,9 @@
             <h3>Monitoring TTD, WA & Respon Ortu</h3>
             <p>Pantau TTD wali, kirim pengingat WA, & baca/balas pesan orang tua dari Portal Walisantri.</p>
           </div>
-          <button type="button" onclick="bukaModalMonitoring()" class="btn-action purple">Pantau & Balas Ortu →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalMonitoring()" class="btn-action purple">Pantau & Balas Ortu →</button>
+          </div>
         </div>
 
         <!-- 14. PROFIL UTUH -->
@@ -397,7 +452,9 @@
             <h3>Profil Utuh Santri</h3>
             <p>Lihat rekap 360° santri: Biodata, Jurnal Akademik/PPI, dan Riwayat Konseling dalam satu layar.</p>
           </div>
-          <button type="button" onclick="bukaModalProfilUtuh()" class="btn-action" style="background:#475569;">🔍 Cari Profil Santri</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalProfilUtuh()" class="btn-action" style="background:#475569;">🔍 Cari Profil Santri</button>
+          </div>
         </div>
 
         <!-- 15. TNA PRIBADI -->
@@ -407,7 +464,9 @@
             <h3>Profil Jabatan & TNA Saya</h3>
             <p>Lihat Job Analysis, Job Desc, Job Spec & Standar Kompetensi (termasuk rangkap jabatan) serta Self-Assessment TNA.</p>
           </div>
-          <button type="button" onclick="bukaModalTnaPribadi()" class="btn-action" style="background:#0284c7;">Buka Profil & TNA Saya →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalTnaPribadi()" class="btn-action" style="background:#0284c7;">Buka Profil & TNA Saya →</button>
+          </div>
         </div>
 
         <!-- 16. DIREKTORI JABATAN -->
@@ -417,7 +476,9 @@
             <h3>Direktori Standar Jabatan</h3>
             <p>Kamus master jabatan Yayasan & PKBM: Job Analysis, Job Desc, Job Spec, dan Target Kompetensi lintas unit.</p>
           </div>
-          <button type="button" onclick="bukaModalDirektoriJabatan()" class="btn-action">Buka Kamus Standar Jabatan →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalDirektoriJabatan()" class="btn-action">Buka Kamus Standar Jabatan →</button>
+          </div>
         </div>
 
         <!-- 17. SUPERVISI TNA -->
@@ -427,7 +488,9 @@
             <h3>Supervisi & Matriks TNA SDM</h3>
             <p>Input penilaian supervisi kompetensi tutor/staf dan pantau peta kebutuhan pelatihan lembaga.</p>
           </div>
-          <button type="button" onclick="bukaModalSupervisiTna()" class="btn-action indigo">Buka Supervisi & Matriks →</button>
+          <div class="card-actions">
+            <button type="button" onclick="bukaModalSupervisiTna()" class="btn-action indigo">Buka Supervisi & Matriks →</button>
+          </div>
         </div>
 
         <!-- 18. ABSEN GPS -->
@@ -437,7 +500,9 @@
             <h3>Absen Mandiri Tutor (GPS)</h3>
             <p>Presensi kehadiran tutor di Gedung G2 / I5 (Radius GPS &le; 120 meter).</p>
           </div>
-          <a href="absensi-qr.html" class="btn-action orange">Absen Datang / Pulang →</a>
+          <div class="card-actions">
+            <a href="absensi-qr.html" class="btn-action orange">Absen Datang / Pulang →</a>
+          </div>
         </div>
 
       </div>
@@ -552,6 +617,7 @@
         <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
           <button type="button" onclick="simpanRaportDigital6()" class="btn-action blue">💾 Simpan Raport Digital</button>
           <button type="button" onclick="window.print()" class="btn-action" style="background:#334155;">🖨️ Cetak Raport</button>
+          <a href="raport-paud-daycare.html" class="btn-action" style="background:#0d7a5f;">📋 Rapor PAUD Sentra &amp; Daycare Bayi</a>
         </div>
       </div>
 
@@ -1101,6 +1167,8 @@
       document.getElementById("cardEksekutifYayasan").style.display = hak.yayasanOut ? "flex" : "none";
       document.getElementById("cardKeuanganYayasan").style.display = hak.cashIn ? "flex" : "none";
       document.getElementById("cardBukuPenghubung").style.display = hak.paud ? "flex" : "none";
+      document.getElementById("cardRaporPaudDaycare").style.display = hak.paud ? "flex" : "none";
+      document.getElementById("linkRaporPaudDiKartu6").style.display = hak.paud ? "block" : "none";
       document.getElementById("cardAnalisaPaud").style.display = hak.analisaPaud ? "flex" : "none";
       document.getElementById("cardScanMapel").style.display = hak.kesetaraan ? "flex" : "none";
       document.getElementById("cardTargetPpi").style.display = hak.ppi ? "flex" : "none";
@@ -1114,6 +1182,8 @@
       if (mode === "ALL") { terapkanHakAksesPortal(); return; }
       const isPaud = (mode === "DAYCARE_PAUD");
       document.getElementById("cardBukuPenghubung").style.display = isPaud ? "flex" : "none";
+      document.getElementById("cardRaporPaudDaycare").style.display = isPaud ? "flex" : "none";
+      document.getElementById("linkRaporPaudDiKartu6").style.display = isPaud ? "block" : "none";
       document.getElementById("cardAnalisaPaud").style.display = isPaud ? "flex" : "none";
       document.getElementById("cardScanMapel").style.display = !isPaud ? "flex" : "none";
       document.getElementById("cardTargetPpi").style.display = (mode === "INKLUSI_PDPD") ? "flex" : "none";
@@ -1588,3 +1658,8 @@
   </script>
 </body>
 </html>
+```[cite: 5]
+
+### Langkah Terakhir
+1. *Commit* berkas di atas ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`[cite: 5].
+2. Pastikan `raport-paud-daycare.html` sudah berada di folder *root* yang sama agar tautan pada kartu **Buku Penghubung Daycare & PAUD**, **Rapor Sentra & Daycare Bayi**, dan **Raport Digital (6 Template)** langsung terbuka[cite: 5].
