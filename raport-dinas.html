@@ -15,6 +15,7 @@
       --blue: #1d4ed8;
       --print-margin: 12mm;
       --logo-size: 62px;
+      --kop-height: 98px;
       --row-pad: 6px;
       --ttd-space: 56px;
     }
@@ -81,6 +82,10 @@
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
+    .rapor-kop.has-kop-banner {
+      display: block;
+      padding-bottom: 8px;
+    }
     .rapor-logo {
       width: var(--logo-size);
       height: var(--logo-size);
@@ -88,8 +93,26 @@
       flex-shrink: 0;
     }
     .rapor-kop-teks { flex: 1; text-align: center; }
-    .rapor-kop h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
-    .rapor-kop p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .rapor-kop-teks h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
+    .rapor-kop-teks p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .rapor-kop-banner {
+      display: none;
+      width: 100%;
+      max-height: var(--kop-height);
+      object-fit: contain;
+    }
+    .rapor-subjudul-banner {
+      display: none;
+      text-align: center;
+      margin-top: 6px;
+    }
+    .rapor-subjudul-banner h1 { margin: 0; font-size: 16px; letter-spacing: 0.5px; }
+    .rapor-subjudul-banner p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .rapor-kop.has-kop-banner .rapor-logo,
+    .rapor-kop.has-kop-banner .rapor-kop-teks { display: none; }
+    .rapor-kop.has-kop-banner .rapor-kop-banner { display: block; }
+    .rapor-kop.has-kop-banner .rapor-subjudul-banner { display: block; }
+
     .meta-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
     .meta-table td { padding: 3px 6px; vertical-align: top; }
     .sec-title { font-weight: 800; font-size: 13.5px; margin: 14px 0 6px; text-transform: uppercase; }
@@ -111,8 +134,8 @@
     .ttd-kepsek { margin-top: 22px; text-align: center; font-size: 13px; }
     .space-ttd { height: var(--ttd-space); }
     .status-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
-    .logo-preview-mini {
-      width: 44px; height: 44px; object-fit: contain;
+    .media-preview-mini {
+      width: 96px; height: 44px; object-fit: contain;
       border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 3px;
     }
 
@@ -128,22 +151,38 @@
 </head>
 <body>
   <div class="wrap">
-    <!-- 0. TEMPEL LOGO & PENGATURAN JARAK PRINT -->
+    <!-- 0. KOP SURAT TERKINI, LOGO & PENGATURAN JARAK PRINT -->
     <div class="panel no-print">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-        <h2>Logo Lembaga &amp; Pengaturan Jarak Cetak (Print)</h2>
+        <h2>Kop Surat Terkini, Logo &amp; Pengaturan Jarak Cetak</h2>
         <div class="btn-row" style="margin:0;">
           <button class="btn-dark" onclick="window.print()">Print Rapor Sekarang</button>
         </div>
       </div>
-      <div class="grid-4" style="align-items:end;">
+
+      <div class="grid-3" style="align-items:end; margin-bottom:10px;">
         <div>
-          <label>Tempel / Upload Logo PKBM</label>
-          <input type="file" id="fileLogoInput" accept="image/*" onchange="handleUploadLogo(event)">
+          <label>Unggah Kop Surat Terkini (Banner PNG/JPG)</label>
+          <input type="file" id="fileKopInput" accept="image/*" onchange="handleUploadKop(event)">
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
-          <img id="miniLogoPreview" src="logo-pkbm.png" alt="Logo" class="logo-preview-mini">
-          <button class="btn-soft" type="button" onclick="resetLogoDefault()">Pakai Logo Default</button>
+          <img id="miniKopPreview" src="logo-pkbm.png" alt="Preview Kop" class="media-preview-mini">
+          <button class="btn-soft" type="button" onclick="resetKopDefault()">Reset Kop Default</button>
+        </div>
+        <div>
+          <label>Tinggi Kop Surat Banner (px)</label>
+          <select id="cfgKopHeight" onchange="terapkanLayoutPrint()">
+            <option value="78px">Sempit (78px)</option>
+            <option value="98px" selected>Standar (98px)</option>
+            <option value="124px">Tinggi (124px)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-4" style="align-items:end;">
+        <div>
+          <label>Logo Samping (Jika Tanpa Kop Banner)</label>
+          <input type="file" id="fileLogoInput" accept="image/*" onchange="handleUploadLogo(event)">
         </div>
         <div>
           <label>Ukuran Logo (px)</label>
@@ -161,23 +200,20 @@
             <option value="18mm">Lebar (18mm)</option>
           </select>
         </div>
-      </div>
-      <div class="grid-2" style="margin-top:10px;">
         <div>
-          <label>Jarak Baris Tabel Nilai</label>
-          <select id="cfgRowPad" onchange="terapkanLayoutPrint()">
-            <option value="4px">Rapat (4px)</option>
-            <option value="6px" selected>Normal (6px)</option>
-            <option value="9px">Lega (9px)</option>
-          </select>
-        </div>
-        <div>
-          <label>Tinggi Ruang Tanda Tangan</label>
-          <select id="cfgTtdSpace" onchange="terapkanLayoutPrint()">
-            <option value="42px">Pendek (42px)</option>
-            <option value="56px" selected>Standar (56px)</option>
-            <option value="76px">Panjang (76px)</option>
-          </select>
+          <label>Jarak Baris &amp; TTD</label>
+          <div style="display:flex; gap:6px;">
+            <select id="cfgRowPad" onchange="terapkanLayoutPrint()" title="Jarak baris tabel">
+              <option value="4px">Rapat</option>
+              <option value="6px" selected>Normal</option>
+              <option value="9px">Lega</option>
+            </select>
+            <select id="cfgTtdSpace" onchange="terapkanLayoutPrint()" title="Tinggi ruang TTD">
+              <option value="42px">TTD Pendek</option>
+              <option value="56px" selected>TTD Standar</option>
+              <option value="76px">TTD Panjang</option>
+            </select>
+          </div>
         </div>
       </div>
     </div>
@@ -267,11 +303,16 @@
 
     <!-- 3. LEMBAR RAPOR STANDAR DINAS (SIAP PRINT) -->
     <div class="rapor-sheet">
-      <div class="rapor-kop">
+      <div id="raporKopEl" class="rapor-kop">
         <img id="raporLogoImg" src="logo-pkbm.png" alt="Logo PKBM" class="rapor-logo">
         <div class="rapor-kop-teks">
           <h1>RAPOT SEMESTER AKHIR</h1>
-          <p>PKBM Pelita Aushaf Indonesia • <span id="prevPeriode">Tahun Pelajaran 2026/2027 — Semester Ganjil</span></p>
+          <p>PKBM Pelita Aushaf Indonesia • <span class="lbl-periode">Tahun Pelajaran 2026/2027 — Semester Ganjil</span></p>
+        </div>
+        <img id="raporKopBannerImg" src="" alt="Kop Surat PKBM" class="rapor-kop-banner">
+        <div class="rapor-subjudul-banner">
+          <h1>RAPOT SEMESTER AKHIR</h1>
+          <p class="lbl-periode">Tahun Pelajaran 2026/2027 — Semester Ganjil</p>
         </div>
       </div>
 
@@ -326,6 +367,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
     const LOGO_STORAGE_KEY = "pkbm_rapor_logo_dataurl";
+    const KOP_STORAGE_KEY = "pkbm_rapor_kop_banner_dataurl";
     const LAYOUT_STORAGE_KEY = "pkbm_rapor_layout_cfg";
 
     const DEFAULT_MAPEL = {
@@ -341,11 +383,51 @@
 
     function setStatus(msg) { document.getElementById("statusMsg").textContent = msg; }
 
-    function terapkanLogoTersimpan() {
-      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
-      const src = saved || "logo-pkbm.png";
-      document.getElementById("raporLogoImg").src = src;
-      document.getElementById("miniLogoPreview").src = src;
+    function terapkanMediaKopTersimpan() {
+      const kopBanner = localStorage.getItem(KOP_STORAGE_KEY);
+      const logoSaved = localStorage.getItem(LOGO_STORAGE_KEY) || "logo-pkbm.png";
+      const kopEl = document.getElementById("raporKopEl");
+      const bannerImg = document.getElementById("raporKopBannerImg");
+      const logoImg = document.getElementById("raporLogoImg");
+      const miniPrev = document.getElementById("miniKopPreview");
+
+      logoImg.src = logoSaved;
+      if (kopBanner) {
+        bannerImg.src = kopBanner;
+        miniPrev.src = kopBanner;
+        kopEl.classList.add("has-kop-banner");
+      } else {
+        bannerImg.removeAttribute("src");
+        miniPrev.src = logoSaved;
+        kopEl.classList.remove("has-kop-banner");
+      }
+    }
+
+    function handleUploadKop(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(KOP_STORAGE_KEY, ev.target.result);
+          setStatus("Kop surat terkini berhasil diunggah dan disimpan untuk cetak.");
+        } catch (err) {
+          setStatus("Ukuran kop terlalu besar untuk disimpan permanen; tetap tampil di sesi ini.");
+        }
+        document.getElementById("raporKopBannerImg").src = ev.target.result;
+        document.getElementById("miniKopPreview").src = ev.target.result;
+        document.getElementById("raporKopEl").classList.add("has-kop-banner");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetKopDefault() {
+      localStorage.removeItem(KOP_STORAGE_KEY);
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      document.getElementById("fileKopInput").value = "";
+      document.getElementById("fileLogoInput").value = "";
+      terapkanMediaKopTersimpan();
+      setStatus("Kop surat dikembalikan ke mode logo & teks default.");
     }
 
     function handleUploadLogo(e) {
@@ -353,29 +435,17 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function(ev) {
-        try {
-          localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result);
-          terapkanLogoTersimpan();
-          setStatus("Logo lembaga berhasil ditempel dan disimpan untuk cetak.");
-        } catch (err) {
-          setStatus("Ukuran logo terlalu besar untuk disimpan lokal; tetap tampil di sesi ini.");
-          document.getElementById("raporLogoImg").src = ev.target.result;
-          document.getElementById("miniLogoPreview").src = ev.target.result;
-        }
+        try { localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result); } catch (err) {}
+        terapkanMediaKopTersimpan();
+        setStatus("Logo samping berhasil diperbarui.");
       };
       reader.readAsDataURL(file);
-    }
-
-    function resetLogoDefault() {
-      localStorage.removeItem(LOGO_STORAGE_KEY);
-      document.getElementById("fileLogoInput").value = "";
-      terapkanLogoTersimpan();
-      setStatus("Logo dikembalikan ke logo-pkbm.png.");
     }
 
     function muatLayoutPrint() {
       try {
         const cfg = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) || "{}");
+        if (cfg.kopHeight) document.getElementById("cfgKopHeight").value = cfg.kopHeight;
         if (cfg.logoSize) document.getElementById("cfgLogoSize").value = cfg.logoSize;
         if (cfg.margin) document.getElementById("cfgMargin").value = cfg.margin;
         if (cfg.rowPad) document.getElementById("cfgRowPad").value = cfg.rowPad;
@@ -386,12 +456,14 @@
 
     function terapkanLayoutPrint(save = true) {
       const cfg = {
+        kopHeight: document.getElementById("cfgKopHeight").value,
         logoSize: document.getElementById("cfgLogoSize").value,
         margin: document.getElementById("cfgMargin").value,
         rowPad: document.getElementById("cfgRowPad").value,
         ttdSpace: document.getElementById("cfgTtdSpace").value
       };
       const root = document.documentElement.style;
+      root.setProperty("--kop-height", cfg.kopHeight);
       root.setProperty("--logo-size", cfg.logoSize);
       root.setProperty("--print-margin", cfg.margin);
       root.setProperty("--row-pad", cfg.rowPad);
@@ -400,7 +472,7 @@
     }
 
     async function init() {
-      terapkanLogoTersimpan();
+      terapkanMediaKopTersimpan();
       muatLayoutPrint();
       await Promise.all([muatSantri(), muatKonfigurasi()]);
       onSantriChange();
@@ -574,7 +646,8 @@
 
     function syncPreview() {
       const s = getSantriAktif();
-      document.getElementById("prevPeriode").textContent = `Tahun Pelajaran ${document.getElementById("cfgTA").value} — Semester ${document.getElementById("cfgSem").value}`;
+      const periodeTxt = `Tahun Pelajaran ${document.getElementById("cfgTA").value} — Semester ${document.getElementById("cfgSem").value}`;
+      document.querySelectorAll(".lbl-periode").forEach(el => { el.textContent = periodeTxt; });
       document.getElementById("prevNama").textContent = s ? s.nama : "-";
       document.getElementById("prevNis").textContent = s ? `${s.nis} / ${s.nisn || "-"}` : "-";
       document.getElementById("prevKelas").textContent = s ? `${s.jenjang} • ${s.kelas}` : "-";
