@@ -15,6 +15,7 @@
       --blue: #1d4ed8;
       --print-margin: 12mm;
       --logo-size: 62px;
+      --kop-width: 100%;
       --kop-height: 98px;
       --row-pad: 6px;
       --ttd-space: 56px;
@@ -52,6 +53,7 @@
       font-size: 13.5px;
       background: #fff;
     }
+    input[type="range"] { padding: 0; border: 0; background: transparent; }
     textarea { min-height: 68px; resize: vertical; }
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     button {
@@ -97,8 +99,11 @@
     .rapor-kop-teks p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
     .rapor-kop-banner {
       display: none;
-      width: 100%;
+      width: var(--kop-width);
+      max-width: 100%;
+      height: auto;
       max-height: var(--kop-height);
+      margin: 0 auto;
       object-fit: contain;
     }
     .rapor-subjudul-banner {
@@ -160,14 +165,21 @@
         </div>
       </div>
 
-      <div class="grid-3" style="align-items:end; margin-bottom:10px;">
+      <div class="grid-4" style="align-items:end; margin-bottom:10px;">
         <div>
           <label>Unggah Kop Surat Terkini (Banner PNG/JPG)</label>
           <input type="file" id="fileKopInput" accept="image/*" onchange="handleUploadKop(event)">
         </div>
         <div style="display:flex; align-items:center; gap:8px;">
           <img id="miniKopPreview" src="logo-pkbm.png" alt="Preview Kop" class="media-preview-mini">
-          <button class="btn-soft" type="button" onclick="resetKopDefault()">Reset Kop Default</button>
+          <button class="btn-soft" type="button" onclick="resetKopDefault()">Reset Kop</button>
+        </div>
+        <div>
+          <label>Lebar Kop Surat (%)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="range" id="cfgKopWidthRange" min="50" max="100" value="100" oninput="syncKopWidthFromRange()">
+            <input type="number" id="cfgKopWidth" min="30" max="100" value="100" style="width:72px;" oninput="terapkanLayoutPrint()">
+          </div>
         </div>
         <div>
           <label>Tinggi Kop Surat Banner (px)</label>
@@ -442,9 +454,18 @@
       reader.readAsDataURL(file);
     }
 
+    function syncKopWidthFromRange() {
+      document.getElementById("cfgKopWidth").value = document.getElementById("cfgKopWidthRange").value;
+      terapkanLayoutPrint();
+    }
+
     function muatLayoutPrint() {
       try {
         const cfg = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) || "{}");
+        if (cfg.kopWidthPct) {
+          document.getElementById("cfgKopWidth").value = cfg.kopWidthPct;
+          document.getElementById("cfgKopWidthRange").value = cfg.kopWidthPct;
+        }
         if (cfg.kopHeight) document.getElementById("cfgKopHeight").value = cfg.kopHeight;
         if (cfg.logoSize) document.getElementById("cfgLogoSize").value = cfg.logoSize;
         if (cfg.margin) document.getElementById("cfgMargin").value = cfg.margin;
@@ -455,7 +476,13 @@
     }
 
     function terapkanLayoutPrint(save = true) {
+      const rawPct = Number(document.getElementById("cfgKopWidth").value || 100);
+      const kopWidthPct = Math.max(30, Math.min(100, isNaN(rawPct) ? 100 : rawPct));
+      document.getElementById("cfgKopWidth").value = kopWidthPct;
+      document.getElementById("cfgKopWidthRange").value = Math.max(50, Math.min(100, kopWidthPct));
+
       const cfg = {
+        kopWidthPct: kopWidthPct,
         kopHeight: document.getElementById("cfgKopHeight").value,
         logoSize: document.getElementById("cfgLogoSize").value,
         margin: document.getElementById("cfgMargin").value,
@@ -463,6 +490,7 @@
         ttdSpace: document.getElementById("cfgTtdSpace").value
       };
       const root = document.documentElement.style;
+      root.setProperty("--kop-width", kopWidthPct + "%");
       root.setProperty("--kop-height", cfg.kopHeight);
       root.setProperty("--logo-size", cfg.logoSize);
       root.setProperty("--print-margin", cfg.margin);
