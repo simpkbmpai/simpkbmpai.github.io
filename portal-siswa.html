@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Portal Siswa & Buku Penghubung Wali Santri - PKBM Pelita Aushaf</title>
   <link rel="icon" type="image/png" href="logo-pkbm.png" />
-  
+
   <!-- Library Grafik Interaktif Chart.js & Pemutar Video HLS.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
@@ -33,8 +33,8 @@
       line-height: 1.6;
     }
     .container { max-width: 980px; margin: auto; padding: 20px; }
-    
-    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; gap: 10px; flex-wrap: wrap; }
     .btn-nav {
       display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); text-decoration: none;
       font-weight: 800; font-size: 13.5px; background: #fff; padding: 8px 16px; border-radius: 999px;
@@ -44,11 +44,15 @@
 
     .hero {
       text-align: center; background: #fff; border: 1px solid var(--line); border-radius: 26px;
-      padding: 28px 20px; box-shadow: 0 12px 30px rgba(13,122,95,0.08); margin-bottom: 24px;
+      padding: 28px 20px; box-shadow: 0 12px 30px rgba(13,122,95,0.08); margin-bottom: 18px;
     }
     .hero img { width: 70px; height: 70px; object-fit: contain; margin-bottom: 10px; }
     .hero h1 { margin: 0; color: var(--green-dark); font-size: 25px; }
     .hero p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+    .tagline-pill {
+      display: inline-block; margin-top: 10px; background: #ecfdf5; color: #065f46;
+      border: 1px solid #a7f3d0; padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
     .badge-user {
       display: inline-block; background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--line);
       padding: 5px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; margin-bottom: 8px;
@@ -57,6 +61,16 @@
       display: inline-block; background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
       padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 8px; margin-left: 6px;
     }
+
+    /* NAVIGASI CEPAT 7 LAYANAN WALISANTRI */
+    .quick-nav {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;
+    }
+    .quick-nav a {
+      text-decoration: none; font-size: 12.5px; font-weight: 800; color: var(--green-dark);
+      background: #fff; border: 1.5px solid var(--line); padding: 7px 12px; border-radius: 999px;
+    }
+    .quick-nav a:hover { background: var(--green-soft); }
 
     /* LOGIN */
     .lock-box {
@@ -136,6 +150,15 @@
       box-shadow: 0 10px 26px rgba(13,148,136,0.08); display: none;
     }
 
+    /* KARTU NILAI SISWA & RAPORT DIGITAL 6 TEMPLATE */
+    .nilai-card, .respon-card {
+      background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 24px; margin-bottom: 24px;
+      box-shadow: 0 10px 26px rgba(13,122,95,0.06);
+    }
+    .raport-terbit-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-top: 12px;
+    }
+
     /* GRAFIK KARAKTER & KEMANDIRIAN */
     .chart-box {
       background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: 20px; margin-bottom: 24px;
@@ -200,7 +223,7 @@
     .btn-card:hover { background: var(--green-dark); }
 
     @media print {
-      .no-print, .top-bar, .cctv-member-card, .dashboard-grid, #btnLogoutSiswa, #formTtdArea, .bp-checkin-box {
+      .no-print, .top-bar, .quick-nav, .cctv-member-card, .respon-card, .dashboard-grid, #btnLogoutSiswa, #formTtdArea, .bp-checkin-box {
         display: none !important;
       }
       body { background: #fff; }
@@ -224,6 +247,7 @@
       </div>
       <h1 id="heroTitleSiswa">Buku Penghubung & Raport Digital Santri</h1>
       <p>PKBM Pelita Aushaf Indonesia (Daycare, PAUD Non-Formal, Homeschooling & Pendidikan Kesetaraan)</p>
+      <div class="tagline-pill">✨ Aushaf Goes to Digitalisasi Pendidikan — Informasi pendidikan anak tercinta ada di tangan Anda</div>
     </div>
 
     <!-- 1. LOGIN -->
@@ -231,7 +255,7 @@
       <div style="font-size: 36px; margin-bottom: 8px;">🎓</div>
       <h3>Login Santri / Wali Murid</h3>
       <p>Masukkan NIS Santri untuk membuka buku penghubung & perkembangan ananda.</p>
-      
+
       <form id="siswaLoginForm">
         <input type="text" id="usernameInput" class="input-field" placeholder="NIS Santri (Contoh: siswa1)" required>
         <input type="password" id="passwordInput" class="input-field" placeholder="Password" required>
@@ -242,8 +266,19 @@
     <!-- 2. DASHBOARD WALI SANTRI -->
     <div id="siswaDashboard">
 
+      <!-- NAVIGASI CEPAT 7 LAYANAN -->
+      <div class="quick-nav no-print">
+        <a href="#cardRaportDetailSiswa">📒 Buku Penghubung</a>
+        <a href="#statsAbsenGrid">🗓️ Absen Digital</a>
+        <a href="#cardTugasSiswa">📌 Tugas Rumah</a>
+        <a href="#cardQuranSiswa">🏆 Prestasi & Tahfidz</a>
+        <a href="#cardNilaiSiswa">📝 Nilai Siswa</a>
+        <a href="#cardCctvSiswa">📹 CCTV Kelas</a>
+        <a href="#cardResponOrtu">💬 Respon Ortu</a>
+      </div>
+
       <!-- 1. STATS PRESENSI (MASUK VS TIDAK MASUK) -->
-      <div class="stats-grid">
+      <div class="stats-grid" id="statsAbsenGrid">
         <div class="stat-card">
           <div class="stat-val" id="statHadir" style="color:#059669;">0</div>
           <div class="stat-label" id="lblStatHadir">Sesi Hadir Belajar</div>
@@ -441,7 +476,52 @@
         </div>
       </div>
 
-      <!-- 2B. PERKEMBANGAN PROGRAM PEMBELAJARAN INDIVIDUAL (PPI / INKLUSI) - MUNCUL OTOMATIS JIKA ADA -->
+      <!-- 2B. NILAI SISWA & RAPORT DIGITAL TERBIT (6 TEMPLATE) -->
+      <div class="nilai-card" id="cardNilaiSiswa">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h3 style="margin:0; color:var(--green-dark);">📝 Nilai Siswa & Raport Digital Terbit</h3>
+            <p style="margin:2px 0 0; font-size:13px; color:var(--muted);">Rekap nilai mata pelajaran (Formatif, Sumatif, UTS, UAS) & rapor semester yang sudah diterbitkan.</p>
+          </div>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <input type="text" id="nilaiTahunAjaran" value="2026/2027" style="width:110px; padding:7px 10px; border-radius:10px; border:1.5px solid var(--line); font-weight:bold;">
+            <select id="nilaiSemester" onchange="loadNilaiDanRaportDigital()" style="padding:7px 10px; border-radius:10px; border:1.5px solid var(--line); font-weight:bold;">
+              <option value="">Semua Semester</option>
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="jurnal-table">
+            <thead>
+              <tr>
+                <th>Mata Pelajaran</th>
+                <th>Jenis Nilai</th>
+                <th>Nilai</th>
+                <th>Tanggal</th>
+                <th>Catatan & Tutor</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyNilaiSiswa">
+              <tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada data nilai mapel.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="raport-terbit-box" id="boxRaportDigitalTerbit">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <b style="color:#0f172a; font-size:14px;">📄 Dokumen Raport Digital Terbit</b>
+            <button type="button" onclick="window.print()" class="btn-action no-print" style="background:#0f766e; padding:7px 14px; font-size:12.5px;">🖨️ Cetak Raport Terbit</button>
+          </div>
+          <div id="raportDigitalContent" style="margin-top:8px; font-size:13px; color:#334155;">
+            Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.
+          </div>
+        </div>
+      </div>
+
+      <!-- 2C. PERKEMBANGAN PROGRAM PEMBELAJARAN INDIVIDUAL (PPI / INKLUSI) - MUNCUL OTOMATIS JIKA ADA -->
       <div class="ppi-card" id="cardPpiSiswa">
         <h3 style="margin:0 0 4px; color:#0f766e;">🧩 Perkembangan Program Pembelajaran Individual (PPI)</h3>
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Catatan pendampingan kemandirian, komunikasi, dan target khusus ananda.</p>
@@ -546,6 +626,22 @@
 
       </div>
 
+      <!-- 6B. RESPON ORTU KE TUTOR (LINTAS JENJANG) -->
+      <div class="respon-card no-print" id="cardResponOrtu">
+        <h3 style="margin:0 0 4px; color:var(--green-dark);">💬 Respon Orang Tua ke Tutor</h3>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Kirim pertanyaan, kondisi anak di rumah, atau konfirmasi belajar kepada tutor & pantau balasannya.</p>
+
+        <div style="display:grid; grid-template-columns:1fr 2fr auto; gap:10px; margin-bottom:14px;">
+          <input type="text" id="responNamaWali" class="input-field" style="margin:0;" placeholder="Nama Orang Tua / Wali">
+          <input type="text" id="responPesanInput" class="input-field" style="margin:0;" placeholder="Tulis pesan untuk tutor...">
+          <button type="button" id="btnKirimResponOrtu" onclick="kirimResponOrtu()" class="btn-action">Kirim</button>
+        </div>
+
+        <div id="listResponOrtu">
+          <div style="color:var(--muted); font-size:13px;">Memuat riwayat komunikasi...</div>
+        </div>
+      </div>
+
       <!-- 7. LAYANAN & FASILITAS LAINNYA -->
       <div class="dashboard-grid no-print">
         <div class="action-card" id="cardCbtSiswa">
@@ -616,7 +712,6 @@
       location.reload();
     });
 
-    // DETEKSI KATEGORI UNIT & FORMAT RAPORT BERDASARKAN JENJANG + KELAS SANTRI
     function analisaProfilJenjangSantri(data) {
       const jRaw = String(data.jenjang || "").trim().toLowerCase();
       const kRaw = String(data.kelas || "").trim().toLowerCase();
@@ -628,25 +723,32 @@
 
       let labelFormat = "Format Rapor Kesetaraan";
       let keteranganStandar = "";
+      let templateKey = "PAKET_A_4_6";
 
       if (isDaycare) {
+        templateKey = "DAYCARE";
         labelFormat = "Rapor Perkembangan Daycare (Pengasuhan & Stimulasi Dini)";
         keteranganStandar = "Penilaian kualitatif & narasi tumbuh kembang harian: Asupan Gizi, Pola Tidur, Toilet Training, Motorik, Bahasa, Sosial-Emosional, dan Pembiasaan Adab.";
       } else if (isPaud) {
+        templateKey = "PAUD_KB";
         labelFormat = "Rapor Capaian Pembelajaran PAUD Non-Formal (Fase Fondasi)";
         keteranganStandar = "Penilaian narasi capaian 6 aspek perkembangan anak usia dini (Nilai Agama & Budi Pekerti, Jati Diri, Dasar Literasi & STEAM).";
       } else if (jRaw.includes("paket a")) {
         if (angkaKelas >= 1 && angkaKelas <= 3) {
+          templateKey = "PAKET_A_1_3";
           labelFormat = "Rapor Paket A — Fase A/B (Kelas 1–3)";
           keteranganStandar = "Kurikulum Merdeka Kesetaraan (Kelas 1–3): Deskripsi kualitatif perkembangan literasi, numerasi dasar, pembiasaan ibadah, & karakter kemandirian.";
         } else {
+          templateKey = "PAKET_A_4_6";
           labelFormat = "Rapor Paket A — Fase B/C (Kelas 4–6)";
           keteranganStandar = "Kurikulum Merdeka Kesetaraan (Kelas 4–6): Nilai kuantitatif mata pelajaran + deskripsi capaian kompetensi & proyek penguatan profil pelajar.";
         }
       } else if (jRaw.includes("paket b")) {
+        templateKey = "PAKET_B_7_9";
         labelFormat = "Rapor Kesetaraan Paket B (Setara SMP • Kelas 7–9)";
         keteranganStandar = "Kurikulum Kesetaraan Menengah Pertama: Nilai mata pelajaran, Satuan Kredit Kompetensi (SKK), Pemberdayaan, & Keterampilan.";
       } else if (jRaw.includes("paket c")) {
+        templateKey = "PAKET_C_10_12";
         labelFormat = "Rapor Kesetaraan Paket C (Setara SMA • Kelas 10–12)";
         keteranganStandar = "Kurikulum Kesetaraan Menengah Atas: Nilai mata pelajaran wajib & pilihan peminatan, SKK, serta Keterampilan Vokasi.";
       } else if (jRaw.includes("hs") || jRaw.includes("home")) {
@@ -654,13 +756,13 @@
         keteranganStandar = "Laporan capaian belajar terstruktur sesuai jenjang & kurikulum individual Home Schooling PKBM Pelita Aushaf Indonesia.";
       }
 
-      return { isDaycare, isPaud, isPaudOrDaycare, labelFormat, keteranganStandar };
+      return { isDaycare, isPaud, isPaudOrDaycare, labelFormat, keteranganStandar, templateKey };
     }
 
     async function tampilkanDashboard(data) {
       document.getElementById("loginGate").style.display = "none";
       document.getElementById("siswaDashboard").style.display = "block";
-      
+
       let jStr = data.jenjang || "Paket A";
       if (jStr.toUpperCase().includes("PAT") || jStr.toUpperCase().includes("PDPD")) {
         jStr = "Program Kesetaraan & Pengembangan (Inklusi)";
@@ -676,7 +778,6 @@
       document.getElementById("judulRaportJenjang").textContent = `📑 ${profilUnit.labelFormat}`;
       document.getElementById("infoFormatRaporBox").innerHTML = `<b>Standar Penilaian Jenjang Ini:</b> ${profilUnit.keteranganStandar}`;
 
-      // Isolasi Tampilan Antara Daycare/PAUD vs Kesetaraan/HS
       if (profilUnit.isPaudOrDaycare) {
         document.getElementById("heroTitleSiswa").textContent = "Buku Penghubung Harian & Raport Tumbuh Kembang";
         document.getElementById("lblStatHadir").textContent = "Hari Hadir";
@@ -710,11 +811,126 @@
         loadProgressQuranSiswa();
       }
       loadDataRaport(data.nis);
-      
+      loadNilaiDanRaportDigital();
+      loadResponOrtu();
+
       setTimeout(initCanvasSignature, 150);
     }
 
-    // ================= ENGINE PANTAUAN CCTV SISWA / WALI MURID (TERISOLASI KETAT ANTARUNIT) =================
+    // ================= NILAI SISWA & RAPORT DIGITAL TERBIT =================
+    async function loadNilaiDanRaportDigital() {
+      if (!currentSantri) return;
+      const ta = encodeURIComponent(document.getElementById("nilaiTahunAjaran").value.trim());
+      const sem = encodeURIComponent(document.getElementById("nilaiSemester").value.trim());
+      const nis = encodeURIComponent(currentSantri.nis);
+
+      const tbodyNilai = document.getElementById("tbodyNilaiSiswa");
+      try {
+        const resN = await fetch(`${API_URL}?action=get_nilai_santri&nis=${nis}&tahunAjaran=${ta}&semester=${sem}`);
+        const jsonN = await resN.json();
+        const listNilai = (jsonN && jsonN.data) || [];
+        if (listNilai.length === 0) {
+          tbodyNilai.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada nilai mapel tercatat.</td></tr>';
+        } else {
+          tbodyNilai.innerHTML = listNilai.map(n => `
+            <tr>
+              <td><b>${n.mapel}</b></td>
+              <td>${n.jenisNilai}</td>
+              <td><b style="color:var(--green-dark);">${n.nilaiAngka}</b></td>
+              <td style="white-space:nowrap;">${n.tanggal}</td>
+              <td>${n.catatan}<br><small style="color:var(--muted);">Tutor: ${n.tutor}</small></td>
+            </tr>
+          `).join("");
+        }
+      } catch (e) {}
+
+      const boxRaport = document.getElementById("raportDigitalContent");
+      try {
+        const resR = await fetch(`${API_URL}?action=get_raport_digital&nis=${nis}&tahunAjaran=${ta}&semester=${sem}&onlyPublished=true`);
+        const jsonR = await resR.json();
+        const listR = (jsonR && jsonR.data) || [];
+        if (listR.length === 0) {
+          boxRaport.innerHTML = 'Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.';
+        } else {
+          boxRaport.innerHTML = listR.map(r => {
+            const detailEntries = Object.entries(r.dataJson || {});
+            const detailHtml = detailEntries.length
+              ? `<ul style="margin:6px 0 0 18px;">${detailEntries.map(([k, v]) => `<li><b>${k}:</b> ${typeof v === 'object' ? JSON.stringify(v) : v}</li>`).join("")}</ul>`
+              : "";
+            return `
+              <div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:12px; margin-top:8px;">
+                <div><b>Template:</b> ${r.templateType} • <b>Tahun/Sem:</b> ${r.tahunAjaran} (${r.semester}) • <b>Keputusan:</b> ${r.keputusan}</div>
+                <div style="margin-top:4px;"><b>Catatan Wali Kelas:</b> ${r.catatanWaliKelas}</div>
+                ${detailHtml}
+              </div>
+            `;
+          }).join("");
+        }
+      } catch (e) {}
+    }
+
+    // ================= RESPON ORTU KE TUTOR =================
+    async function loadResponOrtu() {
+      if (!currentSantri) return;
+      const container = document.getElementById("listResponOrtu");
+      try {
+        const res = await fetch(`${API_URL}?action=get_respon_ortu&nis=${encodeURIComponent(currentSantri.nis)}`);
+        const json = await res.json();
+        const list = (json && json.data) || [];
+        if (list.length === 0) {
+          container.innerHTML = '<div style="color:var(--muted); font-size:13px;">Belum ada pesan atau respon orang tua.</div>';
+          return;
+        }
+        container.innerHTML = list.map(m => `
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px;">
+            <div style="display:flex; justify-content:space-between;">
+              <b>${m.namaWali}</b>
+              <small style="color:var(--muted);">${m.tanggalWaktu} • <b>${m.status}</b></small>
+            </div>
+            <div style="margin-top:4px;">${m.pesanOrtu}</div>
+            ${m.balasanTutor ? `<div style="margin-top:6px; padding:8px; background:#ecfdf5; border-radius:8px; color:#065f46;"><b>Balasan Tutor (${m.tutorPenjawab || "Tutor"}):</b> ${m.balasanTutor}</div>` : ""}
+          </div>
+        `).join("");
+      } catch (e) {}
+    }
+
+    async function kirimResponOrtu() {
+      if (!currentSantri) return;
+      const namaWali = document.getElementById("responNamaWali").value.trim() || "Wali Santri";
+      const pesanOrtu = document.getElementById("responPesanInput").value.trim();
+      if (!pesanOrtu) { alert("Silakan tulis pesan untuk tutor."); return; }
+
+      const btn = document.getElementById("btnKirimResponOrtu");
+      btn.disabled = true; btn.textContent = "Mengirim...";
+
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "simpan_respon_ortu",
+            nis: currentSantri.nis,
+            namaSantri: currentSantri.nama,
+            jenjangKelas: `${currentSantri.jenjang || "-"} • ${currentSantri.kelas || "-"}`,
+            namaWali,
+            pesanOrtu
+          })
+        });
+        const json = await res.json();
+        if (json.success) {
+          document.getElementById("responPesanInput").value = "";
+          loadResponOrtu();
+        } else {
+          alert("Gagal: " + json.message);
+        }
+      } catch (e) {
+        alert("Error: " + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "Kirim";
+      }
+    }
+
+    // ================= ENGINE PANTAUAN CCTV SISWA / WALI MURID =================
     let hlsSiswaInstance = null;
     let cctvSiswaTimer = null;
 
@@ -736,7 +952,6 @@
       const santriIsPaud = /daycare|paud|kb|tk|pg|baby|batita/.test(sU);
       const camIsPaud = /daycare|paud|kb|tk|pg|baby|batita/.test(camU);
 
-      // Isolasi mutlak: Ortu Daycare/PAUD hanya lihat CCTV Daycare/PAUD, Ortu Kesetaraan tidak boleh lihat CCTV Daycare/PAUD
       if (santriIsPaud) {
         return camIsPaud;
       } else {
@@ -1082,7 +1297,6 @@
           `).join("");
         }
 
-        // Tampilkan jurnal PPI jika santri memiliki catatan program PPI (Santri PDPD/Inklusi)
         if (json.riwayatPpi && json.riwayatPpi.length > 0) {
           document.getElementById("cardPpiSiswa").style.display = "block";
           document.getElementById("tbodyPpiSiswa").innerHTML = json.riwayatPpi.map(p => `
