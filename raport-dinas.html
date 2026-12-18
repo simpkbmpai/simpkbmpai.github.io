@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rapor Standar Dinas & Pengaturan Dinamis - PKBM Pelita Aushaf</title>
+  <link rel="icon" type="image/png" href="logo-pkbm.png" />
+  <style>
+    :root {
+      --green: #0d7a5f;
+      --green-dark: #0a5c48;
+      --line: #cbd5e1;
+      --text: #111827;
+      --muted: #4b5563;
+      --blue: #1d4ed8;
+      --print-margin: 12mm;
+      --logo-size: 62px;
+      --row-pad: 6px;
+      --ttd-space: 56px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6f4;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1020px; margin: 18px auto; padding: 0 14px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 18px; color: var(--green-dark); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dark { background: #1f2937; color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #111827; }
+
+    /* LEMBAR CETAK RAPOR DINAS */
+    .rapor-sheet {
+      background: #fff;
+      border: 1.5px solid #111827;
+      padding: 24px 28px;
+      border-radius: 6px;
+    }
+    .rapor-kop {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-bottom: 2.5px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .rapor-logo {
+      width: var(--logo-size);
+      height: var(--logo-size);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .rapor-kop-teks { flex: 1; text-align: center; }
+    .rapor-kop h1 { margin: 0; font-size: 18px; letter-spacing: 0.5px; }
+    .rapor-kop p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+    .meta-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+    .meta-table td { padding: 3px 6px; vertical-align: top; }
+    .sec-title { font-weight: 800; font-size: 13.5px; margin: 14px 0 6px; text-transform: uppercase; }
+    .mapel-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .mapel-table th, .mapel-table td {
+      border: 1px solid #111827;
+      padding: var(--row-pad) 7px;
+      vertical-align: top;
+    }
+    .mapel-table th { background: #f1f5f9; text-align: left; }
+    .ttd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 20px;
+      font-size: 13px;
+      text-align: center;
+    }
+    .ttd-kepsek { margin-top: 22px; text-align: center; font-size: 13px; }
+    .space-ttd { height: var(--ttd-space); }
+    .status-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    .logo-preview-mini {
+      width: 44px; height: 44px; object-fit: contain;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 3px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .wrap { max-width: 100%; margin: 0; padding: 0; }
+      .rapor-sheet { border: 0; padding: 0; }
+      .mapel-table tr, .ttd-grid, .ttd-kepsek { break-inside: avoid; page-break-inside: avoid; }
+      @page { size: A4 portrait; margin: var(--print-margin); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 0. TEMPEL LOGO & PENGATURAN JARAK PRINT -->
+    <div class="panel no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2>Logo Lembaga &amp; Pengaturan Jarak Cetak (Print)</h2>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn-dark" onclick="window.print()">Print Rapor Sekarang</button>
+        </div>
+      </div>
+      <div class="grid-4" style="align-items:end;">
+        <div>
+          <label>Tempel / Upload Logo PKBM</label>
+          <input type="file" id="fileLogoInput" accept="image/*" onchange="handleUploadLogo(event)">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img id="miniLogoPreview" src="logo-pkbm.png" alt="Logo" class="logo-preview-mini">
+          <button class="btn-soft" type="button" onclick="resetLogoDefault()">Pakai Logo Default</button>
+        </div>
+        <div>
+          <label>Ukuran Logo (px)</label>
+          <select id="cfgLogoSize" onchange="terapkanLayoutPrint()">
+            <option value="48px">Kecil (48px)</option>
+            <option value="62px" selected>Sedang (62px)</option>
+            <option value="78px">Besar (78px)</option>
+          </select>
+        </div>
+        <div>
+          <label>Margin Kertas Print</label>
+          <select id="cfgMargin" onchange="terapkanLayoutPrint()">
+            <option value="8mm">Sempit (8mm)</option>
+            <option value="12mm" selected>Standar (12mm)</option>
+            <option value="18mm">Lebar (18mm)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label>Jarak Baris Tabel Nilai</label>
+          <select id="cfgRowPad" onchange="terapkanLayoutPrint()">
+            <option value="4px">Rapat (4px)</option>
+            <option value="6px" selected>Normal (6px)</option>
+            <option value="9px">Lega (9px)</option>
+          </select>
+        </div>
+        <div>
+          <label>Tinggi Ruang Tanda Tangan</label>
+          <select id="cfgTtdSpace" onchange="terapkanLayoutPrint()">
+            <option value="42px">Pendek (42px)</option>
+            <option value="56px" selected>Standar (56px)</option>
+            <option value="76px">Panjang (76px)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. PENGATURAN DINAMIS PEJABAT & MAPEL -->
+    <div class="panel no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2>Pengaturan Dinamis Pejabat, Wali Kelas &amp; Mata Pelajaran</h2>
+        <button class="btn-soft" onclick="muatKonfigurasi()">Muat Ulang dari Sheet</button>
+      </div>
+      <div class="grid-4">
+        <div><label>Tahun Ajaran</label><input id="cfgTA" value="2026/2027"></div>
+        <div>
+          <label>Semester</label>
+          <select id="cfgSem"><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option></select>
+        </div>
+        <div><label>Kota &amp; Tanggal Cetak</label><input id="cfgKotaTgl" placeholder="Sidoarjo, 19 Desember 2026"></div>
+        <div><label>Nama Kepala PKBM (Aktif)</label><input id="cfgKepsek" placeholder="Isi nama kepala PKBM aktif"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-green" onclick="simpanPengaturan()">Simpan Pengaturan Sekolah</button>
+      </div>
+
+      <hr style="margin:16px 0; border:0; border-top:1px solid #e2e8f0;">
+
+      <div class="grid-4">
+        <div>
+          <label>Jenjang</label>
+          <select id="tgsJenjang">
+            <option value="Paket A">Paket A</option>
+            <option value="Paket B">Paket B</option>
+            <option value="Paket C">Paket C</option>
+          </select>
+        </div>
+        <div><label>Kelas (1–12)</label><input id="tgsKelas" placeholder="Cth: 1-3 atau 4-6 atau 4"></div>
+        <div><label>Wali Kelas</label><input id="tgsWali" placeholder="Nama wali kelas aktif"></div>
+        <div><label>Tutor Mata Pelajaran</label><input id="tgsTutor" placeholder="Nama tutor mapel aktif"></div>
+      </div>
+      <div class="grid-3" style="margin-top:10px;">
+        <div style="grid-column: span 2;"><label>Mata Pelajaran (Bisa ditambah/dikurangi)</label><input id="tgsMapel" placeholder="Cth: PAI & Budi Pekerti"></div>
+        <div><label>Urutan</label><input id="tgsUrutan" type="number" value="1" min="1"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-blue" onclick="simpanPenugasan()">Tambah / Perbarui Penugasan Mapel</button>
+      </div>
+    </div>
+
+    <!-- 2. PILIH SANTRI & TARIK NILAI HARIAN -->
+    <div class="panel no-print">
+      <h2>Pilih Santri &amp; Agregasi Nilai Harian</h2>
+      <div class="grid-4">
+        <div><label>Santri</label><select id="selSantri" onchange="onSantriChange()"></select></div>
+        <div>
+          <label>Profil Mapel</label>
+          <select id="selProfilMapel" onchange="renderTabelMapel()">
+            <option value="PAKET_A_1_3">Paket A Kelas 1–3</option>
+            <option value="PAKET_A_4_6" selected>Paket A Kelas 4–6</option>
+            <option value="PAKET_B">Paket B (Kelas 7–9)</option>
+            <option value="PAKET_C">Paket C (Kelas 10–12)</option>
+          </select>
+        </div>
+        <div><label>Wali Kelas Rapor Ini</label><input id="rptWaliKelas" oninput="syncTtd()"></div>
+        <div><label>Keputusan</label><select id="rptKeputusan"><option value="Proses">Proses</option><option value="Naik Kelas">Naik Kelas</option><option value="Lulus">Lulus</option></select></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>A. Penilaian Karakter (Adab, Kesantunan, Kesabaran, Kejujuran, Sosialisasi)</label><input id="rptKarakter" placeholder="Cth: Baik / Sangat Baik"></div>
+        <div><label>C. Penilaian Akademis (Membaca, Menulis, Konsentrasi, Menceritakan Kembali, Berhitung)</label><input id="rptAkademis" placeholder="Cth: Baik"></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>B. Catatan Karakter</label><textarea id="rptCatKarakter" oninput="syncPreview()"></textarea></div>
+        <div><label>D. Catatan Akademis</label><textarea id="rptCatAkademis" oninput="syncPreview()"></textarea></div>
+      </div>
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>F. Catatan</label><textarea id="rptCatatan" oninput="syncPreview()"></textarea></div>
+        <div><label>G. Saran</label><textarea id="rptSaran" oninput="syncPreview()"></textarea></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-green" onclick="tarikNilaiHarian()">Hitung Otomatis dari Nilai Harian</button>
+        <button class="btn-blue" onclick="simpanSnapshotRapor('Draft')">Simpan Draft</button>
+        <button class="btn-green" onclick="simpanSnapshotRapor('Terbit')">Terbitkan ke Portal Walisantri</button>
+        <button class="btn-dark" onclick="window.print()">Print Rapor Fisik</button>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <!-- 3. LEMBAR RAPOR STANDAR DINAS (SIAP PRINT) -->
+    <div class="rapor-sheet">
+      <div class="rapor-kop">
+        <img id="raporLogoImg" src="logo-pkbm.png" alt="Logo PKBM" class="rapor-logo">
+        <div class="rapor-kop-teks">
+          <h1>RAPOT SEMESTER AKHIR</h1>
+          <p>PKBM Pelita Aushaf Indonesia • <span id="prevPeriode">Tahun Pelajaran 2026/2027 — Semester Ganjil</span></p>
+        </div>
+      </div>
+
+      <table class="meta-table">
+        <tr><td style="width:140px;">Nama Santri</td><td>: <b id="prevNama">-</b></td><td style="width:110px;">NIS / NISN</td><td>: <span id="prevNis">-</span></td></tr>
+        <tr><td>Jenjang / Kelas</td><td>: <span id="prevKelas">-</span></td><td>Keputusan</td><td>: <span id="prevKeputusan">Proses</span></td></tr>
+      </table>
+
+      <div class="sec-title">A. Penilaian Karakter &amp; B. Catatan Karakter</div>
+      <div style="font-size:13px; margin-bottom:4px;">Predikat: <span id="prevKarakter">-</span></div>
+      <div style="font-size:13px; white-space:pre-line;" id="prevCatKarakter">-</div>
+
+      <div class="sec-title">C. Penilaian Akademis &amp; D. Catatan Akademis</div>
+      <div style="font-size:13px; margin-bottom:4px;">Predikat: <span id="prevAkademis">-</span></div>
+      <div style="font-size:13px; white-space:pre-line;" id="prevCatAkademis">-</div>
+
+      <div class="sec-title">E. Kompetensi Mata Pelajaran</div>
+      <table class="mapel-table">
+        <thead>
+          <tr>
+            <th style="width:38px;">No</th>
+            <th>Mata Pelajaran</th>
+            <th>Tutor Mapel</th>
+            <th>Batas Materi</th>
+            <th>Deskripsi</th>
+            <th style="width:68px;">Nilai</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyMapel"></tbody>
+      </table>
+
+      <div class="sec-title">F. Catatan &amp; G. Saran</div>
+      <div style="font-size:13px; white-space:pre-line;" id="prevCatatan">-</div>
+      <div style="font-size:13px; white-space:pre-line; margin-top:4px;" id="prevSaran">-</div>
+
+      <div class="sec-title">H. Tanggapan Orang Tua / Wali</div>
+      <div style="border:1px solid #111827; min-height:54px; padding:8px; font-size:12.5px;" id="prevTanggapanOrtu">-</div>
+
+      <div style="text-align:right; font-size:13px; margin-top:16px;" id="prevKotaTgl">Sidoarjo</div>
+      <div class="ttd-grid">
+        <div>Orang Tua / Wali<div class="space-ttd"></div>( ........................................ )</div>
+        <div>Wali Kelas<div class="space-ttd"></div><b id="prevWaliKelas">( ........................................ )</b></div>
+      </div>
+      <div class="ttd-kepsek">
+        Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia
+        <div class="space-ttd"></div>
+        <b id="prevKepsek">( ........................................ )</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
+    const LOGO_STORAGE_KEY = "pkbm_rapor_logo_dataurl";
+    const LAYOUT_STORAGE_KEY = "pkbm_rapor_layout_cfg";
+
+    const DEFAULT_MAPEL = {
+      "PAKET_A_1_3": ["PAI & Budi Pekerti", "Bahasa Arab", "Bahasa Indonesia", "Matematika", "IPAS", "Pend. Pancasila", "Bahasa Inggris", "Tahfidz"],
+      "PAKET_A_4_6": ["PAI & Budi Pekerti", "Bahasa Arab", "Bahasa Indonesia", "Matematika", "IPAS", "Pend. Pancasila", "Bahasa Inggris", "Bahasa Jawa", "Tahfidz"],
+      "PAKET_B": ["PAI & Budi Pekerti", "Pend. Pancasila", "Bahasa Indonesia", "Matematika", "IPA", "IPS", "Bahasa Inggris", "Informatika", "Pemberdayaan & Keterampilan"],
+      "PAKET_C": ["PAI & Budi Pekerti", "Pend. Pancasila", "Bahasa Indonesia", "Matematika", "Bahasa Inggris", "Sejarah", "Mapel Pilihan", "Keterampilan Vokasi"]
+    };
+
+    let daftarSantri = [];
+    let daftarPenugasan = [];
+    let nilaiMapelAgg = {};
+
+    function setStatus(msg) { document.getElementById("statusMsg").textContent = msg; }
+
+    function terapkanLogoTersimpan() {
+      const saved = localStorage.getItem(LOGO_STORAGE_KEY);
+      const src = saved || "logo-pkbm.png";
+      document.getElementById("raporLogoImg").src = src;
+      document.getElementById("miniLogoPreview").src = src;
+    }
+
+    function handleUploadLogo(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, ev.target.result);
+          terapkanLogoTersimpan();
+          setStatus("Logo lembaga berhasil ditempel dan disimpan untuk cetak.");
+        } catch (err) {
+          setStatus("Ukuran logo terlalu besar untuk disimpan lokal; tetap tampil di sesi ini.");
+          document.getElementById("raporLogoImg").src = ev.target.result;
+          document.getElementById("miniLogoPreview").src = ev.target.result;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoDefault() {
+      localStorage.removeItem(LOGO_STORAGE_KEY);
+      document.getElementById("fileLogoInput").value = "";
+      terapkanLogoTersimpan();
+      setStatus("Logo dikembalikan ke logo-pkbm.png.");
+    }
+
+    function muatLayoutPrint() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) || "{}");
+        if (cfg.logoSize) document.getElementById("cfgLogoSize").value = cfg.logoSize;
+        if (cfg.margin) document.getElementById("cfgMargin").value = cfg.margin;
+        if (cfg.rowPad) document.getElementById("cfgRowPad").value = cfg.rowPad;
+        if (cfg.ttdSpace) document.getElementById("cfgTtdSpace").value = cfg.ttdSpace;
+      } catch (e) {}
+      terapkanLayoutPrint(false);
+    }
+
+    function terapkanLayoutPrint(save = true) {
+      const cfg = {
+        logoSize: document.getElementById("cfgLogoSize").value,
+        margin: document.getElementById("cfgMargin").value,
+        rowPad: document.getElementById("cfgRowPad").value,
+        ttdSpace: document.getElementById("cfgTtdSpace").value
+      };
+      const root = document.documentElement.style;
+      root.setProperty("--logo-size", cfg.logoSize);
+      root.setProperty("--print-margin", cfg.margin);
+      root.setProperty("--row-pad", cfg.rowPad);
+      root.setProperty("--ttd-space", cfg.ttdSpace);
+      if (save) localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(cfg));
+    }
+
+    async function init() {
+      terapkanLogoTersimpan();
+      muatLayoutPrint();
+      await Promise.all([muatSantri(), muatKonfigurasi()]);
+      onSantriChange();
+    }
+
+    async function muatSantri() {
+      const res = await fetch(`${API_URL}?action=get_all_santri`);
+      const json = await res.json();
+      daftarSantri = (json && json.data) || [];
+      const sel = document.getElementById("selSantri");
+      sel.innerHTML = daftarSantri.map(s => `<option value="${s.nis}">${s.nama} (${s.nis} • ${s.jenjang} ${s.kelas})</option>`).join("");
+    }
+
+    async function muatKonfigurasi() {
+      const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
+      const json = await res.json();
+      if (!json || !json.success) return;
+      const cfg = json.pengaturan || {};
+      if (cfg.tahun_ajaran_aktif) document.getElementById("cfgTA").value = cfg.tahun_ajaran_aktif;
+      if (cfg.semester_aktif) document.getElementById("cfgSem").value = cfg.semester_aktif;
+      if (cfg.kota_tanggal_cetak) document.getElementById("cfgKotaTgl").value = cfg.kota_tanggal_cetak;
+      if (cfg.kepala_pkbm) document.getElementById("cfgKepsek").value = cfg.kepala_pkbm;
+      daftarPenugasan = json.penugasan || [];
+      renderTabelMapel();
+      syncPreview();
+    }
+
+    async function simpanPengaturan() {
+      const payload = {
+        action: "simpan_pengaturan_raport",
+        pengaturan: {
+          tahun_ajaran_aktif: document.getElementById("cfgTA").value.trim(),
+          semester_aktif: document.getElementById("cfgSem").value,
+          kota_tanggal_cetak: document.getElementById("cfgKotaTgl").value.trim(),
+          kepala_pkbm: document.getElementById("cfgKepsek").value.trim()
+        }
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      setStatus(json.message || "Tersimpan.");
+      syncPreview();
+    }
+
+    async function simpanPenugasan() {
+      const payload = {
+        action: "simpan_penugasan_kelas",
+        jenjang: document.getElementById("tgsJenjang").value,
+        kelas: document.getElementById("tgsKelas").value.trim(),
+        waliKelas: document.getElementById("tgsWali").value.trim(),
+        mapel: document.getElementById("tgsMapel").value.trim(),
+        tutorMapel: document.getElementById("tgsTutor").value.trim(),
+        urutan: Number(document.getElementById("tgsUrutan").value || 99),
+        aktif: "YA"
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      setStatus(json.message || "Penugasan tersimpan.");
+      await muatKonfigurasi();
+    }
+
+    function getSantriAktif() {
+      const nis = document.getElementById("selSantri").value;
+      return daftarSantri.find(s => s.nis === nis) || null;
+    }
+
+    function onSantriChange() {
+      const s = getSantriAktif();
+      if (!s) return;
+      const jg = (s.jenjang || "").toLowerCase();
+      const klsNum = parseInt(String(s.kelas || "").replace(/[^0-9]/g, ""), 10) || 0;
+      const selProfil = document.getElementById("selProfilMapel");
+      if (jg.includes("paket c")) selProfil.value = "PAKET_C";
+      else if (jg.includes("paket b")) selProfil.value = "PAKET_B";
+      else if (jg.includes("paket a") && klsNum > 0 && klsNum <= 3) selProfil.value = "PAKET_A_1_3";
+      else selProfil.value = "PAKET_A_4_6";
+
+      const matchWali = daftarPenugasan.find(p => p.jenjang.toLowerCase() === jg && p.waliKelas);
+      if (matchWali) document.getElementById("rptWaliKelas").value = matchWali.waliKelas;
+
+      nilaiMapelAgg = {};
+      renderTabelMapel();
+      syncPreview();
+    }
+
+    function getRowsMapelAktif() {
+      const s = getSantriAktif();
+      const profil = document.getElementById("selProfilMapel").value;
+      const jenjangTarget = profil.startsWith("PAKET_C") ? "paket c" : profil.startsWith("PAKET_B") ? "paket b" : "paket a";
+      const klsStr = s ? String(s.kelas || "").toLowerCase() : "";
+
+      const custom = daftarPenugasan.filter(p =>
+        p.jenjang.toLowerCase() === jenjangTarget &&
+        (!p.kelas || !klsStr || klsStr.includes(p.kelas.toLowerCase()) || p.kelas.includes("-"))
+      );
+      if (custom.length > 0) {
+        return custom.map(p => ({ mapel: p.mapel, tutor: p.tutorMapel || "-" }));
+      }
+      return (DEFAULT_MAPEL[profil] || DEFAULT_MAPEL.PAKET_A_4_6).map(m => ({ mapel: m, tutor: "-" }));
+    }
+
+    function renderTabelMapel() {
+      const rows = getRowsMapelAktif();
+      const tbody = document.getElementById("tbodyMapel");
+      tbody.innerHTML = rows.map((r, i) => {
+        const key = r.mapel.toLowerCase();
+        const agg = nilaiMapelAgg[key] || { nilai: "", batas: "", deskripsi: "" };
+        return `
+          <tr>
+            <td>${i + 1}</td>
+            <td><b>${r.mapel}</b></td>
+            <td><input data-key="${key}" class="in-tutor" value="${agg.tutor || r.tutor}" style="padding:4px 6px;font-size:12px;"></td>
+            <td><input data-key="${key}" class="in-batas" value="${agg.batas}" placeholder="Batas materi" style="padding:4px 6px;font-size:12px;"></td>
+            <td><input data-key="${key}" class="in-desc" value="${agg.deskripsi}" placeholder="Deskripsi capaian" style="padding:4px 6px;font-size:12px;"></td>
+            <td><input data-key="${key}" class="in-nilai" value="${agg.nilai}" placeholder="-" style="padding:4px 6px;font-size:12px;text-align:center;"></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function tarikNilaiHarian() {
+      const s = getSantriAktif();
+      if (!s) return;
+      const ta = encodeURIComponent(document.getElementById("cfgTA").value.trim());
+      const sem = encodeURIComponent(document.getElementById("cfgSem").value);
+      const res = await fetch(`${API_URL}?action=get_nilai_santri&nis=${encodeURIComponent(s.nis)}&tahunAjaran=${ta}&semester=${sem}`);
+      const json = await res.json();
+      const list = (json && json.data) || [];
+
+      const group = {};
+      list.forEach(item => {
+        const k = String(item.mapel || "").trim().toLowerCase();
+        if (!k) return;
+        if (!group[k]) group[k] = { sum: 0, count: 0, tutor: item.tutor || "-", notes: [] };
+        group[k].sum += Number(item.nilaiAngka || 0);
+        group[k].count += 1;
+        if (item.tutor) group[k].tutor = item.tutor;
+        if (item.catatan && item.catatan !== "-") group[k].notes.push(item.catatan);
+      });
+
+      nilaiMapelAgg = {};
+      Object.keys(group).forEach(k => {
+        const g = group[k];
+        const avg = (g.sum / g.count).toFixed(1);
+        nilaiMapelAgg[k] = {
+          nilai: avg,
+          tutor: g.tutor,
+          batas: `Rekap ${g.count} penilaian`,
+          deskripsi: g.notes.slice(-2).join("; ") || `Rata-rata nilai ${avg}`
+        };
+      });
+      renderTabelMapel();
+      setStatus(`Berhasil menghitung ${Object.keys(group).length} mata pelajaran dari nilai harian.`);
+    }
+
+    function kumpulkanDataMapel() {
+      const out = [];
+      document.querySelectorAll("#tbodyMapel tr").forEach((tr, idx) => {
+        const mapel = tr.children[1].textContent.trim();
+        const tutor = tr.querySelector(".in-tutor").value.trim();
+        const batas = tr.querySelector(".in-batas").value.trim();
+        const deskripsi = tr.querySelector(".in-desc").value.trim();
+        const nilai = tr.querySelector(".in-nilai").value.trim();
+        out.push({ no: idx + 1, mapel, tutor, batas, deskripsi, nilai });
+      });
+      return out;
+    }
+
+    function syncTtd() {
+      document.getElementById("prevWaliKelas").textContent = document.getElementById("rptWaliKelas").value.trim() || "( ........................................ )";
+    }
+
+    function syncPreview() {
+      const s = getSantriAktif();
+      document.getElementById("prevPeriode").textContent = `Tahun Pelajaran ${document.getElementById("cfgTA").value} — Semester ${document.getElementById("cfgSem").value}`;
+      document.getElementById("prevNama").textContent = s ? s.nama : "-";
+      document.getElementById("prevNis").textContent = s ? `${s.nis} / ${s.nisn || "-"}` : "-";
+      document.getElementById("prevKelas").textContent = s ? `${s.jenjang} • ${s.kelas}` : "-";
+      document.getElementById("prevKeputusan").textContent = document.getElementById("rptKeputusan").value;
+      document.getElementById("prevKarakter").textContent = document.getElementById("rptKarakter").value || "-";
+      document.getElementById("prevAkademis").textContent = document.getElementById("rptAkademis").value || "-";
+      document.getElementById("prevCatKarakter").textContent = document.getElementById("rptCatKarakter").value || "-";
+      document.getElementById("prevCatAkademis").textContent = document.getElementById("rptCatAkademis").value || "-";
+      document.getElementById("prevCatatan").textContent = document.getElementById("rptCatatan").value || "-";
+      document.getElementById("prevSaran").textContent = document.getElementById("rptSaran").value || "-";
+      document.getElementById("prevKotaTgl").textContent = document.getElementById("cfgKotaTgl").value || "Sidoarjo";
+      document.getElementById("prevKepsek").textContent = document.getElementById("cfgKepsek").value.trim() || "( ........................................ )";
+      syncTtd();
+    }
+
+    async function simpanSnapshotRapor(statusPublish) {
+      const s = getSantriAktif();
+      if (!s) return;
+      const payload = {
+        action: "simpan_raport_digital",
+        tahunAjaran: document.getElementById("cfgTA").value.trim(),
+        semester: document.getElementById("cfgSem").value,
+        nis: s.nis,
+        namaSantri: s.nama,
+        jenjang: s.jenjang,
+        kelas: s.kelas,
+        templateType: document.getElementById("selProfilMapel").value,
+        dataJson: {
+          kepalaPkbm: document.getElementById("cfgKepsek").value.trim(),
+          waliKelas: document.getElementById("rptWaliKelas").value.trim(),
+          kotaTanggal: document.getElementById("cfgKotaTgl").value.trim(),
+          karakterPredikat: document.getElementById("rptKarakter").value.trim(),
+          akademisPredikat: document.getElementById("rptAkademis").value.trim(),
+          catatanKarakter: document.getElementById("rptCatKarakter").value.trim(),
+          catatanAkademis: document.getElementById("rptCatAkademis").value.trim(),
+          saran: document.getElementById("rptSaran").value.trim(),
+          mapel: kumpulkanDataMapel()
+        },
+        catatanWaliKelas: document.getElementById("rptCatatan").value.trim() || "-",
+        keputusan: document.getElementById("rptKeputusan").value,
+        statusPublish,
+        updatedBy: document.getElementById("rptWaliKelas").value.trim() || "Tutor"
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      setStatus(json.message || "Snapshot rapor tersimpan.");
+    }
+
+    init();
+  </script>
+</body>
+</html>
