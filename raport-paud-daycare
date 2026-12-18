@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rapor PAUD Sentra &amp; Daycare Bayi - PKBM Pelita Aushaf Indonesia</title>
+  <link rel="icon" type="image/png" href="logo-pkbm.png" />
+  <style>
+    :root {
+      --green: #0d7a5f;
+      --green-dark: #0a5c48;
+      --line: #cbd5e1;
+      --text: #111827;
+      --muted: #4b5563;
+      --blue: #1d4ed8;
+      --print-margin: 11mm;
+      --kop-width: 100%;
+      --kop-height: 96px;
+      --row-pad: 6px;
+      --ttd-space: 52px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6f4;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 18px auto; padding: 0 14px; }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 18px; color: var(--green-dark); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 13.5px;
+      background: #fff;
+    }
+    input[type="range"] { padding: 0; border: 0; background: transparent; }
+    textarea { min-height: 66px; resize: vertical; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-dark { background: #1f2937; color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #111827; }
+
+    .rapor-sheet {
+      background: #fff;
+      border: 1.5px solid #111827;
+      padding: 22px 26px;
+      border-radius: 6px;
+    }
+    .rapor-kop {
+      border-bottom: 2.5px solid #111827;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .rapor-kop-banner {
+      display: none;
+      width: var(--kop-width);
+      max-width: 100%;
+      height: auto;
+      max-height: var(--kop-height);
+      margin: 0 auto 6px;
+      object-fit: contain;
+    }
+    .rapor-kop.has-kop-banner .rapor-kop-banner { display: block; }
+    .rapor-kop h1 { margin: 0; font-size: 17px; letter-spacing: 0.4px; }
+    .rapor-kop p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+
+    .meta-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-bottom: 12px; }
+    .meta-table td { padding: 3px 6px; vertical-align: top; }
+    .sec-title { font-weight: 800; font-size: 13px; margin: 12px 0 6px; text-transform: uppercase; color: #0f172a; }
+    .cp-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .cp-table th, .cp-table td {
+      border: 1px solid #111827;
+      padding: var(--row-pad) 8px;
+      vertical-align: top;
+    }
+    .cp-table th { background: #f1f5f9; text-align: left; }
+    .pred-badge {
+      display: inline-block;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ecfdf5;
+      border: 1px solid #0d7a5f;
+      color: #065f46;
+      font-size: 11.5px;
+    }
+    .box-psikotes {
+      border: 1.5px solid #0a5c48;
+      background: #f8fcfa;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.5px;
+    }
+    .legend-note { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+    .ttd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 18px;
+      font-size: 12.5px;
+      text-align: center;
+    }
+    .ttd-kepsek { margin-top: 18px; text-align: center; font-size: 12.5px; }
+    .space-ttd { height: var(--ttd-space); }
+    .status-msg { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--green-dark); }
+    .media-preview-mini {
+      width: 96px; height: 42px; object-fit: contain;
+      border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; padding: 3px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .wrap { max-width: 100%; margin: 0; padding: 0; }
+      .rapor-sheet { border: 0; padding: 0; }
+      .cp-table tr, .box-psikotes, .ttd-grid, .ttd-kepsek { break-inside: avoid; page-break-inside: avoid; }
+      @page { size: A4 portrait; margin: var(--print-margin); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- PANEL KOP & CETAK (TUTOR PAUD & DAYCARE) -->
+    <div class="panel no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h2>Rapor PAUD Sentra &amp; Daycare Bayi (Cetak Tutor &amp; Digital Walisantri)</h2>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn-dark" onclick="window.print()">Print Rapor Sekarang</button>
+        </div>
+      </div>
+
+      <div class="grid-4" style="align-items:end; margin-bottom:10px;">
+        <div>
+          <label>Unggah Kop Surat Terkini (Banner)</label>
+          <input type="file" id="fileKopInput" accept="image/*" onchange="handleUploadKop(event)">
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <img id="miniKopPreview" src="logo-pkbm.png" alt="Preview Kop" class="media-preview-mini">
+          <button class="btn-soft" type="button" onclick="resetKopDefault()">Reset Kop</button>
+        </div>
+        <div>
+          <label>Lebar Kop Surat (%)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="range" id="cfgKopWidthRange" min="50" max="100" value="100" oninput="syncKopWidthFromRange()">
+            <input type="number" id="cfgKopWidth" min="30" max="100" value="100" style="width:70px;" oninput="terapkanLayoutPrint()">
+          </div>
+        </div>
+        <div>
+          <label>Tinggi Kop (px) &amp; Margin</label>
+          <div style="display:flex; gap:6px;">
+            <select id="cfgKopHeight" onchange="terapkanLayoutPrint()">
+              <option value="76px">76px</option>
+              <option value="96px" selected>96px</option>
+              <option value="122px">122px</option>
+            </select>
+            <select id="cfgMargin" onchange="terapkanLayoutPrint()">
+              <option value="8mm">8mm</option>
+              <option value="11mm" selected>11mm</option>
+              <option value="16mm">16mm</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div>
+          <label>Jenis Rapor / Program</label>
+          <select id="selProgram" onchange="onProgramChange()">
+            <option value="DAYCARE_BAYI">Daycare Bayi (0–12 Bulan)</option>
+            <option value="SENTRA_KP">PAUD Sentra — KP (1–4 Tahun)</option>
+            <option value="SENTRA_PG">PAUD Sentra — PG (4–5 Tahun)</option>
+            <option value="SENTRA_TKA">PAUD Sentra — TK A (5–6 Tahun)</option>
+            <option value="SENTRA_TKB">PAUD Sentra — TK B (+ Psikotes SD)</option>
+          </select>
+        </div>
+        <div><label>Santri</label><select id="selSantri" onchange="onSantriChange()"></select></div>
+        <div><label>Tahun Ajaran</label><input id="cfgTA" value="2026/2027" oninput="syncPreview()"></div>
+        <div>
+          <label>Semester</label>
+          <select id="cfgSem" onchange="syncPreview()">
+            <option value="Ganjil">Ganjil</option>
+            <option value="Genap">Genap</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- PANEL INPUT PREDIKAT, NARASI & PSIKOTES TK B -->
+    <div class="panel no-print">
+      <h2>Pengisian Predikat, Narasi Murni &amp; Pengesahan</h2>
+      <div class="grid-4">
+        <div><label>Wali Kelas / Pengasuh</label><input id="inWali" placeholder="Nama tutor/pengasuh" oninput="syncPreview()"></div>
+        <div><label>Kepala PKBM</label><input id="inKepsek" placeholder="Nama Kepala PKBM" oninput="syncPreview()"></div>
+        <div><label>Kota &amp; Tanggal Cetak</label><input id="inKotaTgl" placeholder="Sidoarjo, 19 Desember 2026" oninput="syncPreview()"></div>
+        <div>
+          <label>Keputusan / Keterangan</label>
+          <select id="inKeputusan" onchange="syncPreview()">
+            <option value="Melanjutkan Stimulasi / Fase">Melanjutkan Stimulasi / Fase</option>
+            <option value="Naik ke Kelompok Berikutnya">Naik ke Kelompok Berikutnya</option>
+            <option value="Siap Transisi Kelas 1 SD">Siap Transisi Kelas 1 SD</option>
+            <option value="Perlu Pendampingan Lanjutan">Perlu Pendampingan Lanjutan</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:10px;">
+        <div>
+          <label id="lblPred1">Predikat Elemen 1</label>
+          <select id="pred1" onchange="syncPreview()">
+            <option value="BSB">BSB — Berkembang Sangat Baik</option>
+            <option value="BSH" selected>BSH — Berkembang Sesuai Harapan</option>
+            <option value="MB">MB — Mulai Berkembang</option>
+            <option value="BB">BB — Belum Berkembang</option>
+          </select>
+        </div>
+        <div>
+          <label id="lblPred2">Predikat Elemen 2</label>
+          <select id="pred2" onchange="syncPreview()">
+            <option value="BSB">BSB — Berkembang Sangat Baik</option>
+            <option value="BSH" selected>BSH — Berkembang Sesuai Harapan</option>
+            <option value="MB">MB — Mulai Berkembang</option>
+            <option value="BB">BB — Belum Berkembang</option>
+          </select>
+        </div>
+        <div>
+          <label id="lblPred3">Predikat Elemen 3</label>
+          <select id="pred3" onchange="syncPreview()">
+            <option value="BSB">BSB — Berkembang Sangat Baik</option>
+            <option value="BSH" selected>BSH — Berkembang Sesuai Harapan</option>
+            <option value="MB">MB — Mulai Berkembang</option>
+            <option value="BB">BB — Belum Berkembang</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:10px;">
+        <div><label id="lblNar1">Narasi Murni Elemen 1</label><textarea id="nar1" oninput="syncPreview()"></textarea></div>
+        <div><label id="lblNar2">Narasi Murni Elemen 2</label><textarea id="nar2" oninput="syncPreview()"></textarea></div>
+        <div><label id="lblNar3">Narasi Murni Elemen 3</label><textarea id="nar3" oninput="syncPreview()"></textarea></div>
+      </div>
+
+      <!-- BLOK KHUSUS TK B: HASIL PSIKOTES KESIAPAN MASUK SD -->
+      <div id="panelPsikotesTkb" style="display:none; margin-top:12px; padding:12px; border:1.5px solid #0d7a5f; border-radius:12px; background:#f0fdf4;">
+        <h3 style="margin:0 0 8px; font-size:14px; color:var(--green-dark);">Hasil Psikotes Psikolog — Kesiapan Masuk SD (Khusus TK B)</h3>
+        <div class="grid-3">
+          <div><label>Psikolog Pemeriksa</label><input id="psiPsikolog" value="Jos Bramasto, S.Psi (Psikolog)" oninput="syncPreview()"></div>
+          <div><label>Tanggal Pemeriksaan</label><input type="date" id="psiTanggal" oninput="syncPreview()"></div>
+          <div>
+            <label>Status Kesiapan SD</label>
+            <select id="psiStatus" onchange="syncPreview()">
+              <option value="Siap Masuk SD">Siap Masuk SD</option>
+              <option value="Siap dengan Penguatan Ringan">Siap dengan Penguatan Ringan</option>
+              <option value="Perlu Maturasi / Pendampingan Tambahan">Perlu Maturasi / Pendampingan Tambahan</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <div><label>Ringkasan Kognitif, Atensi &amp; Kematangan Emosi</label><textarea id="psiRingkasan" oninput="syncPreview()"></textarea></div>
+          <div><label>Rekomendasi Psikolog untuk Orang Tua &amp; Kelas 1</label><textarea id="psiRekomendasi" oninput="syncPreview()"></textarea></div>
+        </div>
+      </div>
+
+      <div class="grid-4" style="margin-top:10px;">
+        <div><label>Hadir (Hari)</label><input type="number" id="absHadir" value="0" min="0" oninput="syncPreview()"></div>
+        <div><label>Sakit (Hari)</label><input type="number" id="absSakit" value="0" min="0" oninput="syncPreview()"></div>
+        <div><label>Izin (Hari)</label><input type="number" id="absIzin" value="0" min="0" oninput="syncPreview()"></div>
+        <div><label>Capaian Tahfidz / Ummi</label><input id="inQuran" placeholder="Cth: Iqro 1 / 5 ayat" oninput="syncPreview()"></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div><label>Catatan &amp; Tindak Lanjut Rumah</label><textarea id="inCatatan" oninput="syncPreview()"></textarea></div>
+        <div><label>Status Publikasi Digital (Portal Siswa)</label>
+          <div class="btn-row" style="margin-top:0;">
+            <button type="button" class="btn-green" onclick="tarikAnalisaOtomatis()">Tarik Draf dari Analisa</button>
+            <button type="button" class="btn-blue" onclick="simpanRapor('Draft')">Simpan Draft</button>
+            <button type="button" class="btn-green" onclick="simpanRapor('Terbit')">Terbitkan ke Wali Santri</button>
+          </div>
+        </div>
+      </div>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <!-- LEMBAR RAPOR SIAP PRINT & TAMPIL DI PORTAL SISWA -->
+    <div class="rapor-sheet">
+      <div id="raporKopEl" class="rapor-kop">
+        <img id="raporKopBannerImg" src="" alt="Kop Surat PKBM" class="rapor-kop-banner">
+        <h1 id="prevJudulRapor">LAPORAN PERKEMBANGAN &amp; PEMBELAJARAN</h1>
+        <p id="prevSubJudul">PKBM Pelita Aushaf Indonesia • <span id="prevPeriode">Tahun Ajaran 2026/2027 — Semester Ganjil</span></p>
+      </div>
+
+      <table class="meta-table">
+        <tr>
+          <td style="width:130px;">Nama Anak</td><td>: <b id="prevNama">-</b></td>
+          <td style="width:110px;">NIS / NISN</td><td>: <span id="prevNis">-</span></td>
+        </tr>
+        <tr>
+          <td>Program / Kelompok</td><td>: <span id="prevKelompok">-</span></td>
+          <td>Keputusan</td><td>: <span id="prevKeputusan">-</span></td>
+        </tr>
+      </table>
+
+      <div class="sec-title" id="prevSecTitle">Capaian Perkembangan &amp; Pembelajaran</div>
+      <table class="cp-table">
+        <thead>
+          <tr>
+            <th style="width:24%;">Aspek / Elemen</th>
+            <th style="width:11%;">Predikat</th>
+            <th>Narasi Perkembangan (Murni Positif)</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyCapaian"></tbody>
+      </table>
+      <div class="legend-note">
+        Keterangan Predikat: <b>BB</b> = Belum Berkembang • <b>MB</b> = Mulai Berkembang • <b>BSH</b> = Berkembang Sesuai Harapan • <b>BSB</b> = Berkembang Sangat Baik.
+      </div>
+
+      <div id="prevBoxPsikotes" class="box-psikotes" style="display:none;">
+        <b>Hasil Psikotes Psikolog — Kesiapan Masuk SD</b><br>
+        Pemeriksa: <span id="prevPsiPsikolog">-</span> • Tanggal: <span id="prevPsiTgl">-</span> • Status: <b id="prevPsiStatus">-</b>
+        <div style="margin-top:4px;"><b>Ringkasan:</b> <span id="prevPsiRingkasan">-</span></div>
+        <div style="margin-top:2px;"><b>Rekomendasi:</b> <span id="prevPsiRekomendasi">-</span></div>
+      </div>
+
+      <table class="meta-table" style="margin-top:10px;">
+        <tr>
+          <td><b>Rekap Kehadiran:</b> Hadir <span id="prevHadir">0</span>, Sakit <span id="prevSakit">0</span>, Izin <span id="prevIzin">0</span></td>
+          <td><b>Tahfidz / Mengaji:</b> <span id="prevQuran">-</span></td>
+        </tr>
+      </table>
+
+      <div class="sec-title">Catatan &amp; Tindak Lanjut Orang Tua</div>
+      <div id="prevCatatan" style="border:1px solid #111827; border-radius:6px; padding:8px; font-size:12.5px; min-height:46px; white-space:pre-line;">-</div>
+
+      <div style="text-align:right; font-size:12.5px; margin-top:14px;" id="prevKotaTgl">Sidoarjo</div>
+      <div class="ttd-grid">
+        <div>Orang Tua / Wali Santri<div class="space-ttd"></div>( ........................................ )</div>
+        <div>Wali Kelas / Tutor Pembimbing<div class="space-ttd"></div><b id="prevWali">( ........................................ )</b></div>
+      </div>
+      <div class="ttd-kepsek">
+        Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia
+        <div class="space-ttd"></div>
+        <b id="prevKepsek">( ........................................ )</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
+    const KOP_STORAGE_KEY = "pkbm_rapor_kop_banner_dataurl";
+    const LAYOUT_STORAGE_KEY = "pkbm_rapor_layout_cfg";
+
+    const PROFIL_PROGRAM = {
+      DAYCARE_BAYI: {
+        judul: "RAPOR PERKEMBANGAN DAYCARE (PROGRAM BAYI)",
+        templateType: "DAYCARE",
+        secTitle: "Stimulasi, Pembelajaran & Kesejahteraan Harian Bayi",
+        e1: ["Attachment, Respons & Adab Awal", "BSH", "Ananda menunjukkan kenyamanan saat berinteraksi dengan pengasuh, merespons suara lembut dan kontak mata, serta mulai terbiasa dengan suasana hangat di daycare."],
+        e2: ["Sensori, Motorik & Pembelajaran Bayi", "BSH", "Ananda mengikuti stimulasi RPP harian (tummy time, pelacakan visual, eksplorasi tekstur aman) sesuai tahap usianya dengan penuh rasa ingin tahu."],
+        e3: ["Asupan, Tidur & Regulasi Fisiologis", "BSH", "Pola makan/minum, istirahat, serta kebersihan diri terpantau baik dengan pendampingan pengasuh; kondisi fisik relatif stabil."]
+      },
+      SENTRA_KP: {
+        judul: "RAPOR SENTRA PAUD — KELOMPOK BERMAIN (KP)",
+        templateType: "PAUD_KB",
+        secTitle: "Capaian Fase Fondasi (Berbasis Sentra KP)",
+        e1: ["Nilai Agama & Budi Pekerti (Sentra Imtaq)", "BSH", "Ananda mulai membiasakan salam, doa harian, dan sikap santun saat mengikuti kegiatan sentra."],
+        e2: ["Jati Diri & Kemandirian (Sentra Balok & Sosial)", "MB", "Ananda mulai berani mencoba aktivitas mandiri, mengenal emosi dasar, dan berlatih menunggu giliran dengan arahan lembut."],
+        e3: ["Literasi, Numerasi & STEAM (Sentra Persiapan & Alam)", "BSH", "Ananda antusias menyimak cerita bergambar, mengelompokkan benda sederhana, dan bereksplorasi dengan bahan alam."]
+      },
+      SENTRA_PG: {
+        judul: "RAPOR SENTRA PAUD — PLAY GROUP (PG)",
+        templateType: "PAUD_KB",
+        secTitle: "Capaian Fase Fondasi (Berbasis Sentra PG)",
+        e1: ["Nilai Agama & Budi Pekerti (Sentra Imtaq)", "BSH", "Ananda terbiasa mengucap salam, berdoa, dan menunjukkan kepedulian awal kepada teman di sentra."],
+        e2: ["Jati Diri & Regulasi Diri (Sentra Balok & Sosial)", "BSH", "Ananda mampu berpartisipasi dalam permainan kelompok kecil, merapikan alat main, dan menyampaikan kebutuhan secara sederhana."],
+        e3: ["Literasi, Numerasi & STEAM (Sentra Persiapan & Alam)", "BSH", "Ananda menunjukkan ketertarikan pada simbol huruf/angka konkret, pola sederhana, serta pengamatan bahan alam."]
+      },
+      SENTRA_TKA: {
+        judul: "RAPOR SENTRA PAUD — TK A",
+        templateType: "PAUD_KB",
+        secTitle: "Capaian Fase Fondasi (Berbasis Sentra TK A)",
+        e1: ["Nilai Agama & Budi Pekerti (Sentra Imtaq)", "BSH", "Ananda konsisten mempraktikkan adab sehari-hari, hafalan doa/murojaah, dan sikap menghargai teman."],
+        e2: ["Jati Diri & Kerja Sama (Sentra Balok & Sosial)", "BSH", "Ananda mampu bekerja sama dalam kelompok kecil, mengelola kecewa ringan, dan menyelesaikan tugas sentra."],
+        e3: ["Literasi, Numerasi & STEAM (Sentra Persiapan & Alam)", "BSH", "Ananda mampu menyusun urutan cerita sederhana, memahami konsep jumlah konkret, dan mencatat hasil percobaan sederhana."]
+      },
+      SENTRA_TKB: {
+        judul: "RAPOR SENTRA PAUD — TK B (KESIAPAN SD)",
+        templateType: "PAUD_KB",
+        secTitle: "Capaian Fase Fondasi & Kesiapan Transisi SD (Sentra TK B)",
+        e1: ["Nilai Agama & Budi Pekerti (Sentra Imtaq)", "BSB", "Ananda menunjukkan kematangan adab, tanggung jawab ibadah, serta keteladanan dalam berinteraksi dengan teman."],
+        e2: ["Jati Diri & Fungsi Eksekutif (Sentra Balok & Sosial)", "BSH", "Ananda mampu menuntaskan instruksi 2–3 tahap, mengendalikan impuls, dan bekerja sama dalam proyek mini."],
+        e3: ["Literasi, Numerasi & STEAM (Sentra Persiapan & Alam)", "BSH", "Ananda menunjukkan kesiapan literasi/numerasi fungsional serta kemampuan menjelaskan hasil karya secara runtut."]
+      }
+    };
+
+    let daftarSantri = [];
+    let isWaliView = false;
+
+    function setStatus(msg) { document.getElementById("statusMsg").textContent = msg; }
+
+    function terapkanMediaKop() {
+      const kopBanner = localStorage.getItem(KOP_STORAGE_KEY);
+      const kopEl = document.getElementById("raporKopEl");
+      const bannerImg = document.getElementById("raporKopBannerImg");
+      const miniPrev = document.getElementById("miniKopPreview");
+      if (kopBanner) {
+        bannerImg.src = kopBanner;
+        miniPrev.src = kopBanner;
+        kopEl.classList.add("has-kop-banner");
+      } else {
+        bannerImg.removeAttribute("src");
+        miniPrev.src = "logo-pkbm.png";
+        kopEl.classList.remove("has-kop-banner");
+      }
+    }
+
+    function handleUploadKop(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try { localStorage.setItem(KOP_STORAGE_KEY, ev.target.result); } catch (err) {}
+        terapkanMediaKop();
+        setStatus("Kop surat terkini berhasil dipasang.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetKopDefault() {
+      localStorage.removeItem(KOP_STORAGE_KEY);
+      document.getElementById("fileKopInput").value = "";
+      terapkanMediaKop();
+      setStatus("Kop surat dikembalikan ke default.");
+    }
+
+    function syncKopWidthFromRange() {
+      document.getElementById("cfgKopWidth").value = document.getElementById("cfgKopWidthRange").value;
+      terapkanLayoutPrint();
+    }
+
+    function terapkanLayoutPrint(save = true) {
+      const pct = Math.max(30, Math.min(100, Number(document.getElementById("cfgKopWidth").value || 100)));
+      document.getElementById("cfgKopWidth").value = pct;
+      document.getElementById("cfgKopWidthRange").value = Math.max(50, Math.min(100, pct));
+      const cfg = {
+        kopWidthPct: pct,
+        kopHeight: document.getElementById("cfgKopHeight").value,
+        margin: document.getElementById("cfgMargin").value
+      };
+      const r = document.documentElement.style;
+      r.setProperty("--kop-width", pct + "%");
+      r.setProperty("--kop-height", cfg.kopHeight);
+      r.setProperty("--print-margin", cfg.margin);
+      if (save) localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(cfg));
+    }
+
+    function muatLayoutPrint() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) || "{}");
+        if (cfg.kopWidthPct) {
+          document.getElementById("cfgKopWidth").value = cfg.kopWidthPct;
+          document.getElementById("cfgKopWidthRange").value = cfg.kopWidthPct;
+        }
+        if (cfg.kopHeight) document.getElementById("cfgKopHeight").value = cfg.kopHeight;
+        if (cfg.margin) document.getElementById("cfgMargin").value = cfg.margin;
+      } catch (e) {}
+      terapkanLayoutPrint(false);
+    }
+
+    function onProgramChange() {
+      const prog = document.getElementById("selProgram").value;
+      const cfg = PROFIL_PROGRAM[prog] || PROFIL_PROGRAM.SENTRA_PG;
+      document.getElementById("lblPred1").textContent = "Predikat — " + cfg.e1[0];
+      document.getElementById("lblPred2").textContent = "Predikat — " + cfg.e2[0];
+      document.getElementById("lblPred3").textContent = "Predikat — " + cfg.e3[0];
+      document.getElementById("lblNar1").textContent = "Narasi Murni — " + cfg.e1[0];
+      document.getElementById("lblNar2").textContent = "Narasi Murni — " + cfg.e2[0];
+      document.getElementById("lblNar3").textContent = "Narasi Murni — " + cfg.e3[0];
+
+      if (!document.getElementById("nar1").value) {
+        document.getElementById("pred1").value = cfg.e1[1];
+        document.getElementById("nar1").value = cfg.e1[2];
+        document.getElementById("pred2").value = cfg.e2[1];
+        document.getElementById("nar2").value = cfg.e2[2];
+        document.getElementById("pred3").value = cfg.e3[1];
+        document.getElementById("nar3").value = cfg.e3[2];
+      }
+      document.getElementById("panelPsikotesTkb").style.display = (prog === "SENTRA_TKB") ? "block" : "none";
+      syncPreview();
+    }
+
+    function getSantriAktif() {
+      const nis = document.getElementById("selSantri").value;
+      return daftarSantri.find(s => String(s.nis).toLowerCase() === String(nis).toLowerCase()) || null;
+    }
+
+    function onSantriChange() {
+      const s = getSantriAktif();
+      if (!s) return;
+      const jg = String(s.jenjang || "").toLowerCase();
+      const kls = String(s.kelas || "").toLowerCase();
+      const selProg = document.getElementById("selProgram");
+      if (jg.includes("bayi") || kls.includes("bayi")) selProg.value = "DAYCARE_BAYI";
+      else if (kls.includes("tk b") || jg.includes("tk b")) selProg.value = "SENTRA_TKB";
+      else if (kls.includes("tk a") || jg.includes("tk a")) selProg.value = "SENTRA_TKA";
+      else if (kls.includes("pg") || jg.includes("pg")) selProg.value = "SENTRA_PG";
+      else if (kls.includes("kp") || jg.includes("kp")) selProg.value = "SENTRA_KP";
+      document.getElementById("nar1").value = "";
+      document.getElementById("nar2").value = "";
+      document.getElementById("nar3").value = "";
+      onProgramChange();
+    }
+
+    function syncPreview() {
+      const prog = document.getElementById("selProgram").value;
+      const cfg = PROFIL_PROGRAM[prog] || PROFIL_PROGRAM.SENTRA_PG;
+      const s = getSantriAktif();
+      const isTkb = prog === "SENTRA_TKB";
+
+      document.getElementById("prevJudulRapor").textContent = cfg.judul;
+      document.getElementById("prevPeriode").textContent = `Tahun Ajaran ${document.getElementById("cfgTA").value} — Semester ${document.getElementById("cfgSem").value}`;
+      document.getElementById("prevNama").textContent = s ? s.nama : "-";
+      document.getElementById("prevNis").textContent = s ? `${s.nis} / ${s.nisn || "-"}` : "-";
+      document.getElementById("prevKelompok").textContent = s ? `${s.jenjang} • ${s.kelas}` : cfg.judul;
+      document.getElementById("prevKeputusan").textContent = document.getElementById("inKeputusan").value;
+      document.getElementById("prevSecTitle").textContent = cfg.secTitle;
+
+      const rows = [
+        [cfg.e1[0], document.getElementById("pred1").value, document.getElementById("nar1").value || "-"],
+        [cfg.e2[0], document.getElementById("pred2").value, document.getElementById("nar2").value || "-"],
+        [cfg.e3[0], document.getElementById("pred3").value, document.getElementById("nar3").value || "-"]
+      ];
+      document.getElementById("tbodyCapaian").innerHTML = rows.map(r => `
+        <tr>
+          <td><b>${r[0]}</b></td>
+          <td style="text-align:center;"><span class="pred-badge">${r[1]}</span></td>
+          <td style="white-space:pre-line;">${r[2]}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("prevBoxPsikotes").style.display = isTkb ? "block" : "none";
+      if (isTkb) {
+        document.getElementById("prevPsiPsikolog").textContent = document.getElementById("psiPsikolog").value || "-";
+        document.getElementById("prevPsiTgl").textContent = document.getElementById("psiTanggal").value || "-";
+        document.getElementById("prevPsiStatus").textContent = document.getElementById("psiStatus").value || "-";
+        document.getElementById("prevPsiRingkasan").textContent = document.getElementById("psiRingkasan").value || "-";
+        document.getElementById("prevPsiRekomendasi").textContent = document.getElementById("psiRekomendasi").value || "-";
+      }
+
+      document.getElementById("prevHadir").textContent = document.getElementById("absHadir").value || "0";
+      document.getElementById("prevSakit").textContent = document.getElementById("absSakit").value || "0";
+      document.getElementById("prevIzin").textContent = document.getElementById("absIzin").value || "0";
+      document.getElementById("prevQuran").textContent = document.getElementById("inQuran").value || "-";
+      document.getElementById("prevCatatan").textContent = document.getElementById("inCatatan").value || "-";
+      document.getElementById("prevKotaTgl").textContent = document.getElementById("inKotaTgl").value || "Sidoarjo";
+      document.getElementById("prevWali").textContent = document.getElementById("inWali").value || "( ........................................ )";
+      document.getElementById("prevKepsek").textContent = document.getElementById("inKepsek").value || "( ........................................ )";
+    }
+
+    async function tarikAnalisaOtomatis() {
+      const s = getSantriAktif();
+      if (!s) return;
+      try {
+        const [rBp, rQrn] = await Promise.all([
+          fetch(`${API_URL}?action=get_buku_penghubung_santri&nis=${encodeURIComponent(s.nis)}&role=tutor`),
+          fetch(`${API_URL}?action=get_progress_quran&nis=${encodeURIComponent(s.nis)}`)
+        ]);
+        const jBp = await rBp.json();
+        const jQrn = await rQrn.json();
+        if (jBp.analisa && jBp.analisa.drafNarasi) {
+          document.getElementById("inCatatan").value = jBp.analisa.drafNarasi;
+        }
+        if (jQrn.capaian) {
+          document.getElementById("inQuran").value = `Hafalan ${jQrn.capaian.totalAyat} ayat • Mengaji ${jQrn.capaian.totalHalaman} hal`;
+        }
+        syncPreview();
+        setStatus("Draf catatan & capaian Qur'an berhasil ditarik.");
+      } catch (e) {
+        setStatus("Gagal menarik draf otomatis.");
+      }
+    }
+
+    async function simpanRapor(statusPublish) {
+      const s = getSantriAktif();
+      if (!s) return;
+      const prog = document.getElementById("selProgram").value;
+      const cfg = PROFIL_PROGRAM[prog] || PROFIL_PROGRAM.SENTRA_PG;
+      const payload = {
+        action: "simpan_raport_digital",
+        tahunAjaran: document.getElementById("cfgTA").value.trim(),
+        semester: document.getElementById("cfgSem").value,
+        nis: s.nis,
+        namaSantri: s.nama,
+        jenjang: s.jenjang,
+        kelas: s.kelas,
+        templateType: cfg.templateType,
+        dataJson: {
+          program: prog,
+          waliKelas: document.getElementById("inWali").value.trim(),
+          kepalaPkbm: document.getElementById("inKepsek").value.trim(),
+          kotaTanggal: document.getElementById("inKotaTgl").value.trim(),
+          quran: document.getElementById("inQuran").value.trim(),
+          kehadiran: {
+            hadir: Number(document.getElementById("absHadir").value || 0),
+            sakit: Number(document.getElementById("absSakit").value || 0),
+            izin: Number(document.getElementById("absIzin").value || 0)
+          },
+          elemen: [
+            { aspek: cfg.e1[0], predikat: document.getElementById("pred1").value, narasi: document.getElementById("nar1").value.trim() },
+            { aspek: cfg.e2[0], predikat: document.getElementById("pred2").value, narasi: document.getElementById("nar2").value.trim() },
+            { aspek: cfg.e3[0], predikat: document.getElementById("pred3").value, narasi: document.getElementById("nar3").value.trim() }
+          ],
+          psikotesTkb: prog === "SENTRA_TKB" ? {
+            psikolog: document.getElementById("psiPsikolog").value.trim(),
+            tanggal: document.getElementById("psiTanggal").value,
+            status: document.getElementById("psiStatus").value,
+            ringkasan: document.getElementById("psiRingkasan").value.trim(),
+            rekomendasi: document.getElementById("psiRekomendasi").value.trim()
+          } : null
+        },
+        catatanWaliKelas: document.getElementById("inCatatan").value.trim() || "-",
+        keputusan: document.getElementById("inKeputusan").value,
+        statusPublish,
+        updatedBy: document.getElementById("inWali").value.trim() || "Tutor PAUD/Daycare"
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      setStatus(json.message || `Rapor tersimpan (${statusPublish}).`);
+    }
+
+    async function init() {
+      terapkanMediaKop();
+      muatLayoutPrint();
+      document.getElementById("psiTanggal").valueAsDate = new Date();
+
+      const q = new URLSearchParams(location.search);
+      const nisParam = (q.get("nis") || "").trim();
+      isWaliView = q.get("view") === "wali";
+
+      try {
+        const res = await fetch(`${API_URL}?action=get_all_santri`);
+        const json = await res.json();
+        daftarSantri = (json && json.data) || [];
+        const sel = document.getElementById("selSantri");
+        sel.innerHTML = daftarSantri.map(s => `<option value="${s.nis}">${s.nama} (${s.jenjang} • ${s.kelas})</option>`).join("");
+        if (nisParam) sel.value = nisParam;
+      } catch (e) {}
+
+      if (isWaliView && nisParam) {
+        document.querySelectorAll(".no-print").forEach(el => { el.style.display = "none"; });
+        try {
+          const rPub = await fetch(`${API_URL}?action=get_raport_digital&nis=${encodeURIComponent(nisParam)}&onlyPublished=true`);
+          const jPub = await rPub.json();
+          const latest = (jPub.data && jPub.data[jPub.data.length - 1]) || null;
+          if (latest && latest.dataJson) {
+            const dj = latest.dataJson;
+            if (dj.program) document.getElementById("selProgram").value = dj.program;
+            document.getElementById("cfgTA").value = latest.tahunAjaran || "2026/2027";
+            document.getElementById("cfgSem").value = latest.semester || "Ganjil";
+            document.getElementById("inKeputusan").value = latest.keputusan || "-";
+            document.getElementById("inCatatan").value = latest.catatanWaliKelas || "-";
+            document.getElementById("inWali").value = dj.waliKelas || "";
+            document.getElementById("inKepsek").value = dj.kepalaPkbm || "";
+            document.getElementById("inKotaTgl").value = dj.kotaTanggal || "";
+            document.getElementById("inQuran").value = dj.quran || "-";
+            if (dj.kehadiran) {
+              document.getElementById("absHadir").value = dj.kehadiran.hadir || 0;
+              document.getElementById("absSakit").value = dj.kehadiran.sakit || 0;
+              document.getElementById("absIzin").value = dj.kehadiran.izin || 0;
+            }
+            if (Array.isArray(dj.elemen)) {
+              [0, 1, 2].forEach(idx => {
+                if (dj.elemen[idx]) {
+                  document.getElementById(`pred${idx + 1}`).value = dj.elemen[idx].predikat || "BSH";
+                  document.getElementById(`nar${idx + 1}`).value = dj.elemen[idx].narasi || "";
+                }
+              });
+            }
+            if (dj.psikotesTkb) {
+              document.getElementById("psiPsikolog").value = dj.psikotesTkb.psikolog || "";
+              document.getElementById("psiTanggal").value = dj.psikotesTkb.tanggal || "";
+              document.getElementById("psiStatus").value = dj.psikotesTkb.status || "";
+              document.getElementById("psiRingkasan").value = dj.psikotesTkb.ringkasan || "";
+              document.getElementById("psiRekomendasi").value = dj.psikotesTkb.rekomendasi || "";
+            }
+          }
+        } catch (e) {}
+      }
+
+      onSantriChange();
+    }
+
+    init();
+  </script>
+</body>
+</html>
