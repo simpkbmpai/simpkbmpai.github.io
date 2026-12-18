@@ -185,6 +185,20 @@
     <!-- 2. DASHBOARD TUTOR -->
     <div id="tutorDashboard">
 
+      <!-- BANNER RADAR DINI PSIKOLOG & YAYASAN -->
+      <div id="psikologAlertBanner" style="display:none; background:#fff1f2; border:2px solid #fda4af; border-radius:18px; padding:14px 18px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <b style="color:#9f1239; font-size:14px;">🚨 Radar Dini Psikolog &amp; Yayasan</b>
+            <div id="psikologAlertSummary" style="font-size:13px; color:#4c0519; margin-top:2px;">Memeriksa red flag &amp; kasus konseling...</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red" style="padding:8px 14px; font-size:12.5px;">RPP &amp; Red Flag Hari Ini</button>
+            <button type="button" onclick="bukaModalPantauKasus()" class="btn-action orange" style="padding:8px 14px; font-size:12.5px;">Buka Kasus Konseling</button>
+          </div>
+        </div>
+      </div>
+
       <div id="unitSwitcherBar" class="unit-switcher-bar">
         <div>
           <span style="font-size:11.5px; color:#fcd34d; font-weight:800; letter-spacing:0.5px;">🧭 MODE PENGAWASAN LINTAS UNIT</span>
@@ -201,6 +215,16 @@
       </div>
 
       <div class="dashboard-grid">
+
+        <!-- 0. RPP HARIAN & RADAR RED FLAG -->
+        <div class="tutor-card" id="cardRppHariIni" style="border: 2px solid #9f1239; background: #fff1f2;">
+          <div>
+            <div class="tutor-card-icon" style="background:#ffe4e6; color:#9f1239;">🩺</div>
+            <h3 style="color:#9f1239;">RPP Hari Ini &amp; Radar Red Flag</h3>
+            <p>Cek RPP 40 minggu (Bayi–TK B &amp; Daycare SD), peringatan dini PAUD, &amp; antrean konseling aktif.</p>
+          </div>
+          <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka Radar &amp; RPP →</button>
+        </div>
 
         <!-- 1. KARTU EKSEKUTIF YAYASAN -->
         <div class="tutor-card" id="cardEksekutifYayasan" style="border: 2px solid #d97706; background: #0f172a; color: #fff; display: none;">
@@ -292,7 +316,7 @@
           <button type="button" onclick="bukaModalRaportDigital6()" class="btn-action blue">Kelola Raport Digital →</button>
         </div>
 
-        <!-- 7D. RAPOR STANDAR DINAS (BARU) -->
+        <!-- 7D. RAPOR STANDAR DINAS -->
         <div class="tutor-card" id="cardRaporDinas" style="border: 2px solid #0a5c48; background: #eef8f4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">🖨️</div>
@@ -417,6 +441,43 @@
       <div style="text-align: right; margin-top:20px;">
         <button id="btnLogoutTutor" style="color:var(--danger); background:none; border:0; font-weight:800; cursor:pointer; text-decoration:underline;">🔒 Keluar dari Ruang Tutor</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL BARU: RPP HARI INI & RADAR RED FLAG PSIKOLOG / YAYASAN -->
+  <div id="modalRppHariIni" class="modal-overlay">
+    <div class="modal-box" style="max-width:900px;">
+      <button class="modal-close" onclick="tutupModal('modalRppHariIni')">✕</button>
+      <h3 style="margin:0 0 4px; color:#9f1239;">🩺 RPP Hari Ini, Red Flag PAUD &amp; Pendampingan Kasus</h3>
+      <div class="quran-grid-2" style="margin-bottom:12px;">
+        <div>
+          <label>Jenjang / Unit</label>
+          <select id="rppFilterJenjang" onchange="muatRppDanRadar()">
+            <option value="BAYI">Bayi (0–12 bln)</option>
+            <option value="KP1">KP 1 (1–2 th)</option>
+            <option value="KP2">KP 2 (2–3 th)</option>
+            <option value="KP3">KP 3 (3–4 th)</option>
+            <option value="PG">PG (4–5 th)</option>
+            <option value="TKA">TK A (5–6 th)</option>
+            <option value="TKB">TK B (6–7 th)</option>
+            <option value="DSD13">Daycare SD Sore (Kls 1–3)</option>
+            <option value="DSD46">Daycare SD Sore (Kls 4–6)</option>
+          </select>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div><label>Minggu (1–40)</label><input type="number" id="rppFilterMinggu" min="1" max="40" value="1" onchange="muatRppDanRadar()"></div>
+          <div>
+            <label>Hari</label>
+            <select id="rppFilterHari" onchange="muatRppDanRadar()">
+              <option value="Senin">Senin</option><option value="Selasa">Selasa</option>
+              <option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="rppDetailCard" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; font-size:13px; margin-bottom:14px;">Memuat RPP...</div>
+      <h4 style="margin:0 0 6px; color:#9f1239;">Daftar Red Flag PAUD / Daycare &amp; Kasus Konseling Aktif</h4>
+      <div id="radarListBox" style="max-height:240px; overflow-y:auto; font-size:12.5px;">Memuat...</div>
     </div>
   </div>
 
@@ -895,6 +956,76 @@
       return hak;
     }
 
+    function isAkunPsikologAtauYayasan(user) {
+      if (!user) return false;
+      const hak = hitungGabunganHakAkses(user);
+      const role = String(user.role || "").toLowerCase();
+      const kode = String(user.kodeJabatan || user.kode_jabatan || "").toUpperCase();
+      return Boolean(hak.yayasanOut || hak.switcher || role.includes("psikolog") || role.includes("yayasan") || kode.includes("JBT-001") || kode.includes("JBT-002") || kode.includes("JBT-009"));
+    }
+
+    async function sinkronkanRadarPsikologYayasan() {
+      if (!isAkunPsikologAtauYayasan(activeTutor)) return;
+      const banner = document.getElementById("psikologAlertBanner");
+      const summary = document.getElementById("psikologAlertSummary");
+      try {
+        const [resPaud, resKasus] = await Promise.all([
+          fetch(`${API_URL}?action=get_monitoring_analisa_paud`),
+          fetch(`${API_URL}?action=get_kasus_konseling`)
+        ]);
+        const jPaud = await resPaud.json();
+        const jKasus = await resKasus.json();
+        const flags = (jPaud.data || []).filter(a => String(a.statusAlert || "").includes("Merah") || String(a.statusAlert || "").includes("Kuning"));
+        const kasusAktif = (jKasus.data || []).filter(k => String(k.status || "").toLowerCase() !== "selesai");
+        banner.style.display = "block";
+        summary.innerHTML = `Red Flag PAUD/Daycare: <b>${flags.length} anak</b> • Kasus Konseling Aktif/Eskalasi: <b>${kasusAktif.length} kasus</b>`;
+      } catch (e) {}
+    }
+
+    function bukaModalRppHariIni() {
+      document.getElementById("modalRppHariIni").style.display = "flex";
+      const d = new Date();
+      const hariMap = { 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat" };
+      if (hariMap[d.getDay()]) document.getElementById("rppFilterHari").value = hariMap[d.getDay()];
+      muatRppDanRadar();
+    }
+
+    async function muatRppDanRadar() {
+      const jg = encodeURIComponent(document.getElementById("rppFilterJenjang").value);
+      const mgg = encodeURIComponent(document.getElementById("rppFilterMinggu").value);
+      const hr = encodeURIComponent(document.getElementById("rppFilterHari").value);
+      const detail = document.getElementById("rppDetailCard");
+      const radar = document.getElementById("radarListBox");
+
+      try {
+        const [rRpp, rPaud, rKasus] = await Promise.all([
+          fetch(`${API_URL}?action=get_rpp_harian&jenjang=${jg}&minggu=${mgg}&hari=${hr}&limit=1`),
+          fetch(`${API_URL}?action=get_monitoring_analisa_paud`),
+          fetch(`${API_URL}?action=get_kasus_konseling`)
+        ]);
+        const jRpp = await rRpp.json();
+        const item = (jRpp.data && jRpp.data[0]) || null;
+        detail.innerHTML = item
+          ? `<div><b>${item.idRpp}</b> • ${item.jenjang} (${item.usiaTarget}) • Tema: <b>${item.tema}</b></div>
+             <div style="margin-top:4px;"><b>Tujuan:</b> ${item.tujuanPerkembangan}</div>
+             <div><b>Aktivitas:</b> ${item.aktivitasInti}</div>
+             <div style="color:#9f1239; margin-top:4px;"><b>Red Flag:</b> ${item.redFlag}</div>`
+          : "RPP belum ditemukan untuk filter ini (pastikan 1.800 baris sudah diimpor ke tab db_rpp_harian).";
+
+        const jPaud = await rPaud.json();
+        const jKasus = await rKasus.json();
+        const flagsHtml = (jPaud.data || [])
+          .filter(a => String(a.statusAlert || "").includes("Merah") || String(a.statusAlert || "").includes("Kuning"))
+          .map(a => `<div style="padding:8px; border:1px solid #fecdd3; background:#fff1f2; border-radius:10px; margin-bottom:6px;"><b>[PAUD] ${a.nama}</b> (${a.jenjang}) — <span style="color:#9f1239;">${a.statusAlert}</span></div>`);
+        const kasusHtml = (jKasus.data || [])
+          .filter(k => String(k.status || "").toLowerCase() !== "selesai")
+          .map(k => `<div style="padding:8px; border:1px solid #fed7aa; background:#fff7ed; border-radius:10px; margin-bottom:6px;"><b>[Kasus Lv.${k.level}] ${k.namaSantri}</b> (${k.status}) — ${k.catatan}</div>`);
+        radar.innerHTML = [...flagsHtml, ...kasusHtml].join("") || '<div style="color:#059669;">Tidak ada red flag maupun kasus konseling aktif.</div>';
+      } catch (e) {
+        detail.textContent = "Gagal memuat data radar.";
+      }
+    }
+
     function isSantriSesuaiUnitTutor(jenjangSantri) {
       if (!activeTutor) return true;
       const hak = hitungGabunganHakAkses(activeTutor);
@@ -949,6 +1080,7 @@
         ub.textContent = `📍 ${unitLabel}${kodeLabel ? " • " + kodeLabel : ""}`;
       }
       terapkanHakAksesPortal();
+      sinkronkanRadarPsikologYayasan();
     }
 
     async function sinkronkanSesiTutorTerbaru() {
@@ -1027,7 +1159,6 @@
       return cacheSantriAll;
     }
 
-    // ================= INPUT NILAI MAPEL =================
     async function bukaModalInputNilai() {
       document.getElementById("modalInputNilai").style.display = "flex";
       document.getElementById("nilaiInputTgl").valueAsDate = new Date();
@@ -1059,7 +1190,6 @@
       else alert("Gagal: " + json.message);
     });
 
-    // ================= RAPORT DIGITAL 6 TEMPLATE =================
     async function bukaModalRaportDigital6() {
       document.getElementById("modalRaportDigital6").style.display = "flex";
       const list = await pastikanSantriTermuat();
@@ -1125,7 +1255,6 @@
       else alert("Gagal: " + json.message);
     }
 
-    // ================= MONITORING TTD & BALAS RESPON ORTU =================
     function bukaModalMonitoring() {
       document.getElementById("modalMonitoring").style.display = "flex";
       const now = new Date();
@@ -1190,7 +1319,6 @@
       if (json.success) loadResponOrtuTutor();
     }
 
-    // ================= FUNGSI LAMA YANG DIPERTAHANKAN =================
     let hlsCctvInstance = null;
     async function bukaModalCCTV() {
       document.getElementById("modalCctv").style.display = "flex";
