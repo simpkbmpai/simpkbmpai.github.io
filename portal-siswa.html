@@ -204,7 +204,7 @@
 
     .btn-action {
       background: var(--green); color: #fff; border: 0; padding: 11px 20px; border-radius: 12px;
-      font-weight: 800; font-size: 13.5px; cursor: pointer;
+      font-weight: 800; font-size: 13.5px; cursor: pointer; text-decoration: none; display: inline-block;
     }
     .btn-action:hover { background: var(--green-dark); }
 
@@ -236,7 +236,10 @@
   <div class="container">
     <div class="top-bar no-print">
       <a href="index.html" class="btn-nav">← Beranda Website</a>
-      <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Admin Sekolah WA</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
+        <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Admin Sekolah WA</a>
+      </div>
     </div>
 
     <div class="hero">
@@ -557,7 +560,10 @@
 
       <!-- 4. KOTAK DAFTAR TUGAS PEMBIASAAN (KHUSUS KESETARAAN & HS) -->
       <div class="tugas-container" id="cardTugasSiswa">
-        <h3 style="margin:0 0 12px; color:var(--orange);">📌 Tugas & Pembiasaan Mandiri di Rumah</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <h3 style="margin:0; color:var(--orange);">📌 Tugas & Pembiasaan Mandiri di Rumah</h3>
+          <a href="tugas-kelas.html" class="btn-action no-print" style="background:var(--orange); padding:8px 14px; font-size:12.5px;">📤 Buka &amp; Unggah Tugas Kelas →</a>
+        </div>
         <div id="tugasListContainer">
           <div style="color:var(--muted); font-size:13px;">Belum ada tugas/pembiasaan baru dari pengajar.</div>
         </div>
@@ -653,10 +659,10 @@
         </div>
         <div class="action-card" id="cardModulSiswa">
           <div>
-            <h4>📁 Modul & Materi Belajar</h4>
-            <p>Akses arsip materi, modul ajar, dan panduan belajar.</p>
+            <h4>📚 Materi &amp; Tugas Kelas</h4>
+            <p>Baca literasi/PDF/DOC, kerjakan soal, &amp; unggah foto/video/dokumen tugas.</p>
           </div>
-          <a href="portal-siswa.html" class="btn-card">Buka Modul Pembelajaran →</a>
+          <a href="tugas-kelas.html" class="btn-card">Buka Materi &amp; Tugas →</a>
         </div>
         <div class="action-card">
           <div>
@@ -683,10 +689,23 @@
     let currentBulanKey = "all";
     let allRiwayat = [];
 
+    function simpanSesiSantri(json) {
+      const sesi = {
+        nis: json.nis,
+        nama: json.nama,
+        jenjang: json.jenjang || "",
+        kelas: json.kelas || ""
+      };
+      localStorage.setItem("siswaAuth", JSON.stringify(json));
+      localStorage.setItem("santriAuth", JSON.stringify(sesi));
+      sessionStorage.setItem("santriAuth", JSON.stringify(sesi));
+    }
+
     const savedSiswa = localStorage.getItem("siswaAuth") || sessionStorage.getItem("siswaAuth");
     if (savedSiswa) {
       try {
         currentSantri = JSON.parse(savedSiswa);
+        simpanSesiSantri(currentSantri);
         tampilkanDashboard(currentSantri);
       } catch(e){}
     }
@@ -699,7 +718,7 @@
       const res = await fetch(`${API_URL}?action=login_santri&username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}`);
       const json = await res.json();
       if(json.success) {
-        localStorage.setItem("siswaAuth", JSON.stringify(json));
+        simpanSesiSantri(json);
         location.reload();
       } else {
         alert("NIS atau Password salah!");
@@ -709,6 +728,8 @@
     document.getElementById("btnLogoutSiswa").addEventListener("click", () => {
       hentikanStreamCctvSiswa();
       localStorage.removeItem("siswaAuth");
+      localStorage.removeItem("santriAuth");
+      sessionStorage.removeItem("santriAuth");
       location.reload();
     });
 
@@ -787,7 +808,7 @@
         document.getElementById("cardTugasSiswa").style.display = "none";
         document.getElementById("wrapperTabelMapel").style.display = "none";
         document.getElementById("cardCbtSiswa").style.display = "none";
-        document.getElementById("cardModulSiswa").style.display = "none";
+        document.getElementById("cardModulSiswa").style.display = "flex";
         document.getElementById("titleCctvSiswa").textContent = "📹 Pantauan CCTV Ruang Daycare & PAUD NF";
         document.getElementById("descCctvSiswa").textContent = "Khusus Wali Santri Daycare & PAUD NF: memantau aktivitas bermain & belajar ananda di unit PAUD/Daycare.";
       } else {
@@ -1554,3 +1575,6 @@
   </script>
 </body>
 </html>
+```[cite: 12, 14]
+
+Setelah di-*commit* ke `portal-siswa.html`, pastikan `tugas-kelas.html` juga sudah berada di folder *root* repositori `simpkbmpai.github.io`.
