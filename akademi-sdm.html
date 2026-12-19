@@ -179,6 +179,17 @@
       </div>
 
       <hr style="margin:22px 0; border:0; border-top:1px solid var(--line);">
+      <h2 style="margin:0 0 8px; color:var(--green-dark);">Kelola Bab Aktif (Nonaktifkan dari Peta Quest)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Level</th><th>ID Bab</th><th>Judul Bab</th><th>Unit</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tbodyKelolaBabYayasan"></tbody>
+        </table>
+      </div>
+
+      <hr style="margin:22px 0; border:0; border-top:1px solid var(--line);">
 
       <!-- FORM 1: TAMBAH BAB LENGKAP + SOAL SEKALIGUS -->
       <form id="formTambahBabLengkap" onsubmit="submitTambahBabLengkap(event)" style="background:#f8fcfa; border:1.5px solid var(--line); border-radius:18px; padding:18px; margin-bottom:20px;">
@@ -368,6 +379,7 @@
       renderBabGrid();
       renderRaporSdm(jRap);
       renderReviewYayasan();
+      renderKelolaBabYayasan();
     }
 
     function cocokUnit(targetUnit) {
@@ -521,6 +533,36 @@
           </td>
         </tr>
       `).join("");
+    }
+
+    function renderKelolaBabYayasan() {
+      if (!isYayasan(tutorAuth)) return;
+      const tbody = document.getElementById("tbodyKelolaBabYayasan");
+      if (!tbody) return;
+      tbody.innerHTML = babList.length
+        ? babList.map(b => `
+            <tr>
+              <td>L${b.level}</td>
+              <td><b>${b.idBab}</b></td>
+              <td>${b.judulBab}</td>
+              <td>${b.targetUnit}</td>
+              <td>
+                <button type="button" class="btn-amber" style="padding:6px 10px;" onclick="setStatusBab('${b.idBab}','Nonaktif')">🗑️ Nonaktifkan</button>
+              </td>
+            </tr>
+          `).join("")
+        : '<tr><td colspan="5">Tidak ada bab aktif.</td></tr>';
+    }
+
+    async function setStatusBab(idBab, statusBaru) {
+      if (!confirm(`Yakin ingin mengubah status bab ${idBab} menjadi ${statusBaru}? Riwayat nilai tutor tetap aman.`)) return;
+      const res = await fetch(API_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "set_status_bab_sdm", authNip: tutorAuth.username, idBab, status: statusBaru })
+      });
+      const json = await res.json();
+      alert(json.message);
+      muatSemua();
     }
 
     async function reviewAttempt(idAttempt, statusYayasan) {
