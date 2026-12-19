@@ -166,6 +166,7 @@
     <div class="top-bar">
       <a href="index.html" class="btn-nav">← Beranda Website</a>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
         <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Bantuan WA</a>
       </div>
@@ -248,6 +249,7 @@
           </div>
           <div class="card-actions">
             <a href="yayasan-keuangan.html" class="btn-action" style="background:#d97706; color:#fff;">Buka Ruang Yayasan →</a>
+            <a href="akademi-sdm.html" class="btn-action secondary">🎮 Validasi &amp; Modul Akademi SDM</a>
           </div>
         </div>
 
@@ -466,6 +468,19 @@
           </div>
           <div class="card-actions">
             <button type="button" onclick="bukaModalTnaPribadi()" class="btn-action" style="background:#0284c7;">Buka Profil & TNA Saya →</button>
+            <a href="akademi-sdm.html" class="btn-action secondary">🎮 Akademi SDM &amp; Rapor SDM</a>
+          </div>
+        </div>
+
+        <!-- 15B. AKADEMI & PEMBINAAN SDM (MODEL GAME) -->
+        <div class="tutor-card" id="cardAkademiSdm" style="border: 2px solid #059669; background: #ecfdf5;">
+          <div>
+            <div class="tutor-card-icon" style="background:#d1fae5; color:#047857;">🎮</div>
+            <h3>Akademi &amp; Pembinaan SDM</h3>
+            <p>Pembinaan bertahap Level 0–4: literasi, kuis dinamis (soal beda saat mengulang), tugas karya, video praktik, &amp; Rapor SDM.</p>
+          </div>
+          <div class="card-actions">
+            <a href="akademi-sdm.html" class="btn-action emerald">Masuk Akademi SDM →</a>
           </div>
         </div>
 
@@ -1176,6 +1191,7 @@
       document.getElementById("cardProfilUtuh").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardSupervisiTna").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardDirektoriJabatan").style.display = hak.direktori ? "flex" : "none";
+      document.getElementById("cardAkademiSdm").style.display = "flex";
     }
 
     function terapkanFilterTampilanUnit(mode) {
@@ -1658,8 +1674,8 @@
   </script>
 </body>
 </html>
-```[cite: 5]
+```[cite: 18]
 
 ### Langkah Terakhir
-1. *Commit* berkas di atas ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`[cite: 5].
-2. Pastikan `raport-paud-daycare.html` sudah berada di folder *root* yang sama agar tautan pada kartu **Buku Penghubung Daycare & PAUD**, **Rapor Sentra & Daycare Bayi**, dan **Raport Digital (6 Template)** langsung terbuka[cite: 5].
+1. *Commit* berkas di atas ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`[cite: 18].
+2. Pastikan `akademi-sdm.html` sudah berada di folder *root* yang sama (dengan ekstensi `.html`) agar tombol **Akademi SDM**, kartu **Akademi & Pembinaan SDM**, dan tautan di kartu Yayasan/TNA langsung terbuka[cite: 18].
