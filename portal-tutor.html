@@ -166,6 +166,7 @@
     <div class="top-bar">
       <a href="index.html" class="btn-nav">← Beranda Website</a>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
         <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
         <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Bantuan WA</a>
@@ -335,6 +336,18 @@
           </div>
           <div class="card-actions">
             <button type="button" onclick="bukaModalScanMapel()" class="btn-action">Mulai Presensi Kelas →</button>
+          </div>
+        </div>
+
+        <!-- 7A. MATERI, SOAL & TUGAS KELAS -->
+        <div class="tutor-card" id="cardTugasKelas" style="border: 2px solid #0d7a5f; background: #f0fdf4;">
+          <div>
+            <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📚</div>
+            <h3>Materi, Soal &amp; Tugas Kelas</h3>
+            <p>Terbitkan materi (PDF/DOC/literasi), soal, &amp; tugas 1 kelas atau personal, lalu koreksi unggahan santri.</p>
+          </div>
+          <div class="card-actions">
+            <a href="tugas-kelas.html" class="btn-action">Buka Ruang Tugas →</a>
           </div>
         </div>
 
@@ -1186,6 +1199,7 @@
       document.getElementById("linkRaporPaudDiKartu6").style.display = hak.paud ? "block" : "none";
       document.getElementById("cardAnalisaPaud").style.display = hak.analisaPaud ? "flex" : "none";
       document.getElementById("cardScanMapel").style.display = hak.kesetaraan ? "flex" : "none";
+      document.getElementById("cardTugasKelas").style.display = "flex";
       document.getElementById("cardTargetPpi").style.display = hak.ppi ? "flex" : "none";
       document.getElementById("cardMonitoringKonseling").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardProfilUtuh").style.display = hak.pejabat ? "flex" : "none";
@@ -1674,8 +1688,6 @@
   </script>
 </body>
 </html>
-```[cite: 18]
+```[cite: 13]
 
-### Langkah Terakhir
-1. *Commit* berkas di atas ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`[cite: 18].
-2. Pastikan `akademi-sdm.html` sudah berada di folder *root* yang sama (dengan ekstensi `.html`) agar tombol **Akademi SDM**, kartu **Akademi & Pembinaan SDM**, dan tautan di kartu Yayasan/TNA langsung terbuka[cite: 18].
+Setelah di-*commit* ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`, pastikan `tugas-kelas.html` juga sudah ada di folder *root* yang sama[cite: 13].
