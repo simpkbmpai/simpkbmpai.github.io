@@ -1,1 +1,528 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akademi SDM Digital (Model Game) - Yayasan Pelita Aushaf Indonesia</title>
+  <link rel="icon" type="image/png" href="logo-pkbm.png" />
+  <style>
+    :root {
+      --green: #0d7a5f;
+      --green-dark: #0a5c48;
+      --green-soft: #eef8f4;
+      --line: #d6eee5;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --amber: #d97706;
+      --red: #b91c1c;
+      --blue: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef8f4, #ffffff 38%, #f8fcfa);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1060px; margin: auto; padding: 20px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .btn-nav {
+      display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+      background: #fff; color: var(--green-dark); border: 1.5px solid var(--line);
+      padding: 8px 15px; border-radius: 999px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .hero {
+      background: #fff; border: 1.5px solid var(--line); border-radius: 24px;
+      padding: 22px; margin-bottom: 18px; box-shadow: 0 10px 26px rgba(13,122,95,0.07);
+    }
+    .hero h1 { margin: 0 0 4px; color: var(--green-dark); font-size: 24px; }
+    .meta-sdm { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12.5px; }
+    .pill { background: var(--green-soft); color: var(--green-dark); border: 1px solid var(--line); padding: 4px 12px; border-radius: 999px; font-weight: 800; }
+    .pill-tna { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn {
+      border: 1.5px solid var(--line); background: #fff; color: var(--green-dark);
+      padding: 9px 16px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+
+    .panel { background: #fff; border: 1.5px solid var(--line); border-radius: 20px; padding: 20px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .bab-card {
+      border: 1.5px solid var(--line); border-radius: 18px; padding: 16px; background: #fcfffe;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .bab-card.locked { opacity: 0.65; background: #f8fafc; }
+    .badge-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .st-lulus { background: #dcfce7; color: #166534; }
+    .st-ulang { background: #fee2e2; color: #991b1b; }
+    .st-review { background: #fef3c7; color: #92400e; }
+    .st-open { background: #e0f2fe; color: #075985; }
+
+    button { border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-soft { background: #e2e8f0; color: #111827; }
+    label { display: block; font-size: 12.5px; font-weight: 800; color: var(--green-dark); margin: 10px 0 4px; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 11px; font-size: 13.5px; background: #fff; }
+    textarea { min-height: 76px; resize: vertical; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-box { background: #fff; width: 100%; max-width: 760px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 24px; position: relative; }
+    .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: var(--red); border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+
+    .soal-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .congrats-banner {
+      background: linear-gradient(135deg, #065f46, #0d7a5f); color: #fff;
+      border-radius: 18px; padding: 18px; margin-bottom: 16px; display: none;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+    th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+    th { background: var(--green-soft); color: var(--green-dark); }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .panel { border: 0; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar no-print">
+      <a href="portal-tutor.html" class="btn-nav">← Kembali ke Portal Tutor</a>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-nav" onclick="window.print()">🖨️ Cetak Rapor SDM</button>
+        <button type="button" class="btn-nav" onclick="muatSemua()">🔄 Muat Ulang</button>
+      </div>
+    </div>
+
+    <div id="congratsBanner" class="congrats-banner">
+      <div style="font-size:20px; font-weight:800;">🎉 Selamat! Amanah Level &amp; Bab Telah Lulus Validasi Yayasan</div>
+      <div id="congratsDetail" style="font-size:13.5px; margin-top:4px;">Progres dan lencana Anda sudah tercatat di Profil &amp; Rapor SDM.</div>
+    </div>
+
+    <div class="hero">
+      <h1>🎮 Akademi SDM Digital — Yayasan Pelita Aushaf Indonesia</h1>
+      <p style="margin:0; color:var(--muted); font-size:13.5px;">Pembinaan bertahap berbasis Level &amp; Bab: literasi, kuis dinamis (soal berbeda saat mengulang), tugas karya, video praktik, &amp; Rapor SDM.</p>
+      <div class="meta-sdm">
+        <span class="pill" id="sdmIdentitas">Memuat profil SDM...</span>
+        <span class="pill" id="sdmLevelBadge">Level Tertinggi: L0</span>
+        <span class="pill" id="sdmBabLulusBadge">Bab Lulus: 0</span>
+        <span class="pill pill-tna" id="sdmTnaCountBadge">Rekomendasi TNA: 0</span>
+      </div>
+    </div>
+
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" onclick="switchTab('quest', this)">🗺️ Peta Level &amp; Quest</button>
+      <button type="button" class="tab-btn" onclick="switchTab('raport', this)">🏅 Profil &amp; Rapor SDM</button>
+      <button type="button" class="tab-btn" id="tabYayasanBtn" style="display:none;" onclick="switchTab('yayasan', this)">🏛️ Panel Yayasan (Review &amp; Tambah Modul)</button>
+    </div>
+
+    <!-- TAB 1: QUEST LEVEL 0-4 -->
+    <div id="tab-quest" class="panel">
+      <div class="grid-3 no-print" style="margin-bottom:14px;">
+        <div>
+          <label>Filter Level</label>
+          <select id="filterLevel" onchange="renderBabGrid()">
+            <option value="ALL">Semua Level (0–4)</option>
+            <option value="0">Level 0 — Orientasi &amp; Ruh Aushaf</option>
+            <option value="1">Level 1 — Komunikasi &amp; Keselamatan</option>
+            <option value="2">Level 2 — Psikologi &amp; Kurikulum Unit</option>
+            <option value="3">Level 3 — Asesmen &amp; Rapor Mutu</option>
+            <option value="4">Level 4 — Mentor &amp; Pemimpin Unit</option>
+          </select>
+        </div>
+        <div>
+          <label>Filter Fokus</label>
+          <select id="filterTnaOnly" onchange="renderBabGrid()">
+            <option value="ALL">Semua Bab Sesuai Unit</option>
+            <option value="TNA">Hanya Rekomendasi TNA Saya</option>
+          </select>
+        </div>
+        <div>
+          <label>Cari Judul Bab</label>
+          <input id="searchBab" placeholder="Ketik kata kunci..." oninput="renderBabGrid()">
+        </div>
+      </div>
+      <div id="babGrid" class="grid-2">Memuat daftar bab...</div>
+    </div>
+
+    <!-- TAB 2: PROFIL & RAPOR SDM -->
+    <div id="tab-raport" class="panel" style="display:none;">
+      <h2 style="margin:0 0 6px; color:var(--green-dark);">Rapor Pembinaan &amp; Kelulusan SDM</h2>
+      <div id="raportSummaryCards" class="grid-3" style="margin-bottom:12px;"></div>
+      <table>
+        <thead>
+          <tr><th>Level</th><th>ID Bab</th><th>Judul Materi Lulus</th><th>Skor Kuis</th><th>Bukti Karya &amp; Video</th><th>Tanggal</th></tr>
+        </thead>
+        <tbody id="tbodyRaporSdm"></tbody>
+      </table>
+    </div>
+
+    <!-- TAB 3: PANEL YAYASAN -->
+    <div id="tab-yayasan" class="panel" style="display:none;">
+      <h2 style="margin:0 0 8px; color:var(--green-dark);">Antrean Validasi Yayasan (Lulus / Mengulang)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>SDM &amp; Unit</th><th>Bab &amp; Attempt</th><th>Skor</th><th>Bukti Link</th><th>Status</th><th>Aksi Review</th></tr>
+          </thead>
+          <tbody id="tbodyReviewYayasan"></tbody>
+        </table>
+      </div>
+
+      <hr style="margin:22px 0; border:0; border-top:1px solid var(--line);">
+      <div class="grid-2">
+        <form id="formTambahBab" onsubmit="submitTambahBab(event)">
+          <h3 style="margin:0 0 6px; color:var(--green-dark);">➕ Tambah Bab Manual (Sesuai TNA)</h3>
+          <div class="grid-2">
+            <div><label>ID Bab</label><input id="nbIdBab" placeholder="Cth: L2-TNA-01" required></div>
+            <div><label>Level (0–4)</label><input type="number" id="nbLevel" min="0" max="4" value="2" required></div>
+          </div>
+          <div class="grid-2">
+            <div><label>Target Unit</label>
+              <select id="nbUnit">
+                <option value="ALL">ALL</option><option value="DAYCARE">DAYCARE</option>
+                <option value="DAYCARE_PAUD">DAYCARE_PAUD</option><option value="PAKET_A">PAKET_A</option>
+                <option value="PAKET_B">PAKET_B</option><option value="PAKET_C">PAKET_C</option>
+                <option value="KESETARAAN">KESETARAAN</option><option value="PIMPINAN">PIMPINAN</option>
+              </select>
+            </div>
+            <div><label>Kode Kompetensi TNA</label><input id="nbKodeTna" placeholder="Cth: KMP-KOM-WALI"></div>
+          </div>
+          <label>Judul Bab</label><input id="nbJudul" required>
+          <label>Teks Literasi</label><textarea id="nbLiterasi" required></textarea>
+          <label>Instruksi Tugas Karya</label><input id="nbTugas" required>
+          <label>Instruksi Video Praktik</label><input id="nbVideo" required>
+          <button type="submit" class="btn-green" style="margin-top:10px; width:100%;">Simpan Bab Manual</button>
+        </form>
+
+        <form id="formTambahSoal" onsubmit="submitTambahSoal(event)">
+          <h3 style="margin:0 0 6px; color:var(--blue);">➕ Tambah Bank Soal (Set A / B / C)</h3>
+          <div class="grid-2">
+            <div><label>ID Bab Tujuan</label><input id="nsIdBab" placeholder="Cth: L1-B2" required></div>
+            <div><label>Set Soal</label><select id="nsSet"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select></div>
+          </div>
+          <label>Pertanyaan</label><textarea id="nsPertanyaan" required></textarea>
+          <div class="grid-2">
+            <div><label>Opsi A</label><input id="nsA" required></div>
+            <div><label>Opsi B</label><input id="nsB" required></div>
+            <div><label>Opsi C</label><input id="nsC" required></div>
+            <div><label>Opsi D</label><input id="nsD" required></div>
+          </div>
+          <div class="grid-2">
+            <div><label>Kunci</label><select id="nsKunci"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+            <div><label>Pembahasan</label><input id="nsBahas" required></div>
+          </div>
+          <button type="submit" class="btn-blue" style="margin-top:10px; width:100%;">Simpan Soal ke Bank</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL QUEST (LITERASI + KUIS DINAMIS + TUGAS + VIDEO) -->
+  <div id="modalQuest" class="modal-overlay">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeQuest()">✕</button>
+      <h3 id="qTitle" style="margin:0 0 4px; color:var(--green-dark);">Judul Bab</h3>
+      <div id="qMeta" style="font-size:12.5px; color:var(--muted); margin-bottom:10px;"></div>
+      <div id="qCatatanUlang" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#991b1b; padding:10px; border-radius:12px; font-size:13px; margin-bottom:10px;"></div>
+
+      <div style="background:#f0fdf4; border:1px solid var(--line); border-radius:14px; padding:12px; margin-bottom:12px;">
+        <b>1. Literasi Materi</b>
+        <div id="qLiterasi" style="font-size:13px; white-space:pre-line; margin-top:4px;"></div>
+        <div id="qLinkMedia" style="margin-top:6px; font-size:12.5px;"></div>
+      </div>
+
+      <div style="margin-bottom:12px;">
+        <b>2. Kuis Dinamis (<span id="qSetLabel">Set -</span>)</b>
+        <div id="qSoalList" style="margin-top:6px;"></div>
+      </div>
+
+      <form id="formAttempt" onsubmit="submitAttempt(event)">
+        <label id="lblTugasQuest">3. Link Tugas Karya Nyata (Google Drive / Docs)</label>
+        <input type="url" id="attLinkTugas" placeholder="https://drive.google.com/..." required>
+        <label id="lblVideoQuest">4. Link Video Praktik Nyata (Google Drive / YouTube)</label>
+        <input type="url" id="attLinkVideo" placeholder="https://..." required>
+        <button type="submit" class="btn-green" style="margin-top:12px; width:100%;">Kirim Kuis, Karya &amp; Video ke Yayasan</button>
+      </form>
+      <div id="qMsg" style="margin-top:8px; font-weight:800; font-size:13px; color:var(--green-dark);"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
+    let tutorAuth = null;
+    let babList = [];
+    let riwayatAll = [];
+    let activeBab = null;
+    let activeSoal = [];
+    let activeSet = "A";
+
+    function isYayasan(user) {
+      if (!user) return false;
+      const role = String(user.role || "").toLowerCase();
+      const kode = String(user.kodeJabatan || "").toUpperCase();
+      return role.includes("yayasan") || role.includes("super admin") || kode.includes("JBT-001") || kode.includes("JBT-002");
+    }
+
+    function switchTab(name, btn) {
+      ["quest", "raport", "yayasan"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === name) ? "block" : "none";
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+
+    function closeQuest() { document.getElementById("modalQuest").style.display = "none"; }
+
+    async function muatSemua() {
+      try { tutorAuth = JSON.parse(localStorage.getItem("tutorAuth") || "null"); } catch (e) {}
+      if (!tutorAuth || !tutorAuth.username) {
+        document.getElementById("sdmIdentitas").textContent = "Silakan login dulu di Portal Tutor";
+        document.getElementById("babGrid").innerHTML = '<p>Akses ditolak. Silakan login melalui <a href="portal-tutor.html">portal-tutor.html</a>.</p>';
+        return;
+      }
+
+      const nip = tutorAuth.username;
+      const unit = tutorAuth.unit_penempatan || tutorAuth.unit || "ALL";
+      document.getElementById("sdmIdentitas").textContent = `${tutorAuth.nama} (${nip}) • Unit: ${unit}`;
+      if (isYayasan(tutorAuth)) document.getElementById("tabYayasanBtn").style.display = "inline-block";
+
+      const [rBab, rRaport] = await Promise.all([
+        fetch(`${API_URL}?action=get_akademi_sdm_bab&nip=${encodeURIComponent(nip)}`),
+        fetch(`${API_URL}?action=get_raport_sdm&nip=${encodeURIComponent(nip)}`)
+      ]);
+      const jBab = await rBab.json();
+      const jRap = await rRaport.json();
+
+      babList = jBab.data || [];
+      riwayatAll = jBab.riwayat || [];
+
+      const lulusItems = jRap.daftarLulus || [];
+      document.getElementById("sdmLevelBadge").textContent = `Level Tertinggi: L${jRap.levelTertinggiLulus || 0}`;
+      document.getElementById("sdmBabLulusBadge").textContent = `Bab Lulus: ${lulusItems.length}`;
+      const tnaCount = babList.filter(b => b.rekomendasiTna).length;
+      document.getElementById("sdmTnaCountBadge").textContent = `Rekomendasi TNA: ${tnaCount}`;
+
+      if (lulusItems.length > 0) {
+        const latest = lulusItems[lulusItems.length - 1];
+        document.getElementById("congratsBanner").style.display = "block";
+        document.getElementById("congratsDetail").textContent = `Bab terakhir yang lulus: ${latest.idBab} — ${latest.judul} (Skor ${latest.skorKuis}).`;
+      }
+
+      renderBabGrid();
+      renderRaporSdm(jRap);
+      renderReviewYayasan();
+    }
+
+    function cocokUnit(targetUnit) {
+      if (!tutorAuth || isYayasan(tutorAuth)) return true;
+      const t = String(targetUnit || "ALL").toUpperCase();
+      if (t === "ALL") return true;
+      const u = String(tutorAuth.unit_penempatan || tutorAuth.unit || "").toUpperCase();
+      if (t === "DAYCARE_PAUD") return u.includes("DAYCARE") || u.includes("PAUD") || u.includes("TK");
+      if (t === "KESETARAAN") return u.includes("PAKET") || u.includes("HS");
+      return u.includes(t);
+    }
+
+    function renderBabGrid() {
+      const lvFilter = document.getElementById("filterLevel").value;
+      const tnaOnly = document.getElementById("filterTnaOnly").value === "TNA";
+      const q = document.getElementById("searchBab").value.trim().toLowerCase();
+
+      const filtered = babList.filter(b => {
+        if (!cocokUnit(b.targetUnit)) return false;
+        if (lvFilter !== "ALL" && String(b.level) !== lvFilter) return false;
+        if (tnaOnly && !b.rekomendasiTna) return false;
+        if (q && !b.judulBab.toLowerCase().includes(q) && !b.idBab.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById("babGrid");
+      if (!filtered.length) {
+        grid.innerHTML = "<p>Tidak ada bab yang cocok dengan filter.</p>";
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const p = b.progresTerakhir;
+        const st = p ? p.statusYayasan : "Terbuka";
+        const cls = st === "Lulus" ? "st-lulus" : st === "Mengulang" ? "st-ulang" : st === "Menunggu Review" ? "st-review" : "st-open";
+        const btnLabel = st === "Mengulang" ? "🔁 Ulangi (Soal Baru)" : st === "Lulus" ? "🏅 Lihat / Ulangi" : "▶ Mulai Quest";
+        return `
+          <div class="bab-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <b>Level ${b.level} • ${b.idBab}</b>
+                <span class="badge-status ${cls}">${st}</span>
+              </div>
+              <h3 style="margin:6px 0 4px; font-size:16px; color:var(--green-dark);">${b.judulBab}</h3>
+              <div style="font-size:12px; color:var(--muted);">Unit: <b>${b.targetUnit}</b> • KKM: ${b.kkmKuis}</div>
+              ${b.rekomendasiTna ? `<div style="margin-top:6px;"><span class="pill pill-tna">🎯 ${b.rekomendasiTna}</span></div>` : ""}
+              ${p && p.catatanYayasan ? `<div style="margin-top:6px; font-size:12px; color:#991b1b;">Catatan Yayasan: ${p.catatanYayasan}</div>` : ""}
+            </div>
+            <button type="button" class="btn-green" onclick="bukaQuest('${b.idBab}')">${btnLabel}</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function bukaQuest(idBab) {
+      activeBab = babList.find(b => b.idBab === idBab);
+      if (!activeBab) return;
+      document.getElementById("modalQuest").style.display = "flex";
+      document.getElementById("qTitle").textContent = `${activeBab.idBab} — ${activeBab.judulBab}`;
+      document.getElementById("qMeta").textContent = `Level ${activeBab.level} • Unit ${activeBab.targetUnit} • KKM ${activeBab.kkmKuis}`;
+      document.getElementById("qLiterasi").textContent = activeBab.teksLiterasi;
+      document.getElementById("lblTugasQuest").textContent = "3. Tugas Karya: " + activeBab.instruksiTugas;
+      document.getElementById("lblVideoQuest").textContent = "4. Video Praktik: " + activeBab.instruksiVideo;
+      document.getElementById("qLinkMedia").innerHTML = activeBab.linkMedia ? `<a href="${activeBab.linkMedia}" target="_blank">Buka Materi Pendukung ↗</a>` : "";
+
+      const ulangBox = document.getElementById("qCatatanUlang");
+      const p = activeBab.progresTerakhir;
+      if (p && p.statusYayasan === "Mengulang") {
+        ulangBox.style.display = "block";
+        ulangBox.textContent = `Status Mengulang (Attempt #${p.attemptKe}). Catatan Yayasan: ${p.catatanYayasan || "-"}. Sistem menyiapkan paket soal berbeda.`;
+      } else {
+        ulangBox.style.display = "none";
+      }
+
+      const res = await fetch(`${API_URL}?action=get_kuis_sdm_bab&idBab=${encodeURIComponent(idBab)}&nip=${encodeURIComponent(tutorAuth.username)}`);
+      const json = await res.json();
+      activeSoal = json.soal || [];
+      activeSet = json.setDipakai || "A";
+      document.getElementById("qSetLabel").textContent = `Paket Soal ${activeSet}`;
+
+      document.getElementById("qSoalList").innerHTML = activeSoal.length
+        ? activeSoal.map((s, idx) => `
+            <div class="soal-box">
+              <div><b>${idx + 1}. ${s.pertanyaan}</b></div>
+              ${["A", "B", "C", "D"].map(opt => {
+                const val = s["opsi" + opt];
+                return `<label style="font-weight:400; color:#1f2937;"><input type="radio" name="soal_${idx}" value="${opt}" style="width:auto;" required> ${opt}. ${val}</label>`;
+              }).join("")}
+            </div>
+          `).join("")
+        : "<p>Belum ada soal untuk bab ini.</p>";
+    }
+
+    async function submitAttempt(e) {
+      e.preventDefault();
+      let benar = 0;
+      activeSoal.forEach((s, idx) => {
+        const chosen = document.querySelector(`input[name="soal_${idx}"]:checked`);
+        if (chosen && chosen.value === s.kunci) benar++;
+      });
+      const skorKuis = activeSoal.length ? Math.round((benar / activeSoal.length) * 100) : 100;
+
+      const payload = {
+        action: "simpan_attempt_sdm",
+        nip: tutorAuth.username,
+        nama: tutorAuth.nama,
+        unit: tutorAuth.unit_penempatan || tutorAuth.unit || "ALL",
+        idBab: activeBab.idBab,
+        setSoal: activeSet,
+        skorKuis,
+        linkTugas: document.getElementById("attLinkTugas").value.trim(),
+        linkVideo: document.getElementById("attLinkVideo").value.trim()
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      document.getElementById("qMsg").textContent = `${json.message} (Skor kuis Anda: ${skorKuis})`;
+      await muatSemua();
+    }
+
+    function renderRaporSdm(jRap) {
+      const lulus = jRap.daftarLulus || [];
+      document.getElementById("raportSummaryCards").innerHTML = `
+        <div class="bab-card"><b>Level Tertinggi Lulus</b><div style="font-size:22px; font-weight:800; color:var(--green-dark);">Level ${jRap.levelTertinggiLulus || 0}</div></div>
+        <div class="bab-card"><b>Rata-rata Skor Kuis</b><div style="font-size:22px; font-weight:800; color:var(--blue);">${jRap.rataSkorKuis || 0}</div></div>
+        <div class="bab-card"><b>Bukti Tervalidasi</b><div style="font-size:14px; font-weight:800;">Karya: ${jRap.totalKarya || 0} • Video: ${jRap.totalVideo || 0}</div></div>
+      `;
+      document.getElementById("tbodyRaporSdm").innerHTML = lulus.length
+        ? lulus.map(x => `<tr><td>L${x.level}</td><td>${x.idBab}</td><td>${x.judul}</td><td>${x.skorKuis}</td><td><a href="${x.linkTugas}" target="_blank">Karya</a> | <a href="${x.linkVideo}" target="_blank">Video</a></td><td>${x.tanggal}</td></tr>`).join("")
+        : '<tr><td colspan="6">Belum ada bab yang lulus validasi Yayasan.</td></tr>';
+    }
+
+    function renderReviewYayasan() {
+      if (!isYayasan(tutorAuth)) return;
+      document.getElementById("tbodyReviewYayasan").innerHTML = riwayatAll.map(r => `
+        <tr>
+          <td><b>${r.nama}</b><br><small>${r.nip} • ${r.unit}</small></td>
+          <td>${r.idBab} (#${r.attemptKe}, Set ${r.setSoal})</td>
+          <td>${r.skorKuis}</td>
+          <td><a href="${r.linkTugas}" target="_blank">Tugas</a> | <a href="${r.linkVideo}" target="_blank">Video</a></td>
+          <td><span class="badge-status ${r.statusYayasan === "Lulus" ? "st-lulus" : r.statusYayasan === "Mengulang" ? "st-ulang" : "st-review"}">${r.statusYayasan}</span></td>
+          <td>
+            <input id="cat_${r.idAttempt}" placeholder="Catatan review..." value="${r.catatanYayasan || ""}" style="margin-bottom:6px; font-size:12px;">
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-green" style="padding:6px 10px;" onclick="reviewAttempt('${r.idAttempt}','Lulus')">Lulus</button>
+              <button type="button" class="btn-amber" style="padding:6px 10px;" onclick="reviewAttempt('${r.idAttempt}','Mengulang')">Mengulang</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    async function reviewAttempt(idAttempt, statusYayasan) {
+      const catatan = document.getElementById("cat_" + idAttempt).value.trim();
+      const res = await fetch(API_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "review_attempt_sdm", authNip: tutorAuth.username, reviewer: tutorAuth.nama, idAttempt, statusYayasan, catatanYayasan: catatan })
+      });
+      const json = await res.json();
+      alert(json.message);
+      muatSemua();
+    }
+
+    async function submitTambahBab(e) {
+      e.preventDefault();
+      const payload = {
+        action: "tambah_bab_sdm_manual", authNip: tutorAuth.username, dibuatOleh: tutorAuth.nama,
+        idBab: document.getElementById("nbIdBab").value.trim(),
+        level: Number(document.getElementById("nbLevel").value),
+        targetUnit: document.getElementById("nbUnit").value,
+        kodeTna: document.getElementById("nbKodeTna").value.trim(),
+        judulBab: document.getElementById("nbJudul").value.trim(),
+        teksLiterasi: document.getElementById("nbLiterasi").value.trim(),
+        instruksiTugas: document.getElementById("nbTugas").value.trim(),
+        instruksiVideo: document.getElementById("nbVideo").value.trim()
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      alert(json.message);
+      muatSemua();
+    }
+
+    async function submitTambahSoal(e) {
+      e.preventDefault();
+      const payload = {
+        action: "tambah_soal_sdm_manual", authNip: tutorAuth.username,
+        idBab: document.getElementById("nsIdBab").value.trim(),
+        setSoal: document.getElementById("nsSet").value,
+        pertanyaan: document.getElementById("nsPertanyaan").value.trim(),
+        opsiA: document.getElementById("nsA").value.trim(),
+        opsiB: document.getElementById("nsB").value.trim(),
+        opsiC: document.getElementById("nsC").value.trim(),
+        opsiD: document.getElementById("nsD").value.trim(),
+        kunci: document.getElementById("nsKunci").value,
+        pembahasan: document.getElementById("nsBahas").value.trim()
+      };
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+      const json = await res.json();
+      alert(json.message);
+    }
+
+    muatSemua();
+  </script>
+</body>
+</html>
 
