@@ -625,7 +625,6 @@
 
         currentPdfDoc = pdf;
 
-        // Tampilkan Panel Gemini Vision agar selalu bisa dipakai untuk PDF scan / kitab Arab
         document.getElementById("boxScanVision").style.display = "block";
         document.getElementById("infoTotalHalScan").textContent = `Total: ${pdf.numPages} halaman`;
         document.getElementById("scanHalMulai").max = pdf.numPages;
@@ -747,7 +746,6 @@
           return;
         }
 
-        // Gabungkan atau ganti daftarBab
         if (daftarBab.length > 0 && confirm("Tambahkan hasil bacaan ini ke daftar Bab yang sudah ada? (Klik Cancel untuk mengganti seluruh daftar)")) {
           daftarBab = daftarBab.concat(hasil);
         } else {
