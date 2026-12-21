@@ -38,7 +38,7 @@
     .btn-nav {
       display: inline-flex; align-items: center; gap: 6px; color: var(--green-dark); text-decoration: none;
       font-weight: 800; font-size: 13.5px; background: #fff; padding: 8px 16px; border-radius: 999px;
-      border: 1.5px solid var(--line); box-shadow: 0 4px 12px rgba(13,122,95,0.06);
+      border: 1.5px solid var(--line); box-shadow: 0 4px 12px rgba(13,122,95,0.06); cursor: pointer;
     }
     .btn-nav:hover { background: var(--green-soft); }
 
@@ -62,7 +62,6 @@
       padding: 5px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; margin-bottom: 8px; margin-left: 6px;
     }
 
-    /* NAVIGASI CEPAT 7 LAYANAN WALISANTRI */
     .quick-nav {
       display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px;
     }
@@ -72,7 +71,6 @@
     }
     .quick-nav a:hover { background: var(--green-soft); }
 
-    /* LOGIN */
     .lock-box {
       max-width: 420px; margin: 30px auto; background: #fff; border: 1px solid var(--line);
       border-radius: 24px; padding: 32px 24px; text-align: center; box-shadow: 0 16px 40px rgba(13,122,95,0.12);
@@ -87,7 +85,6 @@
     }
     #siswaDashboard { display: none; }
 
-    /* STATS SUMMARY KARTU */
     .stats-grid {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px;
     }
@@ -99,12 +96,10 @@
     .stat-val { font-size: 24px; font-weight: 900; color: var(--green-dark); }
     .stat-label { font-size: 12px; color: var(--muted); font-weight: bold; margin-top: 2px; }
 
-    /* RINCIAN KETIDAKHADIRAN */
     .absen-detail-box {
       background: #fff1f2; border: 1.5px solid #fecdd3; border-radius: 18px; padding: 16px 20px; margin-bottom: 22px; display: none;
     }
 
-    /* KARTU PANTAUAN CCTV RUANG BELAJAR (AREA MEMBER) */
     .cctv-member-card {
       background: #fff; border: 2px solid #38bdf8; border-radius: 24px; padding: 24px; margin-bottom: 24px;
       box-shadow: 0 10px 26px rgba(2,132,199,0.08);
@@ -115,7 +110,6 @@
     }
     .btn-cam-siswa.active, .btn-cam-siswa:hover { background: #0284c7; color: #fff; }
 
-    /* BUKU PENGHUBUNG HARIAN DAYCARE & PAUD */
     .bp-daycare-card {
       background: #fff; border: 2px solid #fbbf24; border-radius: 24px; padding: 24px; margin-bottom: 24px;
       box-shadow: 0 10px 26px rgba(217,119,6,0.08);
@@ -131,7 +125,6 @@
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 10px 12px;
     }
 
-    /* BUKU PENGHUBUNG QURAN SANTRI */
     .quran-card {
       background: #fff; border: 2px solid #6ee7b7; border-radius: 24px; padding: 24px; margin-bottom: 24px;
       box-shadow: 0 10px 26px rgba(5,150,105,0.08);
@@ -144,13 +137,11 @@
     .q-track { width: 100%; height: 10px; background: #d1fae5; border-radius: 99px; overflow: hidden; margin: 8px 0; }
     .q-fill { height: 100%; background: #059669; transition: width 0.4s ease; }
 
-    /* KARTU PPI INKLUSI SANTRI */
     .ppi-card {
       background: #fff; border: 2px solid #5eead4; border-radius: 24px; padding: 24px; margin-bottom: 24px;
       box-shadow: 0 10px 26px rgba(13,148,136,0.08); display: none;
     }
 
-    /* KARTU NILAI SISWA & RAPORT DIGITAL 6 TEMPLATE */
     .nilai-card, .respon-card {
       background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 24px; margin-bottom: 24px;
       box-shadow: 0 10px 26px rgba(13,122,95,0.06);
@@ -159,14 +150,12 @@
       background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 16px; margin-top: 12px;
     }
 
-    /* GRAFIK KARAKTER & KEMANDIRIAN */
     .chart-box {
       background: #fff; border: 1.5px solid var(--line); border-radius: 22px; padding: 20px; margin-bottom: 24px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center;
     }
     @media(max-width: 768px) { .chart-box { grid-template-columns: 1fr; } }
 
-    /* DAFTAR TUGAS PEMBIASAAN */
     .tugas-container {
       background: #fff; border: 2px solid #fed7aa; border-radius: 22px; padding: 22px; margin-bottom: 24px;
     }
@@ -174,7 +163,6 @@
       background: #fffaf5; border: 1.5px solid #ffedd5; border-radius: 14px; padding: 14px; margin-bottom: 10px;
     }
 
-    /* RAPORT DETAIL */
     .raport-card {
       background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 24px; margin-bottom: 24px;
     }
@@ -182,7 +170,6 @@
     .jurnal-table th { background: var(--green-soft); color: var(--green-dark); padding: 10px; text-align: left; border: 1px solid var(--line); }
     .jurnal-table td { padding: 12px 10px; border: 1px solid var(--line); vertical-align: top; }
 
-    /* TANDA TANGAN DIGITAL */
     .signature-card {
       background: #f0fdf4; border: 2px dashed #34d399; border-radius: 22px; padding: 22px; margin-top: 24px;
     }
@@ -222,8 +209,21 @@
     }
     .btn-card:hover { background: var(--green-dark); }
 
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); z-index: 9999;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 22px; padding: 24px; position: relative;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    }
+    .modal-close {
+      position: absolute; right: 16px; top: 16px; background: #fee2e2; color: var(--danger);
+      border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer;
+    }
+
     @media print {
-      .no-print, .top-bar, .quick-nav, .cctv-member-card, .respon-card, .dashboard-grid, #btnLogoutSiswa, #formTtdArea, .bp-checkin-box {
+      .no-print, .top-bar, .quick-nav, .cctv-member-card, .respon-card, .dashboard-grid, #btnLogoutSiswa, #formTtdArea, .bp-checkin-box, .modal-overlay {
         display: none !important;
       }
       body { background: #fff; }
@@ -240,6 +240,7 @@
         <a href="kaldik.html" class="btn-nav">📅 Kalender Akademik</a>
         <a href="jadwal-belajar.html" class="btn-nav">🗓️ Jadwal Pelajaran</a>
         <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
+        <button type="button" id="btnNavUbahPassword" onclick="bukaModalUbahPassword()" class="btn-nav" style="display:none; background:#ecfdf5; border-color:#0d7a5f;">🔐 Ubah Password</button>
         <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Admin Sekolah WA</a>
       </div>
     </div>
@@ -271,7 +272,6 @@
     <!-- 2. DASHBOARD WALI SANTRI -->
     <div id="siswaDashboard">
 
-      <!-- NAVIGASI CEPAT LAYANAN WALISANTRI -->
       <div class="quick-nav no-print">
         <a href="#cardRaportDetailSiswa">📒 Buku Penghubung</a>
         <a href="#statsAbsenGrid">🗓️ Absen Digital</a>
@@ -284,7 +284,6 @@
         <a href="#cardResponOrtu">💬 Respon Ortu</a>
       </div>
 
-      <!-- 1. STATS PRESENSI (MASUK VS TIDAK MASUK) -->
       <div class="stats-grid" id="statsAbsenGrid">
         <div class="stat-card">
           <div class="stat-val" id="statHadir" style="color:#059669;">0</div>
@@ -304,13 +303,11 @@
         </div>
       </div>
 
-      <!-- RINCIAN TANGGAL KETIDAKHADIRAN / TERLAMBAT (JIKA ADA) -->
       <div class="absen-detail-box" id="boxRiwayatAbsenStatus">
         <b style="color:#be123c; font-size:13.5px; display:block; margin-bottom:6px;">🗓️ Catatan Ketidakhadiran / Keterlambatan Santri:</b>
         <div id="listAbsenStatusContent" style="font-size:13px;"></div>
       </div>
 
-      <!-- 1A. LAYANAN PANTAUAN CCTV RUANG BELAJAR (TERISOLASI PER UNIT ANANDA) -->
       <div class="cctv-member-card no-print" id="cardCctvSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -345,7 +342,6 @@
         </div>
       </div>
 
-      <!-- 1B. BUKU PENGHUBUNG HARIAN DAYCARE & PAUD (HANYA TAMPIL UNTUK SANTRI DAYCARE / PAUD NF) -->
       <div class="bp-daycare-card" id="cardBukuPenghubungSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
@@ -369,22 +365,10 @@
         <div id="areaLaporanBpTerbaru" style="display:none;">
           <div style="font-size:13px; font-weight:800; color:#0f766e; margin-bottom:8px;">📋 Laporan Observasi Terakhir (<span id="bpOrtuTglTerakhir">-</span>):</div>
           <div class="bp-today-grid">
-            <div class="bp-mini-stat">
-              <small style="color:var(--muted); display:block;">Kedatangan & Makan</small>
-              <b style="font-size:13px; color:var(--text);" id="bpOrtuFisik">-</b>
-            </div>
-            <div class="bp-mini-stat">
-              <small style="color:var(--muted); display:block;">Tidur & BAK/BAB</small>
-              <b style="font-size:13px; color:var(--text);" id="bpOrtuTidurBak">-</b>
-            </div>
-            <div class="bp-mini-stat">
-              <small style="color:var(--muted); display:block;">Mood & Sosial</small>
-              <b style="font-size:13px; color:var(--text);" id="bpOrtuMoodSosial">-</b>
-            </div>
-            <div class="bp-mini-stat">
-              <small style="color:var(--muted); display:block;">Kemandirian Belajar</small>
-              <b style="font-size:13px; color:var(--text);" id="bpOrtuMandiri">-</b>
-            </div>
+            <div class="bp-mini-stat"><small style="color:var(--muted); display:block;">Kedatangan & Makan</small><b style="font-size:13px; color:var(--text);" id="bpOrtuFisik">-</b></div>
+            <div class="bp-mini-stat"><small style="color:var(--muted); display:block;">Tidur & BAK/BAB</small><b style="font-size:13px; color:var(--text);" id="bpOrtuTidurBak">-</b></div>
+            <div class="bp-mini-stat"><small style="color:var(--muted); display:block;">Mood & Sosial</small><b style="font-size:13px; color:var(--text);" id="bpOrtuMoodSosial">-</b></div>
+            <div class="bp-mini-stat"><small style="color:var(--muted); display:block;">Kemandirian Belajar</small><b style="font-size:13px; color:var(--text);" id="bpOrtuMandiri">-</b></div>
           </div>
 
           <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:12px 14px; font-size:13px; margin-bottom:14px;">
@@ -395,9 +379,7 @@
 
           <div style="border:1px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:14px;">
             <b style="font-size:13.5px; color:#92400e; display:block; margin-bottom:8px;">📈 Grafik Tren Mood, Kemandirian & Asupan Makan (14 Hari Terakhir)</b>
-            <div style="height:200px; width:100%;">
-              <canvas id="siswaBpChart"></canvas>
-            </div>
+            <div style="height:200px; width:100%;"><canvas id="siswaBpChart"></canvas></div>
           </div>
 
           <div style="overflow-x:auto;">
@@ -420,7 +402,6 @@
         </div>
       </div>
 
-      <!-- 2. BUKU PENGHUBUNG TAHFIDZ & KEMAJUAN MENGAJI AL-QUR'AN -->
       <div class="quran-card" id="cardQuranSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
           <div>
@@ -459,21 +440,14 @@
 
         <div style="border:1px solid #e2e8f0; border-radius:16px; padding:14px; margin-bottom:16px;">
           <b style="font-size:13.5px; color:#065f46; display:block; margin-bottom:8px;">📈 Grafik Pertumbuhan Hafalan & Mengaji Ananda</b>
-          <div style="height:210px; width:100%;">
-            <canvas id="siswaQuranChart"></canvas>
-          </div>
+          <div style="height:210px; width:100%;"><canvas id="siswaQuranChart"></canvas></div>
         </div>
 
         <div style="overflow-x:auto;">
           <table class="jurnal-table">
             <thead>
               <tr>
-                <th>Tanggal</th>
-                <th>Kategori</th>
-                <th>Surah / Jilid</th>
-                <th>Ayat / Hal</th>
-                <th>Nilai & Kelancaran</th>
-                <th>Catatan Ustadz/Ustadzah</th>
+                <th>Tanggal</th><th>Kategori</th><th>Surah / Jilid</th><th>Ayat / Hal</th><th>Nilai & Kelancaran</th><th>Catatan Ustadz/Ustadzah</th>
               </tr>
             </thead>
             <tbody id="siswaQuranTableBody">
@@ -483,7 +457,6 @@
         </div>
       </div>
 
-      <!-- 2B. NILAI SISWA & RAPORT DIGITAL TERBIT (6 TEMPLATE) -->
       <div class="nilai-card" id="cardNilaiSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
@@ -493,27 +466,15 @@
           <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" id="nilaiTahunAjaran" value="2026/2027" style="width:110px; padding:7px 10px; border-radius:10px; border:1.5px solid var(--line); font-weight:bold;">
             <select id="nilaiSemester" onchange="loadNilaiDanRaportDigital()" style="padding:7px 10px; border-radius:10px; border:1.5px solid var(--line); font-weight:bold;">
-              <option value="">Semua Semester</option>
-              <option value="Ganjil">Ganjil</option>
-              <option value="Genap">Genap</option>
+              <option value="">Semua Semester</option><option value="Ganjil">Ganjil</option><option value="Genap">Genap</option>
             </select>
           </div>
         </div>
 
         <div style="overflow-x:auto;">
           <table class="jurnal-table">
-            <thead>
-              <tr>
-                <th>Mata Pelajaran</th>
-                <th>Jenis Nilai</th>
-                <th>Nilai</th>
-                <th>Tanggal</th>
-                <th>Catatan & Tutor</th>
-              </tr>
-            </thead>
-            <tbody id="tbodyNilaiSiswa">
-              <tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada data nilai mapel.</td></tr>
-            </tbody>
+            <thead><tr><th>Mata Pelajaran</th><th>Jenis Nilai</th><th>Nilai</th><th>Tanggal</th><th>Catatan & Tutor</th></tr></thead>
+            <tbody id="tbodyNilaiSiswa"><tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada data nilai mapel.</td></tr></tbody>
           </table>
         </div>
 
@@ -522,13 +483,10 @@
             <b style="color:#0f172a; font-size:14px;">📄 Dokumen Raport Digital Terbit</b>
             <button type="button" onclick="window.print()" class="btn-action no-print" style="background:#0f766e; padding:7px 14px; font-size:12.5px;">🖨️ Cetak Raport Terbit</button>
           </div>
-          <div id="raportDigitalContent" style="margin-top:8px; font-size:13px; color:#334155;">
-            Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.
-          </div>
+          <div id="raportDigitalContent" style="margin-top:8px; font-size:13px; color:#334155;">Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.</div>
         </div>
       </div>
 
-      <!-- 2C. PERKEMBANGAN PROGRAM PEMBELAJARAN INDIVIDUAL (PPI / INKLUSI) - MUNCUL OTOMATIS JIKA ADA -->
       <div class="ppi-card" id="cardPpiSiswa">
         <h3 style="margin:0 0 4px; color:#0f766e;">🧩 Perkembangan Program Pembelajaran Individual (PPI)</h3>
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Catatan pendampingan kemandirian, komunikasi, dan target khusus ananda.</p>
@@ -547,7 +505,6 @@
         </div>
       </div>
 
-      <!-- 3. GRAFIK CAPAIAN KARAKTER (KHUSUS KESETARAAN & HS) -->
       <div class="chart-box" id="cardChartKarakterSiswa">
         <div>
           <h3 style="margin:0 0 6px; color:var(--green-dark);">📊 Capaian Karakter & Pembiasaan</h3>
@@ -557,23 +514,17 @@
             <div style="margin-top:4px;">🌿 <b>Indeks Adab & Kesantunan:</b> <span id="valAdabPersen" style="color:#2563eb; font-weight:bold;">100%</span></div>
           </div>
         </div>
-        <div style="max-height: 220px; display:flex; justify-content:center;">
-          <canvas id="karakterChart"></canvas>
-        </div>
+        <div style="max-height: 220px; display:flex; justify-content:center;"><canvas id="karakterChart"></canvas></div>
       </div>
 
-      <!-- 4. KOTAK DAFTAR TUGAS PEMBIASAAN (KHUSUS KESETARAAN & HS) -->
       <div class="tugas-container" id="cardTugasSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
           <h3 style="margin:0; color:var(--orange);">📌 Tugas & Pembiasaan Mandiri di Rumah</h3>
           <a href="tugas-kelas.html" class="btn-action no-print" style="background:var(--orange); padding:8px 14px; font-size:12.5px;">📤 Buka &amp; Unggah Tugas Kelas →</a>
         </div>
-        <div id="tugasListContainer">
-          <div style="color:var(--muted); font-size:13px;">Belum ada tugas/pembiasaan baru dari pengajar.</div>
-        </div>
+        <div id="tugasListContainer"><div style="color:var(--muted); font-size:13px;">Belum ada tugas/pembiasaan baru dari pengajar.</div></div>
       </div>
 
-      <!-- 5. TABEL JURNAL PELAJARAN & RAPORT DETAIL (ADAPTIF SESUAI JENJANG & KELAS) -->
       <div class="raport-card" id="cardRaportDetailSiswa">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
           <div>
@@ -586,45 +537,31 @@
           <button onclick="window.print()" class="btn-action no-print" style="background:#334155;">🖨️ Cetak Raport (PDF)</button>
         </div>
 
-        <div id="infoFormatRaporBox" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; font-size:12.5px; color:#334155; margin-bottom:12px;">
-          Standar Penilaian: -
-        </div>
+        <div id="infoFormatRaporBox" style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:12px; padding:10px 14px; font-size:12.5px; color:#334155; margin-bottom:12px;">Standar Penilaian: -</div>
 
         <div style="overflow-x:auto;" id="wrapperTabelMapel">
           <table class="jurnal-table">
             <thead>
               <tr>
-                <th style="width:24%;">Tgl & Mata Pelajaran / Bidang</th>
-                <th style="width:28%;">Materi / Pokok Pembahasan</th>
-                <th style="width:22%;">Adab & Fokus</th>
-                <th style="width:26%;">Catatan Perkembangan</th>
+                <th style="width:24%;">Tgl & Mata Pelajaran / Bidang</th><th style="width:28%;">Materi / Pokok Pembahasan</th>
+                <th style="width:22%;">Adab & Fokus</th><th style="width:26%;">Catatan Perkembangan</th>
               </tr>
             </thead>
             <tbody id="raportTableBody"></tbody>
           </table>
         </div>
 
-        <!-- 6. TANDA TANGAN DIGITAL & DIALOG WALI SANTRI -->
         <div class="signature-card" id="boxTtdWali">
           <h3 style="margin:0 0 4px; color:var(--green-dark);">✍️ Konfirmasi & Tanda Tangan Orang Tua / Wali</h3>
           <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Sebagai wujud kemitraan antara sekolah dan orang tua, mohon bubuhkan tanda tangan serta catatan perkembangan ananda di rumah.</p>
 
-          <div id="statusTtdBox" style="margin-bottom:12px; font-weight:bold; font-size:13.5px; color:#065f46; display:none;">
-            ✅ Raport bulan ini telah dilihat & ditandatangani oleh Wali Santri.
-          </div>
+          <div id="statusTtdBox" style="margin-bottom:12px; font-weight:bold; font-size:13.5px; color:#065f46; display:none;">✅ Raport bulan ini telah dilihat & ditandatangani oleh Wali Santri.</div>
 
           <div id="formTtdArea">
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-              <div>
-                <label style="font-size:12.5px; font-weight:bold;">Nama Orang Tua / Wali:</label>
-                <input type="text" id="inputNamaWali" class="input-field" placeholder="Nama Lengkap Orang Tua">
-              </div>
-              <div>
-                <label style="font-size:12.5px; font-weight:bold;">Pesan / Masukan untuk Sekolah & Pengajar:</label>
-                <input type="text" id="inputPesanWali" class="input-field" placeholder="Perkembangan ananda di rumah...">
-              </div>
+              <div><label style="font-size:12.5px; font-weight:bold;">Nama Orang Tua / Wali:</label><input type="text" id="inputNamaWali" class="input-field" placeholder="Nama Lengkap Orang Tua"></div>
+              <div><label style="font-size:12.5px; font-weight:bold;">Pesan / Masukan untuk Sekolah & Pengajar:</label><input type="text" id="inputPesanWali" class="input-field" placeholder="Perkembangan ananda di rumah..."></div>
             </div>
-
             <label style="font-size:12.5px; font-weight:bold;">Tanda Tangan Digital (Goreskan jari / mouse di kotak bawah):</label>
             <canvas id="signCanvas"></canvas>
             <div style="display:flex; gap:10px;">
@@ -633,54 +570,49 @@
             </div>
           </div>
         </div>
-
       </div>
 
-      <!-- 6B. RESPON ORTU KE TUTOR (LINTAS JENJANG) -->
       <div class="respon-card no-print" id="cardResponOrtu">
         <h3 style="margin:0 0 4px; color:var(--green-dark);">💬 Respon Orang Tua ke Tutor</h3>
         <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Kirim pertanyaan, kondisi anak di rumah, atau konfirmasi belajar kepada tutor & pantau balasannya.</p>
-
         <div style="display:grid; grid-template-columns:1fr 2fr auto; gap:10px; margin-bottom:14px;">
           <input type="text" id="responNamaWali" class="input-field" style="margin:0;" placeholder="Nama Orang Tua / Wali">
           <input type="text" id="responPesanInput" class="input-field" style="margin:0;" placeholder="Tulis pesan untuk tutor...">
           <button type="button" id="btnKirimResponOrtu" onclick="kirimResponOrtu()" class="btn-action">Kirim</button>
         </div>
-
-        <div id="listResponOrtu">
-          <div style="color:var(--muted); font-size:13px;">Memuat riwayat komunikasi...</div>
-        </div>
+        <div id="listResponOrtu"><div style="color:var(--muted); font-size:13px;">Memuat riwayat komunikasi...</div></div>
       </div>
 
-      <!-- 7. LAYANAN & FASILITAS LAINNYA -->
       <div class="dashboard-grid no-print">
-        <div class="action-card" id="cardCbtSiswa">
-          <div>
-            <h4>💻 Ruang Ujian Online (CBT)</h4>
-            <p>Evaluasi berkala daring resmi santri sesuai tingkatan kesetaraan.</p>
-          </div>
-          <a href="ujian.html" class="btn-card">Masuk Ujian CBT →</a>
-        </div>
-        <div class="action-card" id="cardModulSiswa">
-          <div>
-            <h4>📚 Materi &amp; Tugas Kelas</h4>
-            <p>Baca literasi/PDF/DOC, kerjakan soal, &amp; unggah foto/video/dokumen tugas.</p>
-          </div>
-          <a href="tugas-kelas.html" class="btn-card">Buka Materi &amp; Tugas →</a>
-        </div>
-        <div class="action-card">
-          <div>
-            <h4>🪪 Kartu Tanda Santri</h4>
-            <p>Lihat kartu resmi santri dan QR code identitas absensi.</p>
-          </div>
-          <a href="kartu.html" class="btn-card" style="background:#334155;">Lihat Kartu Santri →</a>
-        </div>
+        <div class="action-card" id="cardCbtSiswa"><div><h4>💻 Ruang Ujian Online (CBT)</h4><p>Evaluasi berkala daring resmi santri sesuai tingkatan kesetaraan.</p></div><a href="ujian.html" class="btn-card">Masuk Ujian CBT →</a></div>
+        <div class="action-card" id="cardModulSiswa"><div><h4>📚 Materi &amp; Tugas Kelas</h4><p>Baca literasi/PDF/DOC, kerjakan soal, &amp; unggah foto/video/dokumen tugas.</p></div><a href="tugas-kelas.html" class="btn-card">Buka Materi &amp; Tugas →</a></div>
+        <div class="action-card"><div><h4>🪪 Kartu Tanda Santri</h4><p>Lihat kartu resmi santri dan QR code identitas absensi.</p></div><a href="kartu.html" class="btn-card" style="background:#334155;">Lihat Kartu Santri →</a></div>
       </div>
 
       <div class="no-print" style="text-align: right; margin-top:20px;">
         <button id="btnLogoutSiswa" style="color:var(--danger); background:none; border:0; font-weight:800; cursor:pointer; text-decoration:underline;">🔒 Keluar dari Akun</button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PASSWORD SANTRI / WALI -->
+  <div id="modalUbahPassword" class="modal-overlay no-print">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModalUbahPassword()">✕</button>
+      <h3 style="margin:0 0 4px; color:var(--green-dark);">🔐 Ubah Password Akun</h3>
+      <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">Perubahan langsung disimpan ke database siswa (db_santri - Kolom D).</p>
+      <form id="formUbahPassword">
+        <label style="display:block; font-weight:800; font-size:13px; color:var(--green-dark); margin:10px 0 4px;">NIS Santri:</label>
+        <input type="text" id="pwdIdentifier" class="input-field" style="margin-bottom:8px;" readonly required>
+        <label style="display:block; font-weight:800; font-size:13px; color:var(--green-dark); margin:10px 0 4px;">Password Lama:</label>
+        <input type="password" id="pwdLama" class="input-field" style="margin-bottom:8px;" autocomplete="current-password" required>
+        <label style="display:block; font-weight:800; font-size:13px; color:var(--green-dark); margin:10px 0 4px;">Password Baru (min. 4 karakter):</label>
+        <input type="password" id="pwdBaru" class="input-field" style="margin-bottom:8px;" autocomplete="new-password" minlength="4" required>
+        <label style="display:block; font-weight:800; font-size:13px; color:var(--green-dark); margin:10px 0 4px;">Konfirmasi Password Baru:</label>
+        <input type="password" id="pwdKonfirmasi" class="input-field" style="margin-bottom:12px;" autocomplete="new-password" minlength="4" required>
+        <button type="submit" id="btnSimpanPassword" class="btn-action" style="width:100%;">💾 Simpan Password Baru</button>
+      </form>
     </div>
   </div>
 
@@ -694,12 +626,7 @@
     let allRiwayat = [];
 
     function simpanSesiSantri(json) {
-      const sesi = {
-        nis: json.nis,
-        nama: json.nama,
-        jenjang: json.jenjang || "",
-        kelas: json.kelas || ""
-      };
+      const sesi = { nis: json.nis, nama: json.nama, jenjang: json.jenjang || "", kelas: json.kelas || "" };
       localStorage.setItem("siswaAuth", JSON.stringify(json));
       localStorage.setItem("santriAuth", JSON.stringify(sesi));
       sessionStorage.setItem("santriAuth", JSON.stringify(sesi));
@@ -714,26 +641,79 @@
       } catch(e){}
     }
 
+    function bukaModalUbahPassword() {
+      const form = document.getElementById("formUbahPassword");
+      if (form) form.reset();
+      document.getElementById("pwdIdentifier").value = (currentSantri && currentSantri.nis) || "";
+      document.getElementById("modalUbahPassword").style.display = "flex";
+    }
+
+    function tutupModalUbahPassword() {
+      document.getElementById("modalUbahPassword").style.display = "none";
+    }
+
+    document.getElementById("formUbahPassword").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const identifier = document.getElementById("pwdIdentifier").value.trim();
+      const passwordLama = document.getElementById("pwdLama").value.trim();
+      const passwordBaru = document.getElementById("pwdBaru").value.trim();
+      const konfirmasi = document.getElementById("pwdKonfirmasi").value.trim();
+
+      if (!identifier || !passwordLama || !passwordBaru) {
+        alert("Lengkapi password lama dan password baru.");
+        return;
+      }
+      if (passwordBaru !== konfirmasi) {
+        alert("Konfirmasi password baru tidak sama.");
+        return;
+      }
+
+      const btn = document.getElementById("btnSimpanPassword");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan password...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "ubah_password_user",
+            role: "santri",
+            identifier,
+            passwordLama,
+            passwordBaru
+          })
+        });
+        const json = await res.json();
+        if (json.success) {
+          alert("✅ " + json.message + " Silakan login ulang dengan password baru.");
+          tutupModalUbahPassword();
+          hentikanStreamCctvSiswa();
+          localStorage.removeItem("siswaAuth");
+          localStorage.removeItem("santriAuth");
+          sessionStorage.removeItem("santriAuth");
+          location.reload();
+        } else {
+          alert("⚠️ " + (json.message || "Gagal mengubah password."));
+        }
+      } catch (err) {
+        alert("Gagal terhubung ke server: " + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Simpan Password Baru";
+      }
+    });
+
     document.getElementById("siswaLoginForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       const u = document.getElementById("usernameInput").value.trim();
       const p = document.getElementById("passwordInput").value.trim();
-
       const res = await fetch(`${API_URL}?action=login_santri&username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}`);
       const json = await res.json();
-      if(json.success) {
-        simpanSesiSantri(json);
-        location.reload();
-      } else {
-        alert("NIS atau Password salah!");
-      }
+      if(json.success) { simpanSesiSantri(json); location.reload(); }
+      else { alert("NIS atau Password salah!"); }
     });
 
     document.getElementById("btnLogoutSiswa").addEventListener("click", () => {
       hentikanStreamCctvSiswa();
-      localStorage.removeItem("siswaAuth");
-      localStorage.removeItem("santriAuth");
-      sessionStorage.removeItem("santriAuth");
+      localStorage.removeItem("siswaAuth"); localStorage.removeItem("santriAuth"); sessionStorage.removeItem("santriAuth");
       location.reload();
     });
 
@@ -741,68 +721,33 @@
       const jRaw = String(data.jenjang || "").trim().toLowerCase();
       const kRaw = String(data.kelas || "").trim().toLowerCase();
       const angkaKelas = parseInt(kRaw.replace(/[^0-9]/g, ""), 10) || 0;
-
       const isDaycare = jRaw.includes("daycare") || jRaw.includes("baby") || jRaw.includes("batita");
       const isPaud = jRaw.includes("paud") || jRaw.includes("kb") || jRaw.includes("tk") || jRaw.includes("pg");
       const isPaudOrDaycare = isDaycare || isPaud;
-
       let labelFormat = "Format Rapor Kesetaraan";
       let keteranganStandar = "";
       let templateKey = "PAKET_A_4_6";
-
-      if (isDaycare) {
-        templateKey = "DAYCARE";
-        labelFormat = "Rapor Perkembangan Daycare (Pengasuhan & Stimulasi Dini)";
-        keteranganStandar = "Penilaian kualitatif & narasi tumbuh kembang harian: Asupan Gizi, Pola Tidur, Toilet Training, Motorik, Bahasa, Sosial-Emosional, dan Pembiasaan Adab.";
-      } else if (isPaud) {
-        templateKey = "PAUD_KB";
-        labelFormat = "Rapor Capaian Pembelajaran PAUD Non-Formal (Fase Fondasi)";
-        keteranganStandar = "Penilaian narasi capaian 6 aspek perkembangan anak usia dini (Nilai Agama & Budi Pekerti, Jati Diri, Dasar Literasi & STEAM).";
-      } else if (jRaw.includes("paket a")) {
-        if (angkaKelas >= 1 && angkaKelas <= 3) {
-          templateKey = "PAKET_A_1_3";
-          labelFormat = "Rapor Paket A — Fase A/B (Kelas 1–3)";
-          keteranganStandar = "Kurikulum Merdeka Kesetaraan (Kelas 1–3): Deskripsi kualitatif perkembangan literasi, numerasi dasar, pembiasaan ibadah, & karakter kemandirian.";
-        } else {
-          templateKey = "PAKET_A_4_6";
-          labelFormat = "Rapor Paket A — Fase B/C (Kelas 4–6)";
-          keteranganStandar = "Kurikulum Merdeka Kesetaraan (Kelas 4–6): Nilai kuantitatif mata pelajaran + deskripsi capaian kompetensi & proyek penguatan profil pelajar.";
-        }
-      } else if (jRaw.includes("paket b")) {
-        templateKey = "PAKET_B_7_9";
-        labelFormat = "Rapor Kesetaraan Paket B (Setara SMP • Kelas 7–9)";
-        keteranganStandar = "Kurikulum Kesetaraan Menengah Pertama: Nilai mata pelajaran, Satuan Kredit Kompetensi (SKK), Pemberdayaan, & Keterampilan.";
-      } else if (jRaw.includes("paket c")) {
-        templateKey = "PAKET_C_10_12";
-        labelFormat = "Rapor Kesetaraan Paket C (Setara SMA • Kelas 10–12)";
-        keteranganStandar = "Kurikulum Kesetaraan Menengah Atas: Nilai mata pelajaran wajib & pilihan peminatan, SKK, serta Keterampilan Vokasi.";
-      } else if (jRaw.includes("hs") || jRaw.includes("home")) {
-        labelFormat = "Rapor Home Schooling (Mandiri & Terjadwal)";
-        keteranganStandar = "Laporan capaian belajar terstruktur sesuai jenjang & kurikulum individual Home Schooling PKBM Pelita Aushaf Indonesia.";
-      }
-
+      if (isDaycare) { templateKey = "DAYCARE"; labelFormat = "Rapor Perkembangan Daycare (Pengasuhan & Stimulasi Dini)"; keteranganStandar = "Penilaian kualitatif & narasi tumbuh kembang harian."; }
+      else if (isPaud) { templateKey = "PAUD_KB"; labelFormat = "Rapor Capaian Pembelajaran PAUD Non-Formal (Fase Fondasi)"; keteranganStandar = "Penilaian narasi capaian 6 aspek perkembangan anak usia dini."; }
+      else if (jRaw.includes("paket a")) { templateKey = (angkaKelas >= 1 && angkaKelas <= 3) ? "PAKET_A_1_3" : "PAKET_A_4_6"; labelFormat = (angkaKelas >= 1 && angkaKelas <= 3) ? "Rapor Paket A — Fase A/B (Kelas 1–3)" : "Rapor Paket A — Fase B/C (Kelas 4–6)"; keteranganStandar = "Kurikulum Merdeka Kesetaraan."; }
+      else if (jRaw.includes("paket b")) { templateKey = "PAKET_B_7_9"; labelFormat = "Rapor Kesetaraan Paket B (Setara SMP • Kelas 7–9)"; keteranganStandar = "Kurikulum Kesetaraan Menengah Pertama."; }
+      else if (jRaw.includes("paket c")) { templateKey = "PAKET_C_10_12"; labelFormat = "Rapor Kesetaraan Paket C (Setara SMA • Kelas 10–12)"; keteranganStandar = "Kurikulum Kesetaraan Menengah Atas."; }
       return { isDaycare, isPaud, isPaudOrDaycare, labelFormat, keteranganStandar, templateKey };
     }
 
     async function tampilkanDashboard(data) {
       document.getElementById("loginGate").style.display = "none";
       document.getElementById("siswaDashboard").style.display = "block";
-
+      document.getElementById("btnNavUbahPassword").style.display = "inline-flex";
       let jStr = data.jenjang || "Paket A";
-      if (jStr.toUpperCase().includes("PAT") || jStr.toUpperCase().includes("PDPD")) {
-        jStr = "Program Kesetaraan & Pengembangan (Inklusi)";
-      }
+      if (jStr.toUpperCase().includes("PAT") || jStr.toUpperCase().includes("PDPD")) jStr = "Program Kesetaraan & Pengembangan (Inklusi)";
       let kStr = data.kelas || "-";
-
       document.getElementById("userBadge").textContent = `👤 Ananda: ${data.nama} (${jStr} • ${kStr})`;
-
       const profilUnit = analisaProfilJenjangSantri(data);
       const badgeFase = document.getElementById("faseRaportBadge");
-      badgeFase.style.display = "inline-block";
-      badgeFase.textContent = `📄 ${profilUnit.labelFormat}`;
+      badgeFase.style.display = "inline-block"; badgeFase.textContent = `📄 ${profilUnit.labelFormat}`;
       document.getElementById("judulRaportJenjang").textContent = `📑 ${profilUnit.labelFormat}`;
       document.getElementById("infoFormatRaporBox").innerHTML = `<b>Standar Penilaian Jenjang Ini:</b> ${profilUnit.keteranganStandar}`;
-
       if (profilUnit.isPaudOrDaycare) {
         document.getElementById("heroTitleSiswa").textContent = "Buku Penghubung Harian & Raport Tumbuh Kembang";
         document.getElementById("lblStatHadir").textContent = "Hari Hadir";
@@ -812,9 +757,7 @@
         document.getElementById("cardTugasSiswa").style.display = "none";
         document.getElementById("wrapperTabelMapel").style.display = "none";
         document.getElementById("cardCbtSiswa").style.display = "none";
-        document.getElementById("cardModulSiswa").style.display = "flex";
-        document.getElementById("titleCctvSiswa").textContent = "📹 Pantauan CCTV Ruang Daycare & PAUD NF";
-        document.getElementById("descCctvSiswa").textContent = "Khusus Wali Santri Daycare & PAUD NF: memantau aktivitas bermain & belajar ananda di unit PAUD/Daycare.";
+        loadBukuPenghubungSiswa(data.nis);
       } else {
         document.getElementById("cardBukuPenghubungSiswa").style.display = "none";
         document.getElementById("cardQuranSiswa").style.display = "block";
@@ -822,758 +765,153 @@
         document.getElementById("cardTugasSiswa").style.display = "block";
         document.getElementById("wrapperTabelMapel").style.display = "block";
         document.getElementById("cardCbtSiswa").style.display = "flex";
-        document.getElementById("cardModulSiswa").style.display = "flex";
-        document.getElementById("titleCctvSiswa").textContent = "📹 Pantauan CCTV Ruang Kelas Kesetaraan";
-        document.getElementById("descCctvSiswa").textContent = "Khusus Wali Santri Kesetaraan (Senin – Jumat pukul 07.30 – 10.00 WIB).";
-      }
-
-      const now = new Date();
-      document.getElementById("siswaQuranBulan").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-
-      if (profilUnit.isPaudOrDaycare) {
-        loadBukuPenghubungSiswa(data.nis);
-      } else {
         loadProgressQuranSiswa();
       }
-      loadDataRaport(data.nis);
-      loadNilaiDanRaportDigital();
-      loadResponOrtu();
-
+      const now = new Date();
+      document.getElementById("siswaQuranBulan").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      loadDataRaport(data.nis); loadNilaiDanRaportDigital(); loadResponOrtu();
       setTimeout(initCanvasSignature, 150);
     }
 
-    // ================= NILAI SISWA & RAPORT DIGITAL TERBIT =================
     async function loadNilaiDanRaportDigital() {
       if (!currentSantri) return;
-      const ta = encodeURIComponent(document.getElementById("nilaiTahunAjaran").value.trim());
-      const sem = encodeURIComponent(document.getElementById("nilaiSemester").value.trim());
-      const nis = encodeURIComponent(currentSantri.nis);
-
-      const tbodyNilai = document.getElementById("tbodyNilaiSiswa");
-      try {
-        const resN = await fetch(`${API_URL}?action=get_nilai_santri&nis=${nis}&tahunAjaran=${ta}&semester=${sem}`);
-        const jsonN = await resN.json();
-        const listNilai = (jsonN && jsonN.data) || [];
-        if (listNilai.length === 0) {
-          tbodyNilai.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada nilai mapel tercatat.</td></tr>';
-        } else {
-          tbodyNilai.innerHTML = listNilai.map(n => `
-            <tr>
-              <td><b>${n.mapel}</b></td>
-              <td>${n.jenisNilai}</td>
-              <td><b style="color:var(--green-dark);">${n.nilaiAngka}</b></td>
-              <td style="white-space:nowrap;">${n.tanggal}</td>
-              <td>${n.catatan}<br><small style="color:var(--muted);">Tutor: ${n.tutor}</small></td>
-            </tr>
-          `).join("");
-        }
-      } catch (e) {}
-
-      const boxRaport = document.getElementById("raportDigitalContent");
-      try {
-        const resR = await fetch(`${API_URL}?action=get_raport_digital&nis=${nis}&tahunAjaran=${ta}&semester=${sem}&onlyPublished=true`);
-        const jsonR = await resR.json();
-        const listR = (jsonR && jsonR.data) || [];
-        if (listR.length === 0) {
-          boxRaport.innerHTML = 'Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.';
-        } else {
-          boxRaport.innerHTML = listR.map(r => {
-            const detailEntries = Object.entries(r.dataJson || {});
-            const detailHtml = detailEntries.length
-              ? `<ul style="margin:6px 0 0 18px;">${detailEntries.map(([k, v]) => `<li><b>${k}:</b> ${typeof v === 'object' ? JSON.stringify(v) : v}</li>`).join("")}</ul>`
-              : "";
-            return `
-              <div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:12px; margin-top:8px;">
-                <div><b>Template:</b> ${r.templateType} • <b>Tahun/Sem:</b> ${r.tahunAjaran} (${r.semester}) • <b>Keputusan:</b> ${r.keputusan}</div>
-                <div style="margin-top:4px;"><b>Catatan Wali Kelas:</b> ${r.catatanWaliKelas}</div>
-                ${detailHtml}
-              </div>
-            `;
-          }).join("");
-        }
-      } catch (e) {}
+      const resN = await fetch(`${API_URL}?action=get_nilai_santri&nis=${encodeURIComponent(currentSantri.nis)}&tahunAjaran=${encodeURIComponent(document.getElementById("nilaiTahunAjaran").value.trim())}&semester=${encodeURIComponent(document.getElementById("nilaiSemester").value.trim())}`);
+      const jsonN = await resN.json();
+      const listNilai = (jsonN && jsonN.data) || [];
+      document.getElementById("tbodyNilaiSiswa").innerHTML = listNilai.length ? listNilai.map(n => `<tr><td><b>${n.mapel}</b></td><td>${n.jenisNilai}</td><td><b style="color:var(--green-dark);">${n.nilaiAngka}</b></td><td>${n.tanggal}</td><td>${n.catatan}</td></tr>`).join("") : '<tr><td colspan="5" style="text-align:center; padding:14px; color:var(--muted);">Belum ada data nilai mapel.</td></tr>';
+      const resR = await fetch(`${API_URL}?action=get_raport_digital&nis=${encodeURIComponent(currentSantri.nis)}&tahunAjaran=${encodeURIComponent(document.getElementById("nilaiTahunAjaran").value.trim())}&semester=${encodeURIComponent(document.getElementById("nilaiSemester").value.trim())}&onlyPublished=true`);
+      const jsonR = await resR.json();
+      const listR = (jsonR && jsonR.data) || [];
+      document.getElementById("raportDigitalContent").innerHTML = listR.length ? listR.map(r => `<div style="background:#fff; border:1px solid #cbd5e1; border-radius:12px; padding:12px; margin-top:8px;"><b>Template:</b> ${r.templateType} • <b>Keputusan:</b> ${r.keputusan}<div><b>Catatan:</b> ${r.catatanWaliKelas}</div></div>`).join("") : 'Belum ada raport digital berstatus <b>Terbit</b> untuk periode ini.';
     }
 
-    // ================= RESPON ORTU KE TUTOR =================
     async function loadResponOrtu() {
       if (!currentSantri) return;
-      const container = document.getElementById("listResponOrtu");
-      try {
-        const res = await fetch(`${API_URL}?action=get_respon_ortu&nis=${encodeURIComponent(currentSantri.nis)}`);
-        const json = await res.json();
-        const list = (json && json.data) || [];
-        if (list.length === 0) {
-          container.innerHTML = '<div style="color:var(--muted); font-size:13px;">Belum ada pesan atau respon orang tua.</div>';
-          return;
-        }
-        container.innerHTML = list.map(m => `
-          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px;">
-            <div style="display:flex; justify-content:space-between;">
-              <b>${m.namaWali}</b>
-              <small style="color:var(--muted);">${m.tanggalWaktu} • <b>${m.status}</b></small>
-            </div>
-            <div style="margin-top:4px;">${m.pesanOrtu}</div>
-            ${m.balasanTutor ? `<div style="margin-top:6px; padding:8px; background:#ecfdf5; border-radius:8px; color:#065f46;"><b>Balasan Tutor (${m.tutorPenjawab || "Tutor"}):</b> ${m.balasanTutor}</div>` : ""}
-          </div>
-        `).join("");
-      } catch (e) {}
+      const res = await fetch(`${API_URL}?action=get_respon_ortu&nis=${encodeURIComponent(currentSantri.nis)}`);
+      const json = await res.json();
+      const list = (json && json.data) || [];
+      document.getElementById("listResponOrtu").innerHTML = list.length ? list.map(m => `<div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:10px 12px; margin-bottom:8px; font-size:13px;"><b>${m.namaWali}</b> <small style="color:var(--muted);">${m.tanggalWaktu}</small><div>${m.pesanOrtu}</div>${m.balasanTutor ? `<div style="margin-top:6px; padding:8px; background:#ecfdf5; border-radius:8px; color:#065f46;"><b>Balasan Tutor:</b> ${m.balasanTutor}</div>` : ""}</div>`).join("") : '<div style="color:var(--muted); font-size:13px;">Belum ada pesan atau respon orang tua.</div>';
     }
 
     async function kirimResponOrtu() {
       if (!currentSantri) return;
-      const namaWali = document.getElementById("responNamaWali").value.trim() || "Wali Santri";
       const pesanOrtu = document.getElementById("responPesanInput").value.trim();
-      if (!pesanOrtu) { alert("Silakan tulis pesan untuk tutor."); return; }
-
-      const btn = document.getElementById("btnKirimResponOrtu");
-      btn.disabled = true; btn.textContent = "Mengirim...";
-
-      try {
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            action: "simpan_respon_ortu",
-            nis: currentSantri.nis,
-            namaSantri: currentSantri.nama,
-            jenjangKelas: `${currentSantri.jenjang || "-"} • ${currentSantri.kelas || "-"}`,
-            namaWali,
-            pesanOrtu
-          })
-        });
-        const json = await res.json();
-        if (json.success) {
-          document.getElementById("responPesanInput").value = "";
-          loadResponOrtu();
-        } else {
-          alert("Gagal: " + json.message);
-        }
-      } catch (e) {
-        alert("Error: " + e.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "Kirim";
-      }
+      if (!pesanOrtu) return;
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_respon_ortu", nis: currentSantri.nis, namaSantri: currentSantri.nama, jenjangKelas: `${currentSantri.jenjang || "-"} • ${currentSantri.kelas || "-"}`, namaWali: document.getElementById("responNamaWali").value.trim() || "Wali Santri", pesanOrtu }) });
+      const json = await res.json();
+      if (json.success) { document.getElementById("responPesanInput").value = ""; loadResponOrtu(); }
     }
 
-    // ================= ENGINE PANTAUAN CCTV SISWA / WALI MURID =================
-    let hlsSiswaInstance = null;
-    let cctvSiswaTimer = null;
-
-    function petakanJenjangCctv(jenjangRaw) {
-      const j = String(jenjangRaw || "").trim().toLowerCase();
-      if (j.includes("daycare") || j.includes("baby") || j.includes("batita")) return "Daycare";
-      if (j.includes("paud") || j.includes("kb") || j.includes("tk") || j.includes("pg")) return "PAUD";
-      if (j.includes("paket a")) return "Paket A";
-      if (j.includes("paket b")) return "Paket B";
-      if (j.includes("paket c")) return "Paket C";
-      if (j.includes("hs") || j.includes("home")) return "HS";
-      if (j.includes("paket") || j.includes("kesetaraan") || j.includes("pat") || j.includes("pdpd")) return "Kesetaraan";
-      return jenjangRaw || "PAUD";
-    }
-
-    function isKameraSesuaiUnitSantri(camJenjangRaw, santriJenjangRaw) {
-      const camU = String(camJenjangRaw || "").toLowerCase();
-      const sU = String(santriJenjangRaw || "").toLowerCase();
-      const santriIsPaud = /daycare|paud|kb|tk|pg|baby|batita/.test(sU);
-      const camIsPaud = /daycare|paud|kb|tk|pg|baby|batita/.test(camU);
-
-      if (santriIsPaud) {
-        return camIsPaud;
-      } else {
-        if (camIsPaud) return false;
-        if (camU === "all" || camU === "umum" || camU.includes("kesetaraan")) return true;
-        if (sU.includes("paket a") && camU.includes("paket a")) return true;
-        if (sU.includes("paket b") && camU.includes("paket b")) return true;
-        if (sU.includes("paket c") && camU.includes("paket c")) return true;
-        if ((sU.includes("hs") || sU.includes("home")) && camU.includes("hs")) return true;
-        return false;
-      }
-    }
-
+    let hlsSiswaInstance = null; let cctvSiswaTimer = null;
+    function petakanJenjangCctv(j) { const l = String(j || "").toLowerCase(); if (l.includes("daycare")) return "Daycare"; if (l.includes("paud") || l.includes("kb") || l.includes("tk")) return "PAUD"; return "Kesetaraan"; }
+    function isKameraSesuaiUnitSantri(c, s) { return /daycare|paud|kb|tk|pg|baby|batita/.test(String(s || "").toLowerCase()) === /daycare|paud|kb|tk|pg|baby|batita/.test(String(c || "").toLowerCase()); }
     async function muatCctvSiswa() {
       if (!currentSantri) return;
-      const alertBox = document.getElementById("cctvSiswaAlert");
-      const btnContainer = document.getElementById("cctvSiswaButtons");
-      const videoBox = document.getElementById("cctvSiswaVideoBox");
-      const timeoutOverlay = document.getElementById("cctvSiswaTimeoutOverlay");
-
       hentikanStreamCctvSiswa();
-      timeoutOverlay.style.display = "none";
-      videoBox.style.display = "none";
-      btnContainer.innerHTML = "";
-
-      alertBox.style.display = "block";
-      alertBox.style.background = "#e0f2fe";
-      alertBox.style.color = "#0369a1";
-      alertBox.style.border = "1px solid #bae6fd";
-      alertBox.innerHTML = "⏳ Menghubungkan ke kamera ruang belajar ananda...";
-
-      const jenjangTarget = petakanJenjangCctv(currentSantri.jenjang);
-
-      try {
-        const res = await fetch(`${API_URL}?action=get_cctv_list&role=santri&jenjang=${encodeURIComponent(jenjangTarget)}`);
-        const json = await res.json();
-
-        const daftarKameraValid = (json.data || []).filter(cam => isKameraSesuaiUnitSantri(cam.jenjangAkses, currentSantri.jenjang));
-
-        if (!json.success || daftarKameraValid.length === 0) {
-          alertBox.style.background = "#fef3c7";
-          alertBox.style.color = "#92400e";
-          alertBox.style.border = "1px solid #fde68a";
-          alertBox.innerHTML = json.pesanJadwal
-            ? `<b>⏰ Di Luar Jam Tayang:</b> ${json.pesanJadwal}<br><small>(Waktu sistem saat ini: ${json.waktuServer})</small>`
-            : `Saat ini belum ada kamera kelas aktif yang tersedia untuk unit <b>${jenjangTarget}</b>.`;
-          return;
-        }
-
-        alertBox.style.display = "none";
-        videoBox.style.display = "block";
-
-        daftarKameraValid.forEach((cam, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "btn-cam-siswa" + (idx === 0 ? " active" : "");
-          btn.textContent = `📹 ${cam.namaRuangan}`;
-          btn.onclick = () => {
-            document.querySelectorAll(".btn-cam-siswa").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            putarStreamCctvSiswa(cam.urlStream, cam.namaRuangan);
-          };
-          btnContainer.appendChild(btn);
-        });
-
-        putarStreamCctvSiswa(daftarKameraValid[0].urlStream, daftarKameraValid[0].namaRuangan);
-      } catch (err) {
-        alertBox.style.background = "#fee2e2";
-        alertBox.style.color = "#b91c1c";
-        alertBox.style.border = "1px solid #fecaca";
-        alertBox.innerHTML = "❌ Gagal memuat tayangan kelas: " + err.message;
-      }
+      const res = await fetch(`${API_URL}?action=get_cctv_list&role=santri&jenjang=${encodeURIComponent(petakanJenjangCctv(currentSantri.jenjang))}`);
+      const json = await res.json();
+      const valid = (json.data || []).filter(cam => isKameraSesuaiUnitSantri(cam.jenjangAkses, currentSantri.jenjang));
+      if (!json.success || !valid.length) { document.getElementById("cctvSiswaAlert").style.display = "block"; document.getElementById("cctvSiswaAlert").innerHTML = json.pesanJadwal || "Belum ada kamera aktif."; return; }
+      document.getElementById("cctvSiswaVideoBox").style.display = "block";
+      putarStreamCctvSiswa(valid[0].urlStream, valid[0].namaRuangan);
     }
-
     function putarStreamCctvSiswa(urlM3u8, namaRuangan) {
       const video = document.getElementById("videoPlayerSiswa");
-      const timeoutOverlay = document.getElementById("cctvSiswaTimeoutOverlay");
-      const timerBadge = document.getElementById("cctvSiswaTimerBadge");
-      const countdownEl = document.getElementById("cctvSiswaCountdown");
-
-      timeoutOverlay.style.display = "none";
       document.getElementById("cctvSiswaCaption").textContent = `● LIVE • ${namaRuangan}`;
-
-      if (hlsSiswaInstance) {
-        hlsSiswaInstance.destroy();
-        hlsSiswaInstance = null;
-      }
-
-      if (Hls.isSupported()) {
-        hlsSiswaInstance = new Hls({ lowLatencyMode: true });
-        hlsSiswaInstance.loadSource(urlM3u8);
-        hlsSiswaInstance.attachMedia(video);
-        hlsSiswaInstance.on(Hls.Events.MANIFEST_PARSED, function() {
-          video.play().catch(() => {});
-        });
-      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = urlM3u8;
-        video.addEventListener("loadedmetadata", function() {
-          video.play().catch(() => {});
-        });
-      }
-
-      if (cctvSiswaTimer) clearInterval(cctvSiswaTimer);
-      timerBadge.style.display = "inline-block";
-      let sisaDetik = 300;
-      countdownEl.textContent = "05:00";
-
-      cctvSiswaTimer = setInterval(() => {
-        sisaDetik--;
-        const m = String(Math.floor(sisaDetik / 60)).padStart(2, "0");
-        const s = String(sisaDetik % 60).padStart(2, "0");
-        countdownEl.textContent = `${m}:${s}`;
-
-        if (sisaDetik <= 0) {
-          hentikanStreamCctvSiswa();
-          timeoutOverlay.style.display = "flex";
-        }
-      }, 1000);
+      if (hlsSiswaInstance) hlsSiswaInstance.destroy();
+      if (Hls.isSupported()) { hlsSiswaInstance = new Hls({ lowLatencyMode: true }); hlsSiswaInstance.loadSource(urlM3u8); hlsSiswaInstance.attachMedia(video); }
     }
-
-    function hentikanStreamCctvSiswa() {
-      if (cctvSiswaTimer) {
-        clearInterval(cctvSiswaTimer);
-        cctvSiswaTimer = null;
-      }
-      document.getElementById("cctvSiswaTimerBadge").style.display = "none";
-      const video = document.getElementById("videoPlayerSiswa");
-      if (hlsSiswaInstance) {
-        hlsSiswaInstance.destroy();
-        hlsSiswaInstance = null;
-      }
-      if (video) {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-      }
-    }
+    function hentikanStreamCctvSiswa() { if (cctvSiswaTimer) { clearInterval(cctvSiswaTimer); cctvSiswaTimer = null; } if (hlsSiswaInstance) { hlsSiswaInstance.destroy(); hlsSiswaInstance = null; } }
 
     let bpChartSiswaInstance = null;
-
     async function loadBukuPenghubungSiswa(nis) {
-      try {
-        const res = await fetch(`${API_URL}?action=get_buku_penghubung_santri&nis=${encodeURIComponent(nis)}&role=santri`);
-        const json = await res.json();
-        if (!json.success) return;
-
-        if (json.analisa && json.analisa.wellBeingIndex) {
-          const badge = document.getElementById("badgeWellBeingOrtu");
-          badge.style.display = "inline-block";
-          badge.textContent = `Well-Being Index: ${json.analisa.wellBeingIndex}`;
-        }
-
-        const riwayat = json.riwayat || [];
-        if (riwayat.length === 0) {
-          document.getElementById("areaLaporanBpTerbaru").style.display = "none";
-          document.getElementById("emptyBpOrtuMsg").style.display = "block";
-          return;
-        }
-
-        document.getElementById("areaLaporanBpTerbaru").style.display = "block";
-        document.getElementById("emptyBpOrtuMsg").style.display = "none";
-
-        const latest = riwayat[0];
-        document.getElementById("bpOrtuTglTerakhir").textContent = latest.tanggal;
-        document.getElementById("bpOrtuFisik").textContent = `${latest.kondisiDatang || "-"} • Makan: ${latest.makanSiang || "-"}`;
-        document.getElementById("bpOrtuTidurBak").textContent = `Tidur: ${latest.tidurSiang || "-"} • ${latest.bakBab || "-"}`;
-        document.getElementById("bpOrtuMoodSosial").textContent = `${latest.moodAnak || "-"} • ${latest.interaksiSosial || "-"}`;
-        document.getElementById("bpOrtuMandiri").textContent = latest.kemandirianFokus || "-";
-        document.getElementById("bpOrtuKegiatan").textContent = latest.kegiatanBelajar || "-";
-        document.getElementById("bpOrtuCatatanUstadzah").textContent = latest.catatanUstadzah || "-";
-
-        const alertStok = document.getElementById("bpOrtuAlertStok");
-        if (latest.kebutuhanStok && latest.kebutuhanStok !== "-") {
-          alertStok.style.display = "block";
-          alertStok.textContent = `⚠️ Pengingat Perlengkapan Habis (Mohon dibawa besok): ${latest.kebutuhanStok}`;
-        } else {
-          alertStok.style.display = "none";
-        }
-
-        document.getElementById("tbodyBpOrtu").innerHTML = riwayat.map(r => `
-          <tr>
-            <td style="white-space:nowrap;"><b>${r.tanggal}</b><br><small style="color:var(--muted);">${r.kondisiDatang || "-"}</small></td>
-            <td>Snack: ${r.makanSnack || "-"} | Siang: <b>${r.makanSiang || "-"}</b><br><small>Tidur: ${r.tidurSiang || "-"} | ${r.bakBab || ""}</small></td>
-            <td>Mood: <b>${r.moodAnak || "-"}</b><br><small>${r.kemandirianFokus || "-"} (${r.interaksiSosial || "-"})</small></td>
-            <td><b>${r.kegiatanBelajar || "-"}</b><br><small>${r.catatanUstadzah || "-"}</small></td>
-          </tr>
-        `).join("");
-
-        const kronologis = [...riwayat].reverse();
-        const ctx = document.getElementById("siswaBpChart").getContext("2d");
-        if (bpChartSiswaInstance) bpChartSiswaInstance.destroy();
-
-        bpChartSiswaInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: kronologis.map(r => r.tanggal.slice(8, 10) + "/" + r.tanggal.slice(5, 7)),
-            datasets: [
-              { label: 'Skor Mood (0-3)', data: kronologis.map(r => r.skorMood), borderColor: '#d97706', backgroundColor: 'rgba(217,119,6,0.1)', tension: 0.3 },
-              { label: 'Skor Kemandirian (1-3)', data: kronologis.map(r => r.skorMandiri), borderColor: '#0d7a5f', backgroundColor: 'rgba(13,122,95,0.1)', tension: 0.3 },
-              { label: 'Skor Makan (0-3)', data: kronologis.map(r => r.skorMakan), borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', tension: 0.3 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { min: 0, max: 3, ticks: { stepSize: 1 } } }
-          }
-        });
-      } catch (err) {}
+      const res = await fetch(`${API_URL}?action=get_buku_penghubung_santri&nis=${encodeURIComponent(nis)}&role=santri`);
+      const json = await res.json();
+      if (!json.success || !(json.riwayat || []).length) return;
+      document.getElementById("areaLaporanBpTerbaru").style.display = "block"; document.getElementById("emptyBpOrtuMsg").style.display = "none";
+      const latest = json.riwayat[0];
+      document.getElementById("bpOrtuTglTerakhir").textContent = latest.tanggal;
+      document.getElementById("bpOrtuFisik").textContent = `${latest.kondisiDatang || "-"} • Makan: ${latest.makanSiang || "-"}`;
+      document.getElementById("bpOrtuTidurBak").textContent = `Tidur: ${latest.tidurSiang || "-"} • ${latest.bakBab || "-"}`;
+      document.getElementById("bpOrtuMoodSosial").textContent = `${latest.moodAnak || "-"} • ${latest.interaksiSosial || "-"}`;
+      document.getElementById("bpOrtuMandiri").textContent = latest.kemandirianFokus || "-";
+      document.getElementById("bpOrtuKegiatan").textContent = latest.kegiatanBelajar || "-";
+      document.getElementById("bpOrtuCatatanUstadzah").textContent = latest.catatanUstadzah || "-";
+      document.getElementById("tbodyBpOrtu").innerHTML = json.riwayat.map(r => `<tr><td><b>${r.tanggal}</b></td><td>${r.makanSiang || "-"}</td><td>${r.moodAnak || "-"}</td><td>${r.catatanUstadzah || "-"}</td></tr>`).join("");
     }
-
     async function kirimCatatanPagiOrtu() {
-      if (!currentSantri) return;
-      const pesan = document.getElementById("inputPesanOrtuPagi").value.trim();
-      if (!pesan) { alert("Tuliskan catatan pagi untuk Ustadzah terlebih dahulu."); return; }
-
-      const btn = document.getElementById("btnKirimPesanPagi");
-      btn.disabled = true; btn.textContent = "⏳ Mengirim...";
-
-      const today = new Date();
-      const tglStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-
-      const payload = {
-        action: "simpan_buku_penghubung",
-        mode: "ORTU_PAGI",
-        nis: currentSantri.nis,
-        nama: currentSantri.nama,
-        jenjang: currentSantri.jenjang || "PAUD",
-        tanggal: tglStr,
-        catatanOrtu: pesan
-      };
-
-      try {
-        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-        const json = await res.json();
-        if (json.success) {
-          alert("✅ " + json.message);
-          document.getElementById("inputPesanOrtuPagi").value = "";
-          loadBukuPenghubungSiswa(currentSantri.nis);
-        } else {
-          alert("Gagal: " + json.message);
-        }
-      } catch (err) {
-        alert("Error jaringan: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "Kirim ke Ustadzah";
-      }
+      const pesan = document.getElementById("inputPesanOrtuPagi").value.trim(); if (!pesan || !currentSantri) return;
+      const today = new Date(); const tglStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_buku_penghubung", mode: "ORTU_PAGI", nis: currentSantri.nis, nama: currentSantri.nama, jenjang: currentSantri.jenjang || "PAUD", tanggal: tglStr, catatanOrtu: pesan }) });
+      const json = await res.json();
+      if (json.success) { alert("✅ " + json.message); document.getElementById("inputPesanOrtuPagi").value = ""; loadBukuPenghubungSiswa(currentSantri.nis); }
     }
 
     async function loadProgressQuranSiswa() {
       if (!currentSantri) return;
-      const bulan = document.getElementById("siswaQuranBulan").value;
-      const tbody = document.getElementById("siswaQuranTableBody");
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:14px; color:var(--muted);">⏳ Memuat data tahfidz & mengaji...</td></tr>';
-
-      try {
-        const res = await fetch(`${API_URL}?action=get_progress_quran&nis=${encodeURIComponent(currentSantri.nis)}&bulan=${encodeURIComponent(bulan)}`);
-        const json = await res.json();
-        if (!json.success) return;
-
-        document.getElementById("siswaQuranTargetKet").textContent = json.target.keterangan;
-
-        const pAyat = Math.min(100, Math.round((json.capaian.totalAyat / (json.target.ayat || 1)) * 100));
-        const pHal = Math.min(100, Math.round((json.capaian.totalHalaman / (json.target.halaman || 1)) * 100));
-
-        document.getElementById("siswaQuranAyatTxt").textContent = `${json.capaian.totalAyat} / ${json.target.ayat} Ayat (${pAyat}%)`;
-        document.getElementById("siswaQuranAyatBar").style.width = `${pAyat}%`;
-        document.getElementById("siswaQuranPosHafalan").textContent = json.capaian.posisiHafalan;
-
-        document.getElementById("siswaQuranHalTxt").textContent = `${json.capaian.totalHalaman} / ${json.target.halaman} Hal (${pHal}%)`;
-        document.getElementById("siswaQuranHalBar").style.width = `${pHal}%`;
-        document.getElementById("siswaQuranPosMengaji").textContent = json.capaian.posisiMengaji;
-
-        if (json.riwayat.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:14px; color:var(--muted);">Belum ada catatan setoran mengaji/hafalan pada bulan ini.</td></tr>';
-        } else {
-          tbody.innerHTML = [...json.riwayat].reverse().map(r => `
-            <tr>
-              <td style="white-space:nowrap;">${r.tanggal}</td>
-              <td><b style="color:${r.kategori === 'Hafalan' ? '#059669' : '#2563eb'};">${r.kategori}</b></td>
-              <td><b>${r.materi}</b></td>
-              <td>${r.detail} <small style="color:var(--muted);">(+${r.jumlah})</small></td>
-              <td><b>${r.kelancaran}</b><br><small style="color:var(--muted);">${r.tajwid}</small></td>
-              <td>${r.catatan}<br><small style="color:var(--muted);">Pembimbing: <b>${r.tutor}</b></small></td>
-            </tr>
-          `).join("");
-        }
-
-        const ctx = document.getElementById("siswaQuranChart").getContext("2d");
-        if (quranChartSiswaInstance) quranChartSiswaInstance.destroy();
-
-        const labels = [];
-        const kumAyat = [];
-        const kumHal = [];
-        let sumA = 0, sumH = 0;
-
-        json.riwayat.forEach(r => {
-          labels.push(r.tanggal.slice(8, 10) + "/" + r.tanggal.slice(5, 7));
-          if (r.kategori === "Hafalan") sumA += r.jumlah;
-          else sumH += r.jumlah;
-          kumAyat.push(sumA);
-          kumHal.push(sumH);
-        });
-
-        quranChartSiswaInstance = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: labels.length ? labels : ['Belum ada data'],
-            datasets: [
-              { label: 'Total Ayat Hafalan', data: kumAyat.length ? kumAyat : [0], borderColor: '#059669', backgroundColor: 'rgba(5,150,105,0.1)', fill: true, tension: 0.3 },
-              { label: 'Total Halaman Mengaji', data: kumHal.length ? kumHal : [0], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.1)', fill: true, tension: 0.3 }
-            ]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-          }
-        });
-
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:red;">Gagal memuat data mengaji.</td></tr>`;
-      }
+      const res = await fetch(`${API_URL}?action=get_progress_quran&nis=${encodeURIComponent(currentSantri.nis)}&bulan=${encodeURIComponent(document.getElementById("siswaQuranBulan").value)}`);
+      const json = await res.json();
+      if (!json.success) return;
+      document.getElementById("siswaQuranTargetKet").textContent = json.target.keterangan;
+      document.getElementById("siswaQuranTableBody").innerHTML = json.riwayat.length ? [...json.riwayat].reverse().map(r => `<tr><td>${r.tanggal}</td><td>${r.kategori}</td><td>${r.materi}</td><td>${r.detail}</td><td>${r.kelancaran}</td><td>${r.catatan}</td></tr>`).join("") : '<tr><td colspan="6" style="text-align:center; padding:14px; color:var(--muted);">Belum ada catatan setoran mengaji/hafalan pada bulan ini.</td></tr>';
     }
 
     async function loadDataRaport(nis) {
       const res = await fetch(`${API_URL}?action=get_raport_santri&nis=${encodeURIComponent(nis)}`);
       const json = await res.json();
-
-      if(json.success) {
-        allRiwayat = json.riwayat || [];
-        document.getElementById("statHadir").textContent = json.stats.totalHadir;
-        document.getElementById("statTerlambat").textContent = json.stats.totalTerlambat || 0;
-        document.getElementById("statIzin").textContent = json.stats.totalIzin || 0;
-        document.getElementById("statAlpa").textContent = json.stats.totalAlpa || 0;
-
-        if (json.riwayatAbsenStatus && json.riwayatAbsenStatus.length > 0) {
-          document.getElementById("boxRiwayatAbsenStatus").style.display = "block";
-          document.getElementById("listAbsenStatusContent").innerHTML = json.riwayatAbsenStatus.map(a => `
-            <div style="padding:4px 0; border-bottom:1px dashed #fecdd3;">
-              • <b>${a.tanggal}</b> — <span style="color:#be123c; font-weight:bold;">${a.status}</span>: ${a.keterangan} <small style="color:var(--muted);">(Dicatat: ${a.tutor})</small>
-            </div>
-          `).join("");
-        }
-
-        if (json.riwayatPpi && json.riwayatPpi.length > 0) {
-          document.getElementById("cardPpiSiswa").style.display = "block";
-          document.getElementById("tbodyPpiSiswa").innerHTML = json.riwayatPpi.map(p => `
-            <tr>
-              <td><b>${p.aspek}</b><br><small style="color:var(--muted);">${p.tanggal}</small></td>
-              <td><b>${p.aktivitas}</b><br><small style="color:#0f766e;">Target: ${p.target}</small></td>
-              <td><span style="background:#ccfbf1; color:#0f766e; padding:3px 8px; border-radius:99px; font-weight:bold; font-size:11.5px;">${p.kemandirian}</span></td>
-              <td>${p.catatan}<br><small style="color:var(--muted);">Pembimbing: ${p.tutor}</small></td>
-            </tr>
-          `).join("");
-        }
-
-        document.getElementById("valFokusPersen").textContent = `${json.stats.skorFokusPersen}%`;
-        document.getElementById("valAdabPersen").textContent = `${json.stats.skorAdabPersen}%`;
-
-        renderChart(json.stats.skorFokusPersen, json.stats.skorAdabPersen);
-        renderTugas(json.tugasAktif || []);
-        setupDropdownBulan(allRiwayat, json.konfirmasiWali || {});
-        renderTable(allRiwayat);
-      }
+      if (!json.success) return;
+      allRiwayat = json.riwayat || [];
+      document.getElementById("statHadir").textContent = json.stats.totalHadir;
+      document.getElementById("statTerlambat").textContent = json.stats.totalTerlambat || 0;
+      document.getElementById("statIzin").textContent = json.stats.totalIzin || 0;
+      document.getElementById("statAlpa").textContent = json.stats.totalAlpa || 0;
+      renderChart(json.stats.skorFokusPersen, json.stats.skorAdabPersen);
+      renderTugas(json.tugasAktif || []);
+      setupDropdownBulan(allRiwayat, json.konfirmasiWali || {});
+      renderTable(allRiwayat);
     }
 
     function renderChart(fokus, adab) {
       const ctx = document.getElementById("karakterChart").getContext("2d");
-      if(chartInstance) chartInstance.destroy();
-
-      chartInstance = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-          labels: ['Fokus & Ketenangan', 'Adab & Kesantunan', 'Kemandirian'],
-          datasets: [{
-            data: [fokus, adab, 90],
-            backgroundColor: ['#10b981', '#3b82f6', '#7c3aed']
-          }]
-        },
-        options: {
-          responsive: true,
-          plugins: { legend: { position: 'bottom' } }
-        }
-      });
+      if (chartInstance) chartInstance.destroy();
+      chartInstance = new Chart(ctx, { type: 'doughnut', data: { labels: ['Fokus', 'Adab', 'Kemandirian'], datasets: [{ data: [fokus, adab, 90], backgroundColor: ['#10b981', '#3b82f6', '#7c3aed'] }] }, options: { responsive: true, plugins: { legend: { position: 'bottom' } } } });
     }
 
     function renderTugas(tugasArr) {
       const c = document.getElementById("tugasListContainer");
-      if(tugasArr.length > 0) {
-        let html = "";
-        tugasArr.forEach(t => {
-          html += `
-            <div class="tugas-item">
-              <div style="display:flex; justify-content:space-between;">
-                <b>📖 ${t.mapel}</b>
-                <small style="color:var(--muted);">${t.tanggal}</small>
-              </div>
-              <div style="font-size:13.5px; margin-top:4px;">${t.tugas}</div>
-              <small style="color:var(--muted); display:block; margin-top:4px;">Pengajar: ${t.tutor}</small>
-            </div>
-          `;
-        });
-        c.innerHTML = html;
-      } else {
-        c.innerHTML = '<div style="color:#059669; font-weight:bold; font-size:13px;">✅ Tidak ada tugas/pembiasaan aktif. Ananda telah menyelesaikan seluruh kegiatan.</div>';
-      }
+      c.innerHTML = tugasArr.length ? tugasArr.map(t => `<div class="tugas-item"><b>📖 ${t.mapel}</b> <small>${t.tanggal}</small><div>${t.tugas}</div></div>`).join("") : '<div style="color:#059669; font-weight:bold; font-size:13px;">✅ Tidak ada tugas/pembiasaan aktif.</div>';
     }
 
     function setupDropdownBulan(riwayat, konfirmasiMap) {
       const sel = document.getElementById("filterBulanSelect");
       sel.innerHTML = '<option value="all">-- Semua Riwayat --</option>';
-      const setM = new Set();
-      riwayat.forEach(r => { if(r.bulanKey) setM.add(r.bulanKey); });
-
-      setM.forEach(m => {
-        const opt = document.createElement("option");
-        opt.value = m;
-        const p = m.split("-");
-        opt.textContent = new Date(p[0], p[1]-1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" });
-        sel.appendChild(opt);
-      });
-
-      sel.addEventListener("change", (e) => {
-        currentBulanKey = e.target.value;
-        const filtered = currentBulanKey === "all" ? allRiwayat : allRiwayat.filter(r => r.bulanKey === currentBulanKey);
-        renderTable(filtered);
-
-        const statusBox = document.getElementById("statusTtdBox");
-        const formArea = document.getElementById("formTtdArea");
-        if(konfirmasiMap[currentBulanKey]) {
-          statusBox.style.display = "block";
-          statusBox.innerHTML = `✅ Raport bulan ini telah ditandatangani oleh <b>${konfirmasiMap[currentBulanKey].namaWali}</b> pada ${konfirmasiMap[currentBulanKey].waktu} WIB.`;
-          formArea.style.display = "none";
-        } else {
-          statusBox.style.display = "none";
-          formArea.style.display = "block";
-          setTimeout(initCanvasSignature, 50);
-        }
-      });
+      const setM = new Set(); riwayat.forEach(r => { if (r.bulanKey) setM.add(r.bulanKey); });
+      setM.forEach(m => { const opt = document.createElement("option"); opt.value = m; opt.textContent = m; sel.appendChild(opt); });
+      sel.addEventListener("change", (e) => { currentBulanKey = e.target.value; renderTable(currentBulanKey === "all" ? allRiwayat : allRiwayat.filter(r => r.bulanKey === currentBulanKey)); });
     }
 
     function renderTable(dataArr) {
       const tbody = document.getElementById("raportTableBody");
-      if(dataArr.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:16px; color:var(--muted);">Belum ada catatan jurnal pada periode ini.</td></tr>';
-        return;
-      }
-      let html = "";
-      dataArr.forEach(r => {
-        html += `
-          <tr>
-            <td><b style="color:var(--green-dark);">${r.mapel}</b><br><small style="color:var(--muted);">${r.tanggal}<br>${r.waktu} WIB</small></td>
-            <td>
-              <div>${r.materi}</div>
-              ${r.tugas && r.tugas !== '-' ? `<small style="color:var(--orange); display:block; margin-top:4px;"><b>Pembiasaan:</b> ${r.tugas}</small>` : ''}
-            </td>
-            <td><span style="color:#059669; font-weight:bold;">${r.konsentrasi}</span><br><span style="color:#2563eb; font-weight:bold;">${r.adab}</span></td>
-            <td>${r.catatan}<br><small style="color:var(--muted); display:block; margin-top:4px;">Pengajar: <b>${r.tutor}</b></small></td>
-          </tr>
-        `;
-      });
-      tbody.innerHTML = html;
+      tbody.innerHTML = dataArr.length ? dataArr.map(r => `<tr><td><b>${r.mapel}</b><br><small>${r.tanggal}</small></td><td>${r.materi}</td><td>${r.konsentrasi} / ${r.adab}</td><td>${r.catatan}</td></tr>`).join("") : '<tr><td colspan="4" style="text-align:center; padding:16px; color:var(--muted);">Belum ada catatan jurnal pada periode ini.</td></tr>';
     }
 
-    // ================= UNIFIED CANVAS SIGNATURE ENGINE =================
     let canvas, ctx, isDrawing = false, hasSigned = false;
-
     function initCanvasSignature() {
-      canvas = document.getElementById("signCanvas");
-      if (!canvas) return;
-      ctx = canvas.getContext("2d");
-
-      function updateCanvasResolution() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        const w = rect.width || 380;
-        const h = rect.height || 180;
-
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-        ctx.scale(dpr, dpr);
-        ctx.lineWidth = 3;
-        ctx.lineCap = "round";
-        ctx.lineJoin = "round";
-        ctx.strokeStyle = "#1e293b";
-      }
-
-      updateCanvasResolution();
-
-      function getPos(e) {
-        const rect = canvas.getBoundingClientRect();
-        let clientX = e.clientX;
-        let clientY = e.clientY;
-
-        if (e.touches && e.touches.length > 0) {
-          clientX = e.touches[0].clientX;
-          clientY = e.touches[0].clientY;
-        } else if (e.changedTouches && e.changedTouches.length > 0) {
-          clientX = e.changedTouches[0].clientX;
-          clientY = e.changedTouches[0].clientY;
-        }
-
-        return { x: clientX - rect.left, y: clientY - rect.top };
-      }
-
-      function startDrawing(e) {
-        if (e.cancelable) e.preventDefault();
-        isDrawing = true;
-        hasSigned = true;
-        const pos = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-      }
-
-      function draw(e) {
-        if (!isDrawing) return;
-        if (e.cancelable) e.preventDefault();
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-      }
-
-      function stopDrawing(e) {
-        if (isDrawing) {
-          if (e && e.cancelable) e.preventDefault();
-          isDrawing = false;
-          ctx.closePath();
-        }
-      }
-
-      if (window.PointerEvent) {
-        canvas.onpointerdown = (e) => {
-          try { canvas.setPointerCapture(e.pointerId); } catch(err){}
-          startDrawing(e);
-        };
-        canvas.onpointermove = draw;
-        canvas.onpointerup = (e) => {
-          try { canvas.releasePointerCapture(e.pointerId); } catch(err){}
-          stopDrawing(e);
-        };
-        canvas.onpointercancel = stopDrawing;
-        canvas.onpointerleave = stopDrawing;
-      } else {
-        canvas.onmousedown = startDrawing;
-        canvas.onmousemove = draw;
-        canvas.onmouseup = stopDrawing;
-        canvas.onmouseleave = stopDrawing;
-
-        canvas.addEventListener("touchstart", startDrawing, { passive: false });
-        canvas.addEventListener("touchmove", draw, { passive: false });
-        canvas.addEventListener("touchend", stopDrawing, { passive: false });
-        canvas.addEventListener("touchcancel", stopDrawing, { passive: false });
-      }
-
-      document.getElementById("btnClearSign").onclick = () => {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        hasSigned = false;
-      };
-
+      canvas = document.getElementById("signCanvas"); if (!canvas) return; ctx = canvas.getContext("2d");
+      const rect = canvas.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1;
+      canvas.width = (rect.width || 380) * dpr; canvas.height = (rect.height || 180) * dpr;
+      ctx.scale(dpr, dpr); ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.strokeStyle = "#1e293b";
+      const getPos = (e) => { const r = canvas.getBoundingClientRect(); const t = (e.touches && e.touches[0]) || e; return { x: t.clientX - r.left, y: t.clientY - r.top }; };
+      canvas.onpointerdown = (e) => { isDrawing = true; hasSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      canvas.onpointermove = (e) => { if (!isDrawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      canvas.onpointerup = () => { isDrawing = false; };
+      document.getElementById("btnClearSign").onclick = () => { ctx.clearRect(0, 0, canvas.width, canvas.height); hasSigned = false; };
       document.getElementById("btnSubmitSign").onclick = async function() {
         const namaWali = document.getElementById("inputNamaWali").value.trim();
-        if(!namaWali) { alert("Mohon isi Nama Orang Tua / Wali terlebih dahulu."); return; }
-        if(!hasSigned) { alert("Mohon bubuhkan tanda tangan Anda pada kotak terlebih dahulu."); return; }
-
-        this.disabled = true;
-        this.textContent = "Mengirim Verifikasi...";
-
-        const payload = {
-          action: "simpan_ttd_wali",
-          nis: currentSantri.nis,
-          nama: currentSantri.nama,
-          bulanKey: currentBulanKey,
-          namaWali: namaWali,
-          pesanWali: document.getElementById("inputPesanWali").value.trim() || "-",
-          ttdBase64: canvas.toDataURL("image/png")
-        };
-
-        try {
-          const res = await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "text/plain" },
-            body: JSON.stringify(payload)
-          });
-          const json = await res.json();
-          if(json.success) {
-            alert("✅ Terima kasih! Raport & Buku Penghubung berhasil ditandatangani.");
-            location.reload();
-          } else {
-            alert("Gagal: " + (json.message || "Terjadi kesalahan saat menyimpan"));
-          }
-        } catch(err) {
-          alert("Gagal: " + err.message);
-        } finally {
-          this.disabled = false;
-          this.textContent = "Kirim Tanda Tangan & Konfirmasi";
-        }
+        if (!namaWali || !hasSigned) { alert("Isi nama wali dan tanda tangan terlebih dahulu."); return; }
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_ttd_wali", nis: currentSantri.nis, nama: currentSantri.nama, bulanKey: currentBulanKey, namaWali, pesanWali: document.getElementById("inputPesanWali").value.trim() || "-", ttdBase64: canvas.toDataURL("image/png") }) });
+        const json = await res.json();
+        if (json.success) { alert("✅ Terima kasih! Raport berhasil ditandatangani."); location.reload(); }
       };
     }
   </script>
