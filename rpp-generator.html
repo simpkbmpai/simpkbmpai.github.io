@@ -94,7 +94,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • PDF Scan (Gemini Vision) • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
+      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • PDF Teks Otomatis / Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -158,7 +158,7 @@
           <div>
             <label>📄 Unggah PDF Buku / Kitab (Teks maupun Hasil Scan)</label>
             <input type="file" id="filePdfBuku" accept="application/pdf" onchange="ekstrakPdfBuku(event)">
-            <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">Mendukung PDF teks (Kemendikbud) &amp; PDF hasil scan (Al-Arabiyyah Baina Yadaik, dll).</small>
+            <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">PDF berteks langsung diproses otomatis; PDF scan otomatis ke Google AI Studio (Gemini Vision).</small>
           </div>
           <div><label>Nama Guru / Tutor</label><input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor"></div>
           <div><label>Acuan CP / Sumber Resmi</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
@@ -172,15 +172,15 @@
         <!-- PANEL GEMINI VISION UNTUK PDF HASIL SCAN / KITAB ARAB -->
         <div id="boxScanVision" class="scan-box" style="display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <b style="color:#5b21b6; font-size:13.5px;">✨ Pembaca PDF Hasil Scan &amp; Kitab Arab (Gemini Vision)</b>
+            <b style="color:#5b21b6; font-size:13.5px;">✨ Google AI Studio — Pembaca PDF Hasil Scan &amp; Kitab Arab (Gemini Vision)</b>
             <small id="infoTotalHalScan" style="color:#6d28d9; font-weight:700;"></small>
           </div>
           <div class="grid-4">
             <div>
               <label style="color:#5b21b6;">Jenis Buku / Kitab</label>
               <select id="scanModeKitab">
-                <option value="ARAB">Kitab Bahasa Arab (Al-Arabiyyah Baina Yadaik, dll)</option>
                 <option value="UMUM">Buku Paket / Modul Scan Umum</option>
+                <option value="ARAB">Kitab Bahasa Arab (Al-Arabiyyah Baina Yadaik, dll)</option>
               </select>
             </div>
             <div>
@@ -195,7 +195,7 @@
               <button type="button" id="btnBacaGeminiVision" onclick="prosesScanDenganGeminiVision()" class="btn btn-purple" style="width:100%; justify-content:center;">✨ Baca Scan (Gemini Vision)</button>
             </div>
           </div>
-          <small id="statusScanVision" style="color:#5b21b6; display:block; margin-top:6px;">Tip: Untuk kitab <i>Al-Arabiyyah Baina Yadaik</i>, masukkan rentang halaman <b>Daftar Isi</b> (atau 4–6 halaman 1 Wahdah) lalu klik <b>Baca Scan</b>.</small>
+          <small id="statusScanVision" style="color:#5b21b6; display:block; margin-top:6px;">Pilih rentang halaman (maksimal 6 halaman per proses) lalu klik <b>Baca Scan (Gemini Vision)</b>.</small>
         </div>
 
         <!-- CADANGAN TEMPEL TEKS DAFTAR ISI -->
@@ -212,6 +212,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <b style="color:#0a5c48;">📑 Bab / Wahdah &amp; Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):</b>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" id="btnBukaAiStudioManual" onclick="bukaPanelAiStudioManual()" class="btn btn-white" style="border:1.5px solid #c4b5fd; color:#5b21b6; padding:5px 10px; font-size:12px; display:none;">✨ Buka AI Studio (Gemini Vision)</button>
               <button type="button" onclick="toggleBoxTempelDaftarIsi()" class="btn btn-white" style="border:1.5px solid #fcd34d; color:#92400e; padding:5px 10px; font-size:12px;">📋 Tempel Daftar Isi</button>
               <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab / Wahdah</button>
             </div>
@@ -399,6 +400,30 @@
       el.style.display = (el.style.display === "none") ? "block" : "none";
     }
 
+    function bukaPanelAiStudioManual() {
+      const box = document.getElementById("boxScanVision");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function deteksiModeKitabOtomatis(fileName) {
+      const mapel = String(document.getElementById("pdfMapel").value || "").toLowerCase();
+      const nama = String(fileName || "").toLowerCase();
+      const isArab = /(arab|aby|baina|yadaik|kitab|nahwu|sharaf|balaghah)/.test(mapel + " " + nama);
+      document.getElementById("scanModeKitab").value = isArab ? "ARAB" : "UMUM";
+    }
+
+    function resetStatePdfBaru() {
+      daftarBab = [];
+      modulRpmList = [];
+      document.getElementById("listBabContainer").innerHTML = "";
+      document.getElementById("boxScanVision").style.display = "none";
+      document.getElementById("boxTempelDaftarIsi").style.display = "none";
+      document.getElementById("btnBukaAiStudioManual").style.display = "none";
+      document.getElementById("statusScanVision").textContent = "Pilih rentang halaman (maksimal 6 halaman per proses) lalu klik Baca Scan (Gemini Vision).";
+      document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Wahdah</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+    }
+
     async function muatKopGlobal() {
       try {
         const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
@@ -527,7 +552,7 @@
       document.getElementById("outTotalRpp").value = `${m * f} RPM / Pertemuan (1 Semester)`;
     }
 
-    // ================= PARSER PDF TEKS + PANEL PDF SCAN (GEMINI VISION) =================
+    // ================= PARSER PDF TEKS + ROUTING OTOMATIS KE AI STUDIO =================
     const SKIP_JUDUL_REGEX = /^(kata pengantar|daftar isi|daftar gambar|daftar tabel|glosarium|daftar pustaka|indeks|profil|hak cipta|panduan|prakata|sambutan|tentang buku|petunjuk)/i;
 
     function bersihkanJudulBaris(str) {
@@ -610,6 +635,9 @@
     async function ekstrakPdfBuku(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
+      resetStatePdfBaru();
+      deteksiModeKitabOtomatis(file.name);
+
       const st = document.getElementById("statusPdf");
       st.style.color = "#0a5c48";
       st.textContent = "⏳ Memuat PDF di browser...";
@@ -631,7 +659,6 @@
 
         currentPdfDoc = pdf;
 
-        document.getElementById("boxScanVision").style.display = "block";
         document.getElementById("infoTotalHalScan").textContent = `Total: ${pdf.numPages} halaman`;
         document.getElementById("scanHalMulai").max = pdf.numPages;
         document.getElementById("scanHalAkhir").max = pdf.numPages;
@@ -672,14 +699,18 @@
         if (ditemukan.length > 0) {
           daftarBab = ditemukan;
           st.style.color = "#065f46";
-          st.textContent = `✅ Terbaca ${pdf.numPages} hlm — ${daftarBab.length} Bab terdeteksi otomatis.`;
+          st.textContent = `✅ PDF berteks terbaca (${pdf.numPages} hlm) — ${daftarBab.length} Bab terdeteksi otomatis. Siap di-Generate!`;
+          document.getElementById("boxScanVision").style.display = "none";
+          document.getElementById("btnBukaAiStudioManual").style.display = "inline-flex";
           renderDaftarBab();
-        } else if (totalKarakter < 80) {
-          st.style.color = "#5b21b6";
-          st.textContent = `🔍 PDF ini terdeteksi sebagai PDF SCAN / GAMBAR (${pdf.numPages} hlm). Pilih rentang halaman di kotak ungu "Gemini Vision" lalu klik Baca Scan!`;
         } else {
-          st.style.color = "#b45309";
-          st.textContent = `⚠️ Pola Bab otomatis belum ketemu (${pdf.numPages} hlm). Gunakan panel "Gemini Vision" untuk membaca halaman Daftar Isi / Wahdah!`;
+          document.getElementById("boxScanVision").style.display = "block";
+          document.getElementById("boxTempelDaftarIsi").style.display = "none";
+          document.getElementById("btnBukaAiStudioManual").style.display = "none";
+          st.style.color = "#5b21b6";
+          st.textContent = totalKarakter < 80
+            ? `🔍 PDF scan / gambar terdeteksi (${pdf.numPages} hlm) → dialihkan ke Google AI Studio (Gemini Vision).`
+            : `⚠️ Pola Bab otomatis belum ketemu (${pdf.numPages} hlm) → gunakan Google AI Studio (Gemini Vision) atau + Tambah Bab.`;
         }
       } catch (err) {
         st.style.color = "#b91c1c";
@@ -720,7 +751,7 @@
           imagesBase64.push(await renderHalamanPdfKeJpegBase64(currentPdfDoc, p));
         }
 
-        st.textContent = `⏳ Mengirim ${imagesBase64.length} halaman ke Gemini Vision...`;
+        st.textContent = `⏳ Mengirim ${imagesBase64.length} halaman ke Google AI Studio (Gemini Vision)...`;
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
@@ -746,12 +777,9 @@
           return;
         }
 
-        if (daftarBab.length > 0 && confirm("Tambahkan hasil bacaan ini ke daftar Bab yang sudah ada? (Klik Cancel untuk mengganti seluruh daftar)")) {
-          daftarBab = daftarBab.concat(hasil);
-        } else {
-          daftarBab = hasil;
-        }
-
+        daftarBab = hasil;
+        modulRpmList = [];
+        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Hasil scan siap. Klik <b>Generate RPM &amp; LKPD Komplit</b> untuk menyusun dokumen.</div>`;
         renderDaftarBab();
         st.style.color = "#065f46";
         st.textContent = `✅ ${json.message} Klik "⚡ Generate RPM & LKPD Komplit" untuk melihat hasil lengkapnya!`;
