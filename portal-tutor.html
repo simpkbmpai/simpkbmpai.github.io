@@ -229,15 +229,15 @@
 
       <div class="dashboard-grid">
 
-        <!-- 0. RPP HARIAN & RADAR RED FLAG -->
-        <div class="tutor-card" id="cardRppHariIni" style="border: 2px solid #9f1239; background: #fff1f2;">
+        <!-- 0. RPP PAUD & DAYCARE (.DOC SIAP PRINT) + RADAR RED FLAG (KHUSUS TUTOR PAUD & DAYCARE) -->
+        <div class="tutor-card" id="cardRppHariIni" style="border: 2px solid #9f1239; background: #fff1f2; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#ffe4e6; color:#9f1239;">🩺</div>
-            <h3 style="color:#9f1239;">RPP Hari Ini &amp; Radar Red Flag</h3>
-            <p>Cek RPP Sentra (07.15–11.00), Bank 40 minggu (Bayi–TK B &amp; Daycare SD), peringatan dini PAUD, &amp; konseling.</p>
+            <h3 style="color:#9f1239;">RPP PAUD &amp; Daycare (.doc Siap Print)</h3>
+            <p>Khusus Tutor PAUD &amp; Daycare: Buka Bank RPP 40 minggu (Sentra &amp; Harian), atur Kop Surat global, unduh .doc/Print A4, &amp; pantau Red Flag.</p>
           </div>
           <div class="card-actions">
-            <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka Radar &amp; RPP →</button>
+            <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka, Unduh .doc &amp; Print RPP →</button>
           </div>
         </div>
 
@@ -541,17 +541,97 @@
     </div>
   </div>
 
-  <!-- MODAL RPP HARI INI (SENTRA 3 SLOT & BANK HARIAN) + RADAR RED FLAG -->
+  <!-- MODAL RPP PAUD & DAYCARE (.DOC SIAP PRINT) + PENGATURAN KOP SURAT GLOBAL + RADAR RED FLAG -->
   <div id="modalRppHariIni" class="modal-overlay">
-    <div class="modal-box" style="max-width:920px;">
+    <div class="modal-box" style="max-width:960px;">
       <button class="modal-close" onclick="tutupModal('modalRppHariIni')">✕</button>
-      <h3 style="margin:0 0 4px; color:#9f1239;">🩺 RPP Hari Ini, Red Flag PAUD &amp; Pendampingan Kasus</h3>
-      <div style="display:grid; grid-template-columns: 1.2fr 1.6fr 0.8fr 1fr; gap:8px; margin-bottom:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-right:36px; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0; color:#9f1239;">🩺 RPP PAUD &amp; Daycare Standar 2026 (.doc &amp; Print)</h3>
+          <small style="color:var(--muted);">Khusus Tutor PAUD &amp; Daycare • Tarik otomatis dari Master Bank RPP 40 Minggu</small>
+        </div>
+        <button type="button" onclick="togglePanelKopSurat()" class="btn-action secondary" style="padding:7px 12px; font-size:12px;">⚙️ Atur Kop Surat &amp; Logo Global</button>
+      </div>
+
+      <!-- PANEL PENGATURAN KOP SURAT GLOBAL (TERKINI UNTUK RPP & DOKUMEN LAIN) -->
+      <div id="panelKopSuratGlobal" style="display:none; background:#f0fdf4; border:2px solid #86efac; border-radius:16px; padding:16px; margin-bottom:14px;">
+        <h4 style="margin:0 0 6px; color:#065f46;">🏛️ Pengaturan Kop Surat &amp; Logo Global (Tersimpan ke Database untuk Semua Dokumen)</h4>
+        <div class="quran-grid-2">
+          <div>
+            <label style="margin-top:4px;">Mode Kop Surat:</label>
+            <select id="kopModeSelect" onchange="onChangeKopMode()">
+              <option value="LOGO_TEKS">Logo Lembaga + Teks Kop Surat</option>
+              <option value="GAMBAR_UTUH">Gambar Kop Surat Utuh (Upload Kop Terkini)</option>
+            </select>
+          </div>
+          <div>
+            <label style="margin-top:4px;">Nama Kepala PKBM (Tanda Tangan):</label>
+            <input type="text" id="kopKepalaPkbm" placeholder="Cth: Jos Bramasto, S.Psi." oninput="renderPreviewKopSurat()">
+          </div>
+        </div>
+
+        <!-- MODE 1: LOGO + TEKS -->
+        <div id="kopBoxLogoTeks" style="margin-top:8px;">
+          <div class="quran-grid-2">
+            <div>
+              <label style="margin-top:4px;">Unggah Logo Lembaga (PNG/JPG):</label>
+              <input type="file" id="kopFileLogo" accept="image/*" onchange="handleUploadAsetKop(event, 'LOGO')">
+              <small id="kopLogoStatus" style="color:var(--muted); display:block; margin-top:2px;">Default: logo-pkbm.png</small>
+            </div>
+            <div>
+              <label style="margin-top:4px;">Ukuran Logo (<span id="lblKopLogoW">68</span> px) &amp; Font Judul (<span id="lblKopFont">13</span> pt):</label>
+              <div style="display:flex; gap:8px;">
+                <input type="range" id="kopLogoWidth" min="40" max="130" value="68" oninput="renderPreviewKopSurat()">
+                <input type="range" id="kopFontSize" min="10" max="18" value="13" oninput="renderPreviewKopSurat()">
+              </div>
+            </div>
+          </div>
+          <div class="quran-grid-2">
+            <div><label style="margin-top:4px;">Baris 1 (Yayasan):</label><input type="text" id="kopBaris1" value="YAYASAN PELITA AUSHAF INDONESIA" oninput="renderPreviewKopSurat()"></div>
+            <div><label style="margin-top:4px;">Baris 2 (Nama Satuan):</label><input type="text" id="kopBaris2" value="PKBM PELITA AUSHAF INDONESIA" oninput="renderPreviewKopSurat()"></div>
+          </div>
+          <label style="margin-top:4px;">Baris 3 (Alamat &amp; Kontak):</label>
+          <input type="text" id="kopBaris3" value="Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur" oninput="renderPreviewKopSurat()">
+        </div>
+
+        <!-- MODE 2: GAMBAR KOP SURAT UTUH -->
+        <div id="kopBoxGambarUtuh" style="display:none; margin-top:8px;">
+          <div class="quran-grid-2">
+            <div>
+              <label style="margin-top:4px;">Unggah Gambar Kop Surat Terkini (PNG/JPG):</label>
+              <input type="file" id="kopFileUtuh" accept="image/*" onchange="handleUploadAsetKop(event, 'KOP_UTUH')">
+              <small id="kopUtuhStatus" style="color:var(--muted); display:block; margin-top:2px;">Belum ada gambar kop surat utuh.</small>
+            </div>
+            <div>
+              <label style="margin-top:4px;">Lebar (<span id="lblKopLebarPct">100</span>%) &amp; Tinggi Maks (<span id="lblKopTinggiMm">32</span> mm):</label>
+              <div style="display:flex; gap:8px;">
+                <input type="range" id="kopLebarPct" min="60" max="100" value="100" oninput="renderPreviewKopSurat()">
+                <input type="range" id="kopTinggiMm" min="18" max="60" value="32" oninput="renderPreviewKopSurat()">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quran-grid-2" style="margin-top:6px;">
+          <div><label style="margin-top:4px;">Kota Cetak:</label><input type="text" id="kopKotaCetak" value="Sidoarjo" oninput="renderPreviewKopSurat()"></div>
+          <div style="display:flex; align-items:end;">
+            <button type="button" id="btnSimpanKopGlobal" onclick="simpanPengaturanKopGlobal()" class="btn-action" style="width:100%;">💾 Simpan Kop Surat Global (Untuk Semua Dokumen)</button>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; background:#fff; border:1px dashed #0d7a5f; border-radius:10px; padding:10px;">
+          <small style="color:var(--muted); display:block; margin-bottom:4px;">Pratinjau Kop Surat Terkini:</small>
+          <div id="previewKopSuratBox"></div>
+        </div>
+      </div>
+
+      <!-- FILTER MASTER RPP -->
+      <div style="display:grid; grid-template-columns: 1.2fr 1.6fr 0.8fr 1fr; gap:8px; margin-bottom:10px;">
         <div>
           <label>Mode RPP</label>
           <select id="rppModeSumber" onchange="onRppModeChange()">
-            <option value="SENTRA">Sentra Sekolah (07.15–11.00)</option>
-            <option value="HARIAN">Bank Harian (Bayi–TK B &amp; SD)</option>
+            <option value="SENTRA">Sentra PAUD (07.15–11.00)</option>
+            <option value="HARIAN">Harian Daycare / PAUD (40 Mgg)</option>
           </select>
         </div>
         <div>
@@ -567,9 +647,24 @@
           </select>
         </div>
       </div>
+
+      <!-- ISIAN CEPAT TUTOR SEBELUM UNDUH / PRINT -->
+      <div style="display:grid; grid-template-columns: 1fr 1.3fr 1.7fr; gap:8px; background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:10px; margin-bottom:10px;">
+        <div><label style="margin-top:0;">Tanggal RPP:</label><input type="date" id="rppTanggalCetak"></div>
+        <div><label style="margin-top:0;">Pendidik / Pengasuh:</label><input type="text" id="rppNamaPendidik" placeholder="Nama Tutor/Ustadzah"></div>
+        <div><label style="margin-top:0;">Kesiapan Anak / Catatan Pagi (Opsional):</label><input type="text" id="rppCatatanAwal" placeholder="Cth: Anak hadir ceria, 1 anak butuh transisi tenang"></div>
+      </div>
+
+      <!-- TOMBOL EXPORT .DOC & PRINT -->
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <button type="button" onclick="downloadRppDocHariIni()" class="btn-action" style="background:#0d7a5f;">📄 Download RPP Hari Ini (.doc)</button>
+        <button type="button" onclick="downloadRppDocSatuMinggu()" class="btn-action blue">📦 Download RPP 1 Minggu / 5 Hari (.doc)</button>
+        <button type="button" onclick="printRppHariIni()" class="btn-action" style="background:#334155;">🖨️ Print Langsung (A4)</button>
+      </div>
+
       <div id="rppDetailCard" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px; font-size:13px; margin-bottom:14px;">Memuat RPP...</div>
       <h4 style="margin:0 0 6px; color:#9f1239;">Daftar Red Flag PAUD / Daycare &amp; Kasus Konseling Aktif</h4>
-      <div id="radarListBox" style="max-height:240px; overflow-y:auto; font-size:12.5px;">Memuat...</div>
+      <div id="radarListBox" style="max-height:220px; overflow-y:auto; font-size:12.5px;">Memuat...</div>
     </div>
   </div>
 
@@ -1107,12 +1202,425 @@
       muatRppDanRadar();
     }
 
+    let currentRppItem = null;
+    let kopConfigGlobal = {
+      kop_mode: "LOGO_TEKS",
+      kop_logo_url: "logo-pkbm.png",
+      kop_logo_width: "68",
+      kop_gambar_url: "",
+      kop_tinggi_mm: "32",
+      kop_lebar_pct: "100",
+      kop_font_size: "13",
+      kop_baris1: "YAYASAN PELITA AUSHAF INDONESIA",
+      kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
+      kop_baris3: "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur",
+      kepala_pkbm: "",
+      kota_tanggal_cetak: "Sidoarjo"
+    };
+
+    function escapeHtmlRpp(str) {
+      return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function togglePanelKopSurat() {
+      const el = document.getElementById("panelKopSuratGlobal");
+      el.style.display = (el.style.display === "none") ? "block" : "none";
+      if (el.style.display === "block") renderPreviewKopSurat();
+    }
+
+    function onChangeKopMode() {
+      const m = document.getElementById("kopModeSelect").value;
+      document.getElementById("kopBoxLogoTeks").style.display = (m === "LOGO_TEKS") ? "block" : "none";
+      document.getElementById("kopBoxGambarUtuh").style.display = (m === "GAMBAR_UTUH") ? "block" : "none";
+      renderPreviewKopSurat();
+    }
+
+    async function muatPengaturanKopGlobal() {
+      try {
+        const cached = JSON.parse(localStorage.getItem("kopConfigGlobalCache") || "null");
+        if (cached) kopConfigGlobal = { ...kopConfigGlobal, ...cached };
+      } catch (e) {}
+      try {
+        const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
+        const json = await res.json();
+        if (json.success && json.pengaturan) {
+          kopConfigGlobal = { ...kopConfigGlobal, ...json.pengaturan };
+          localStorage.setItem("kopConfigGlobalCache", JSON.stringify(kopConfigGlobal));
+        }
+      } catch (e) {}
+      isiFormKopDariConfig();
+    }
+
+    function isiFormKopDariConfig() {
+      document.getElementById("kopModeSelect").value = kopConfigGlobal.kop_mode || "LOGO_TEKS";
+      document.getElementById("kopKepalaPkbm").value = kopConfigGlobal.kepala_pkbm || "";
+      document.getElementById("kopLogoWidth").value = Number(kopConfigGlobal.kop_logo_width || 68);
+      document.getElementById("kopFontSize").value = Number(kopConfigGlobal.kop_font_size || 13);
+      document.getElementById("kopBaris1").value = kopConfigGlobal.kop_baris1 || "YAYASAN PELITA AUSHAF INDONESIA";
+      document.getElementById("kopBaris2").value = kopConfigGlobal.kop_baris2 || "PKBM PELITA AUSHAF INDONESIA";
+      document.getElementById("kopBaris3").value = kopConfigGlobal.kop_baris3 || "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur";
+      document.getElementById("kopLebarPct").value = Number(kopConfigGlobal.kop_lebar_pct || 100);
+      document.getElementById("kopTinggiMm").value = Number(kopConfigGlobal.kop_tinggi_mm || 32);
+      document.getElementById("kopKotaCetak").value = kopConfigGlobal.kota_tanggal_cetak || "Sidoarjo";
+      document.getElementById("kopLogoStatus").textContent = kopConfigGlobal.kop_logo_url ? "Logo tersimpan: " + kopConfigGlobal.kop_logo_url.slice(0, 48) + "..." : "Default: logo-pkbm.png";
+      document.getElementById("kopUtuhStatus").textContent = kopConfigGlobal.kop_gambar_url ? "Kop tersimpan: " + kopConfigGlobal.kop_gambar_url.slice(0, 48) + "..." : "Belum ada gambar kop surat utuh.";
+      onChangeKopMode();
+    }
+
+    function bacaConfigKopDariForm() {
+      kopConfigGlobal.kop_mode = document.getElementById("kopModeSelect").value;
+      kopConfigGlobal.kepala_pkbm = document.getElementById("kopKepalaPkbm").value.trim();
+      kopConfigGlobal.kop_logo_width = document.getElementById("kopLogoWidth").value;
+      kopConfigGlobal.kop_font_size = document.getElementById("kopFontSize").value;
+      kopConfigGlobal.kop_baris1 = document.getElementById("kopBaris1").value.trim();
+      kopConfigGlobal.kop_baris2 = document.getElementById("kopBaris2").value.trim();
+      kopConfigGlobal.kop_baris3 = document.getElementById("kopBaris3").value.trim();
+      kopConfigGlobal.kop_lebar_pct = document.getElementById("kopLebarPct").value;
+      kopConfigGlobal.kop_tinggi_mm = document.getElementById("kopTinggiMm").value;
+      kopConfigGlobal.kota_tanggal_cetak = document.getElementById("kopKotaCetak").value.trim() || "Sidoarjo";
+      document.getElementById("lblKopLogoW").textContent = kopConfigGlobal.kop_logo_width;
+      document.getElementById("lblKopFont").textContent = kopConfigGlobal.kop_font_size;
+      document.getElementById("lblKopLebarPct").textContent = kopConfigGlobal.kop_lebar_pct;
+      document.getElementById("lblKopTinggiMm").textContent = kopConfigGlobal.kop_tinggi_mm;
+      return kopConfigGlobal;
+    }
+
+    function compressImageToDataUrl(file, maxWidth, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const mime = file.type === "image/png" ? "image/png" : "image/jpeg";
+            resolve({ dataUrl: canvas.toDataURL(mime, quality), mime });
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleUploadAsetKop(event, tipe) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById(tipe === "LOGO" ? "kopLogoStatus" : "kopUtuhStatus");
+      statusEl.textContent = "⏳ Mengompresi & mengunggah ke Google Drive...";
+      try {
+        const maxW = tipe === "LOGO" ? 400 : 1400;
+        const { dataUrl, mime } = await compressImageToDataUrl(file, maxW, 0.88);
+        const b64 = dataUrl.split(",")[1];
+        localStorage.setItem(tipe === "LOGO" ? "kopLogoDataUrlCache" : "kopUtuhDataUrlCache", dataUrl);
+
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "upload_aset_kop_surat",
+            tipeAset: tipe,
+            fileName: `${tipe}_${Date.now()}.${mime === "image/png" ? "png" : "jpg"}`,
+            mimeType: mime,
+            base64Data: b64
+          })
+        });
+        const json = await res.json();
+        if (json.success && json.url) {
+          if (tipe === "LOGO") kopConfigGlobal.kop_logo_url = json.url;
+          else kopConfigGlobal.kop_gambar_url = json.url;
+          statusEl.textContent = "✅ Berhasil diunggah ke Drive! Klik Simpan Kop Surat Global.";
+        } else {
+          if (tipe === "LOGO") kopConfigGlobal.kop_logo_url = dataUrl;
+          else kopConfigGlobal.kop_gambar_url = dataUrl;
+          statusEl.textContent = "⚠️ Tersimpan lokal (pastikan Code.gs Aksi 50 sudah di-deploy).";
+        }
+        renderPreviewKopSurat();
+      } catch (err) {
+        statusEl.textContent = "❌ Gagal memproses gambar: " + err.message;
+      }
+    }
+
+    async function simpanPengaturanKopGlobal() {
+      const cfg = bacaConfigKopDariForm();
+      const btn = document.getElementById("btnSimpanKopGlobal");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan ke Database...";
+      try {
+        localStorage.setItem("kopConfigGlobalCache", JSON.stringify(cfg));
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "simpan_pengaturan_raport", pengaturan: cfg })
+        });
+        const json = await res.json();
+        alert(json.success ? "✅ Kop Surat Global berhasil disimpan! Semua dokumen RPP & Rapor kini memakai kop terbaru." : "Gagal: " + json.message);
+      } catch (err) {
+        alert("Gagal menyimpan: " + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Simpan Kop Surat Global (Untuk Semua Dokumen)";
+      }
+    }
+
+    function buildKopSuratHtml(forDocExport) {
+      const cfg = bacaConfigKopDariForm();
+      const mode = cfg.kop_mode || "LOGO_TEKS";
+      if (mode === "GAMBAR_UTUH") {
+        const cachedUtuh = localStorage.getItem("kopUtuhDataUrlCache");
+        const src = (forDocExport && cachedUtuh) ? cachedUtuh : (cfg.kop_gambar_url || cachedUtuh || "");
+        if (src) {
+          return `<div style="text-align:center; border-bottom:2.5pt solid #0A5C48; padding-bottom:6px; margin-bottom:10px;">
+            <img src="${src}" style="width:${cfg.kop_lebar_pct || 100}%; max-height:${cfg.kop_tinggi_mm || 32}mm; object-fit:contain;" />
+          </div>`;
+        }
+      }
+      const cachedLogo = localStorage.getItem("kopLogoDataUrlCache");
+      const logoSrc = (forDocExport && cachedLogo) ? cachedLogo : (cfg.kop_logo_url || cachedLogo || "logo-pkbm.png");
+      const logoW = Number(cfg.kop_logo_width || 68);
+      const fSize = Number(cfg.kop_font_size || 13);
+      return `
+        <table style="width:100%; border-collapse:collapse; border-bottom:2.5pt solid #0A5C48; margin-bottom:10px;">
+          <tr>
+            <td style="width:${logoW + 14}px; vertical-align:middle; text-align:center; border:0; padding:4px;">
+              <img src="${logoSrc}" width="${logoW}" style="width:${logoW}px; height:auto;" />
+            </td>
+            <td style="vertical-align:middle; text-align:center; border:0; padding:4px;">
+              <div style="font-size:${Math.max(9, fSize - 2)}pt; font-weight:bold; color:#0D7A5F;">${escapeHtmlRpp(cfg.kop_baris1)}</div>
+              <div style="font-size:${fSize}pt; font-weight:bold; color:#0A5C48;">${escapeHtmlRpp(cfg.kop_baris2)}</div>
+              <div style="font-size:${Math.max(8, fSize - 4)}pt; color:#374151;">${escapeHtmlRpp(cfg.kop_baris3)}</div>
+            </td>
+          </tr>
+        </table>`;
+    }
+
+    function renderPreviewKopSurat() {
+      const box = document.getElementById("previewKopSuratBox");
+      if (box) box.innerHTML = buildKopSuratHtml(false);
+    }
+
+    function formatTanggalIndoRpp(isoDate) {
+      if (!isoDate) return "........................ 2026";
+      try {
+        const d = new Date(isoDate + "T00:00:00");
+        return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      } catch (e) { return isoDate; }
+    }
+
+    function buildSingleRppPageHtml(item, mode, forDocExport) {
+      const cfg = bacaConfigKopDariForm();
+      const kopHtml = buildKopSuratHtml(forDocExport);
+      const tglStr = formatTanggalIndoRpp(document.getElementById("rppTanggalCetak").value);
+      const pendidik = document.getElementById("rppNamaPendidik").value.trim() || (activeTutor ? activeTutor.nama : "................................................");
+      const kepala = cfg.kepala_pkbm || "................................................";
+      const kota = cfg.kota_tanggal_cetak || "Sidoarjo";
+      const catatanAwal = document.getElementById("rppCatatanAwal").value.trim() || "Kondisi anak terpantau siap mengikuti kegiatan hari ini.";
+
+      if (mode === "SENTRA") {
+        return `
+          <div class="rpp-page">
+            ${kopHtml}
+            <div style="background:#0A5C48; color:#fff; text-align:center; padding:8px 10px; margin-bottom:8px;">
+              <div style="font-size:12pt; font-weight:bold;">RENCANA PELAKSANAAN PEMBELAJARAN (RPP) SENTRA PAUD</div>
+              <div style="font-size:8.5pt; font-style:italic;">Acuan Standar Proses Permendikdasmen No. 1 Tahun 2026 (Pembelajaran Mendalam: Berkesadaran, Bermakna, Menggembirakan)</div>
+            </div>
+
+            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">A. Identitas Pembelajaran</div>
+            <table class="tbl-rpp">
+              <tr><td class="lbl-g">Satuan Pendidikan</td><td>${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
+              <tr><td class="lbl-g">ID RPP / Jenjang / Usia</td><td><b>${escapeHtmlRpp(item.idRpp)}</b> &bull; ${escapeHtmlRpp(item.jenjang)} (${escapeHtmlRpp(item.usiaTarget)})</td></tr>
+              <tr><td class="lbl-g">Semester / Minggu / Hari</td><td>Semester: ${escapeHtmlRpp(item.semester)} &nbsp;|&nbsp; Minggu Ke-${escapeHtmlRpp(item.mingguKe)} &nbsp;|&nbsp; ${escapeHtmlRpp(item.hari)}, ${escapeHtmlRpp(tglStr)}</td></tr>
+              <tr><td class="lbl-g">Tema / Subtema</td><td><b>${escapeHtmlRpp(item.tema)}</b></td></tr>
+              <tr><td class="lbl-g">Alokasi Waktu</td><td>07.15 &ndash; 11.00 WIB (1 Hari Pertemuan Sentra)</td></tr>
+              <tr><td class="lbl-g">Pendidik / Tutor Sentra</td><td>${escapeHtmlRpp(pendidik)}</td></tr>
+              <tr><td class="lbl-g">Kesiapan Anak (Asesmen Awal)</td><td>${escapeHtmlRpp(catatanAwal)}</td></tr>
+            </table>
+
+            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">B. Tujuan Pembelajaran &amp; Dimensi Profil Lulusan (Komponen Wajib 1)</div>
+            <table class="tbl-rpp">
+              <tr><td class="lbl-g">Capaian Pembelajaran (Fase Fondasi)</td><td>Nilai Agama &amp; Budi Pekerti &bull; Jati Diri &bull; Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa &amp; Seni (STEAM).</td></tr>
+              <tr><td class="lbl-g">Tujuan Pembelajaran (TP)</td><td>1. Anak mampu mengikuti kegiatan tema <b>${escapeHtmlRpp(item.tema)}</b> dengan antusias dan mandiri.<br>2. Anak menunjukkan capaian observasi: ${escapeHtmlRpp(item.targetObservasi)}</td></tr>
+              <tr><td class="lbl-g">Dimensi Profil Lulusan</td><td>[&#10003;] Keimanan &amp; Ketakwaan &nbsp; [&#10003;] Kemandirian &nbsp; [&#10003;] Kreativitas &nbsp; [&#10003;] Kolaborasi &nbsp; [&#10003;] Komunikasi &nbsp; [ ] Penalaran Kritis &nbsp; [ ] Kewargaan &nbsp; [ ] Kesehatan</td></tr>
+            </table>
+
+            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">C. Langkah-Langkah Pengalaman Belajar &mdash; Sentra (Komponen Wajib 2)</div>
+            <table class="tbl-rpp">
+              <tr style="background:#0D7A5F; color:#fff; font-weight:bold;">
+                <td style="width:22%; color:#fff;">Waktu &amp; Sesi</td>
+                <td style="width:20%; color:#fff;">Siklus Belajar</td>
+                <td style="width:58%; color:#fff;">Uraian Aktivitas / Media / Diferensiasi</td>
+              </tr>
+              <tr><td><b>07.15 &ndash; 07.30 WIB</b><br>Morning Circle</td><td>Berkesadaran<br>(Kegiatan Awal)</td><td>${escapeHtmlRpp(item.morningCircle)}</td></tr>
+              <tr style="background:#EEF8F4;"><td><b>07.30 &ndash; 08.30 WIB</b><br>Pelajaran 1 (P1)</td><td>Memahami<br>(Eksplorasi Konsep)</td><td>${escapeHtmlRpp(item.p1)}</td></tr>
+              <tr><td><b>08.30 &ndash; 09.30 WIB</b><br>Pelajaran 2 (P2)</td><td>Mengaplikasi<br>(Praktik &amp; Sentra)</td><td>${escapeHtmlRpp(item.p2)}</td></tr>
+              <tr style="background:#EEF8F4;"><td><b>09.30 &ndash; 10.00 WIB</b><br>Istirahat &amp; Snack</td><td>Pembiasaan Adab<br>&amp; Bina Diri</td><td>${escapeHtmlRpp(item.istirahatSnack)}</td></tr>
+              <tr><td><b>10.00 &ndash; 11.00 WIB</b><br>Pelajaran 3 (P3)</td><td>Merefleksi &amp;<br>Penutup</td><td>${escapeHtmlRpp(item.p3)}</td></tr>
+            </table>
+
+            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">D. Asesmen, Target Observasi &amp; Red Flag (Komponen Wajib 3)</div>
+            <table class="tbl-rpp">
+              <tr><td class="lbl-r">Target Observasi Hari Ini</td><td>${escapeHtmlRpp(item.targetObservasi)}</td></tr>
+              <tr><td class="lbl-r">Instrumen Asesmen</td><td>[&#10003;] Ceklis Capaian &nbsp;&nbsp; [&#10003;] Catatan Anekdot &nbsp;&nbsp; [&#10003;] Hasil Karya Anak &nbsp;&nbsp; [ ] Foto Berseri</td></tr>
+              <tr><td class="lbl-r">Red Flag (Deteksi Dini)</td><td style="color:#9f1239;">${escapeHtmlRpp(item.redFlag)}</td></tr>
+              <tr><td class="lbl-r">Tindak Lanjut Rumah</td><td>${escapeHtmlRpp(item.tindakLanjutRumah)}</td></tr>
+            </table>
+
+            <table style="width:100%; border-collapse:collapse; margin-top:16px;">
+              <tr>
+                <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">Mengetahui,<br>Kepala ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}<br><br><br><br><b>( ${escapeHtmlRpp(kepala)} )</b></td>
+                <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">${escapeHtmlRpp(kota)}, ${escapeHtmlRpp(tglStr)}<br>Pendidik / Tutor PAUD<br><br><br><br><b>( ${escapeHtmlRpp(pendidik)} )</b></td>
+              </tr>
+            </table>
+          </div>`;
+      }
+
+      return `
+        <div class="rpp-page">
+          ${kopHtml}
+          <div style="background:#92400E; color:#fff; text-align:center; padding:8px 10px; margin-bottom:8px;">
+            <div style="font-size:12pt; font-weight:bold;">RENCANA PELAKSANAAN PEMBELAJARAN (RPP) HARIAN DAYCARE</div>
+            <div style="font-size:8.5pt; font-style:italic;">Berbasis Pengasuhan Penuh Kasih, Stimulasi Tumbuh Kembang, dan Deteksi Dini (Permendikdasmen No. 1 Tahun 2026)</div>
+          </div>
+
+          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">A. Identitas Harian Daycare</div>
+          <table class="tbl-rpp">
+            <tr><td class="lbl-a">Satuan Layanan</td><td>Daycare ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
+            <tr><td class="lbl-a">ID RPP / Kelompok Usia</td><td><b>${escapeHtmlRpp(item.idRpp)}</b> &bull; ${escapeHtmlRpp(item.jenjang)} (${escapeHtmlRpp(item.usiaTarget)})</td></tr>
+            <tr><td class="lbl-a">Semester / Minggu / Hari</td><td>Semester: ${escapeHtmlRpp(item.semester)} &nbsp;|&nbsp; Minggu Ke-${escapeHtmlRpp(item.mingguKe)} &nbsp;|&nbsp; ${escapeHtmlRpp(item.hari)}, ${escapeHtmlRpp(tglStr)}</td></tr>
+            <tr><td class="lbl-a">Fokus Harian &amp; Tema</td><td><b>${escapeHtmlRpp(item.fokusHarian)}</b> &mdash; ${escapeHtmlRpp(item.tema)}</td></tr>
+            <tr><td class="lbl-a">Pengasuh / Ustadzah PJ</td><td>${escapeHtmlRpp(pendidik)}</td></tr>
+            <tr><td class="lbl-a">Catatan Pagi / Kondisi Anak</td><td>${escapeHtmlRpp(catatanAwal)}</td></tr>
+          </table>
+
+          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">B. Tujuan Perkembangan &amp; Pengasuhan (Komponen Wajib 1)</div>
+          <table class="tbl-rpp">
+            <tr><td class="lbl-a">Tujuan Perkembangan</td><td>${escapeHtmlRpp(item.tujuanPerkembangan)}</td></tr>
+            <tr><td class="lbl-a">Aspek yang Distimulasi</td><td><b>${escapeHtmlRpp(item.fokusHarian)}</b> (Nilai Agama &amp; Adab, Motorik, Bahasa, Sosial-Emosional, Kognitif, Kemandirian).</td></tr>
+          </table>
+
+          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">C. Alur Aktivitas Harian &amp; Pengalaman Belajar (Komponen Wajib 2)</div>
+          <table class="tbl-rpp">
+            <tr style="background:#D97706; color:#fff; font-weight:bold;">
+              <td style="width:24%; color:#fff;">Tahap Aktivitas</td>
+              <td style="width:20%; color:#fff;">Fokus Utama</td>
+              <td style="width:56%; color:#fff;">Uraian Kegiatan &amp; Stimulasi</td>
+            </tr>
+            <tr><td><b>Penyambutan &amp; Transisi</b></td><td>Berkesadaran<br>(Keamanan Emosi)</td><td>Cek kondisi fisik/suhu tubuh, sapaan hangat, transisi pisah dari orang tua dengan tenang, doa pagi.</td></tr>
+            <tr style="background:#FFFBEB;"><td><b>Aktivitas Inti Stimulasi</b></td><td>Memahami &amp;<br>Mengaplikasi</td><td>${escapeHtmlRpp(item.aktivitasInti)}</td></tr>
+            <tr><td><b>Rutinitas Perawatan</b><br>(Makan, Tidur, BAK/BAB)</td><td>Bina Diri &amp;<br>Kesehatan</td><td>Asupan snack &amp; makan siang, minum susu/air putih, tidur siang, toilet training/ganti popok higienis.</td></tr>
+            <tr style="background:#FFFBEB;"><td><b>Recalling &amp; Penjemputan</b></td><td>Merefleksi &amp;<br>Komunikasi Ortu</td><td>Menenangkan diri, cerita singkat kegiatan hari ini, merapikan tas, serah terima laporan ke orang tua.</td></tr>
+          </table>
+
+          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">D. Observasi, Deteksi Dini (Red Flag) &amp; Tindak Lanjut (Komponen Wajib 3)</div>
+          <table class="tbl-rpp">
+            <tr><td class="lbl-r">Target Observasi</td><td>${escapeHtmlRpp(item.targetObservasi)}</td></tr>
+            <tr><td class="lbl-r">Ringkasan Asupan &amp; Mood</td><td>Makan: [ ] Habis &nbsp; [ ] Sebagian &nbsp; [ ] Sedikit &nbsp; [ ] Menolak &nbsp;|&nbsp; Mood: [ ] Ceria &nbsp; [ ] Tenang &nbsp; [ ] Rewel</td></tr>
+            <tr><td class="lbl-r">Red Flag (Deteksi Dini)</td><td style="color:#9f1239;">${escapeHtmlRpp(item.redFlag)}</td></tr>
+            <tr><td class="lbl-r">Tindak Lanjut Rumah</td><td>${escapeHtmlRpp(item.tindakLanjutRumah)}</td></tr>
+          </table>
+
+          <table style="width:100%; border-collapse:collapse; margin-top:16px;">
+            <tr>
+              <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">Mengetahui,<br>Kepala ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}<br><br><br><br><b>( ${escapeHtmlRpp(kepala)} )</b></td>
+              <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">${escapeHtmlRpp(kota)}, ${escapeHtmlRpp(tglStr)}<br>Pengasuh / Ustadzah Daycare<br><br><br><br><b>( ${escapeHtmlRpp(pendidik)} )</b></td>
+            </tr>
+          </table>
+        </div>`;
+    }
+
+    function wrapRppDocumentHtml(innerPagesHtml, docTitle) {
+      return `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8" />
+<title>${escapeHtmlRpp(docTitle)}</title>
+<style>
+  @page { size: A4 portrait; margin: 1.3cm 1.5cm; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; margin: 0; line-height: 1.35; }
+  .rpp-page { page-break-after: always; }
+  .rpp-page:last-child { page-break-after: auto; }
+  .sec-h { font-size: 10.5pt; font-weight: bold; margin: 9px 0 4px; padding-bottom: 2px; }
+  .tbl-rpp { width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 9pt; }
+  .tbl-rpp td { border: 1px solid #cbd5e1; padding: 4px 7px; vertical-align: top; }
+  .lbl-g { width: 28%; background: #EEF8F4; font-weight: bold; color: #0A5C48; }
+  .lbl-a { width: 28%; background: #FFFBEB; font-weight: bold; color: #92400E; }
+  .lbl-r { width: 28%; background: #FFF1F2; font-weight: bold; color: #9F1239; }
+</style>
+</head>
+<body>${innerPagesHtml}</body>
+</html>`;
+    }
+
+    function downloadHtmlAsDoc(htmlString, filename) {
+      const blob = new Blob(["\ufeff", htmlString], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadRppDocHariIni() {
+      if (!currentRppItem) { alert("Data RPP belum dimuat. Pilih Jenjang, Minggu, dan Hari terlebih dahulu."); return; }
+      const mode = document.getElementById("rppModeSumber").value;
+      const pageHtml = buildSingleRppPageHtml(currentRppItem, mode, true);
+      const fullHtml = wrapRppDocumentHtml(pageHtml, `RPP_${currentRppItem.idRpp}`);
+      downloadHtmlAsDoc(fullHtml, `RPP_${currentRppItem.idRpp}.doc`);
+    }
+
+    async function downloadRppDocSatuMinggu() {
+      const mode = document.getElementById("rppModeSumber").value;
+      const jgVal = document.getElementById("rppFilterJenjang").value;
+      const mggVal = document.getElementById("rppFilterMinggu").value;
+      const actionRpp = mode === "SENTRA" ? "get_rpp_sentra" : "get_rpp_harian";
+      try {
+        const res = await fetch(`${API_URL}?action=${actionRpp}&jenjang=${encodeURIComponent(jgVal)}&minggu=${encodeURIComponent(mggVal)}&limit=10`);
+        const json = await res.json();
+        const list = json.data || [];
+        if (!list.length) { alert("Data RPP untuk minggu ini belum ditemukan."); return; }
+        const urutanHari = { "senin": 1, "selasa": 2, "rabu": 3, "kamis": 4, "jumat": 5 };
+        list.sort((a, b) => (urutanHari[String(a.hari || "").toLowerCase()] || 9) - (urutanHari[String(b.hari || "").toLowerCase()] || 9));
+        const pages = list.map(it => buildSingleRppPageHtml(it, mode, true)).join("");
+        const fullHtml = wrapRppDocumentHtml(pages, `RPP_${mode}_${jgVal}_Minggu${mggVal}`);
+        downloadHtmlAsDoc(fullHtml, `RPP_${mode}_${jgVal}_Minggu${mggVal}_5Hari.doc`);
+      } catch (err) {
+        alert("Gagal mengunduh RPP 1 minggu: " + err.message);
+      }
+    }
+
+    function printRppHariIni() {
+      if (!currentRppItem) { alert("Data RPP belum dimuat."); return; }
+      const mode = document.getElementById("rppModeSumber").value;
+      const pageHtml = buildSingleRppPageHtml(currentRppItem, mode, false);
+      const fullHtml = wrapRppDocumentHtml(pageHtml, `RPP_${currentRppItem.idRpp}`);
+      const w = window.open("", "_blank", "width=900,height=700");
+      if (!w) { alert("Izinkan pop-up browser untuk mencetak langsung, atau gunakan tombol Download .doc."); return; }
+      w.document.open();
+      w.document.write(fullHtml);
+      w.document.close();
+      w.focus();
+      setTimeout(() => { w.print(); }, 450);
+    }
+
     function bukaModalRppHariIni() {
+      if (activeTutor && !hitungGabunganHakAkses(activeTutor).paud) {
+        alert("Menu RPP PAUD & Daycare dikhususkan bagi Tutor PAUD, Pengasuh Daycare, & Pimpinan.");
+        return;
+      }
       document.getElementById("modalRppHariIni").style.display = "flex";
       const d = new Date();
+      document.getElementById("rppTanggalCetak").valueAsDate = d;
+      document.getElementById("rppNamaPendidik").value = activeTutor ? (activeTutor.nama || "") : "";
       const hariMap = { 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat" };
       if (hariMap[d.getDay()]) document.getElementById("rppFilterHari").value = hariMap[d.getDay()];
       if (!document.getElementById("rppFilterJenjang").options.length) isiOpsiJenjangRpp("PG");
+      muatPengaturanKopGlobal();
       muatRppDanRadar();
     }
 
@@ -1133,6 +1641,7 @@
         ]);
         const jRpp = await rRpp.json();
         const item = (jRpp.data && jRpp.data[0]) || null;
+        currentRppItem = item;
 
         if (!item) {
           detail.innerHTML = mode === "SENTRA"
@@ -1148,13 +1657,16 @@
             <div class="slot-box"><b>10.00–11.00 Pelajaran 3:</b> ${item.p3 || "-"}</div>
             <div style="margin-top:8px;"><b>Observasi:</b> ${item.targetObservasi || "-"}</div>
             <div style="color:#9f1239; margin-top:4px;"><b>Red Flag:</b> ${item.redFlag || "-"}</div>
+            <div style="margin-top:4px;"><b>Tindak Lanjut Rumah:</b> ${item.tindakLanjutRumah || "-"}</div>
           `;
         } else {
           detail.innerHTML = `
-            <div><b>${item.idRpp}</b> • ${item.jenjang} (${item.usiaTarget}) • Tema: <b>${item.tema}</b></div>
+            <div><b>${item.idRpp}</b> • ${item.jenjang} (${item.usiaTarget}) • Fokus: <b>${item.fokusHarian || "-"}</b> • Tema: <b>${item.tema}</b></div>
             <div style="margin-top:4px;"><b>Tujuan:</b> ${item.tujuanPerkembangan}</div>
-            <div><b>Aktivitas:</b> ${item.aktivitasInti}</div>
+            <div><b>Aktivitas Inti:</b> ${item.aktivitasInti}</div>
+            <div style="margin-top:4px;"><b>Observasi:</b> ${item.targetObservasi || "-"}</div>
             <div style="color:#9f1239; margin-top:4px;"><b>Red Flag:</b> ${item.redFlag}</div>
+            <div style="margin-top:4px;"><b>Tindak Lanjut Rumah:</b> ${item.tindakLanjutRumah || "-"}</div>
           `;
         }
 
@@ -1194,6 +1706,7 @@
       document.getElementById("unitSwitcherBar").style.display = hak.switcher ? "flex" : "none";
       document.getElementById("cardEksekutifYayasan").style.display = hak.yayasanOut ? "flex" : "none";
       document.getElementById("cardKeuanganYayasan").style.display = hak.cashIn ? "flex" : "none";
+      document.getElementById("cardRppHariIni").style.display = hak.paud ? "flex" : "none";
       document.getElementById("cardBukuPenghubung").style.display = hak.paud ? "flex" : "none";
       document.getElementById("cardRaporPaudDaycare").style.display = hak.paud ? "flex" : "none";
       document.getElementById("linkRaporPaudDiKartu6").style.display = hak.paud ? "block" : "none";
@@ -1211,6 +1724,7 @@
     function terapkanFilterTampilanUnit(mode) {
       if (mode === "ALL") { terapkanHakAksesPortal(); return; }
       const isPaud = (mode === "DAYCARE_PAUD");
+      document.getElementById("cardRppHariIni").style.display = isPaud ? "flex" : "none";
       document.getElementById("cardBukuPenghubung").style.display = isPaud ? "flex" : "none";
       document.getElementById("cardRaporPaudDaycare").style.display = isPaud ? "flex" : "none";
       document.getElementById("linkRaporPaudDiKartu6").style.display = isPaud ? "block" : "none";
@@ -1688,6 +2202,3 @@
   </script>
 </body>
 </html>
-```[cite: 13]
-
-Setelah di-*commit* ke `portal-tutor.html` pada repositori `simpkbmpai.github.io`, pastikan `tugas-kelas.html` juga sudah ada di folder *root* yang sama[cite: 13].
