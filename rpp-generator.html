@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Generator RPM / RPP (PDF Buku, Mengaji &amp; Tahfidz) - PKBM Pelita Aushaf</title>
+  <title>Generator RPM &amp; LKPD (PDF Buku, Mengaji &amp; Tahfidz) - PKBM Pelita Aushaf</title>
   <link rel="icon" type="image/png" href="logo-pkbm.png" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
   <style>
     :root {
       --green: #0d7a5f;
@@ -14,6 +15,7 @@
       --line: #cbd5e1;
       --text: #1f2937;
       --muted: #64748b;
+      --print-margin: 1.2cm;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: Calibri, Arial, Helvetica, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.45; }
@@ -27,8 +29,9 @@
     .btn-dark { background: #1e293b; color: #fff; }
     .btn-amber { background: #d97706; color: #fff; }
     .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
 
-    .wrap { max-width: 1180px; margin: 16px auto; padding: 0 14px 40px; }
+    .wrap { max-width: 1220px; margin: 16px auto; padding: 0 14px 40px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .tab-btn { background: #fff; border: 2px solid #cbd5e1; color: #334155; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
     .tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
@@ -41,23 +44,26 @@
 
     label { display: block; font-size: 12px; font-weight: 800; color: var(--green-dark); margin: 6px 0 3px; }
     input, select, textarea { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; font-family: inherit; }
-    textarea { min-height: 70px; resize: vertical; }
+    textarea { min-height: 76px; resize: vertical; }
 
     .info-pill { background: #ecfdf5; border: 1.5px solid #86efac; color: #065f46; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin: 10px 0; }
     .bab-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
-    .preview-doc { background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 20px; margin-top: 12px; }
+    .preview-doc { background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 22px; margin-top: 12px; }
 
-    table.rpp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0 10px; }
-    table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; }
+    table.rpp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0 12px; }
+    table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 6px 8px; vertical-align: top; }
     table.rpp-tbl th { background: #0d7a5f; color: #fff; text-align: left; }
     .lbl-cell { width: 28%; background: #eef8f4; font-weight: bold; color: #0a5c48; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 780px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
+    .modal-box { background: #fff; width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
     .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
 
+    .page-break { page-break-after: always; }
+    .page-break:last-child { page-break-after: auto; }
+
     @media print {
-      @page { size: A4 portrait; margin: var(--print-margin, 1.2cm); }
+      @page { size: A4 portrait; margin: var(--print-margin); }
       body { background: #fff; }
       .no-print { display: none !important; }
       .wrap { max-width: 100%; margin: 0; padding: 0; }
@@ -69,8 +75,8 @@
 
   <div class="topbar no-print">
     <div>
-      <h1>📚 Generator RPM / RPP (PDF Buku, Mengaji &amp; Tahfidz)</h1>
-      <small style="color:#a7f3d0;">Standar Dinas Pendidikan • Sinkron Kaldik, Jadwal &amp; Kop Surat Global</small>
+      <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
+      <small style="color:#a7f3d0;">PDF Buku (Anti-Blokir Worker) • Mengaji • Tahfidz • Edit &amp; Simpan Draft • Siap .doc &amp; Print A4</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -81,18 +87,21 @@
   </div>
 
   <div class="wrap">
-    <!-- NAVIGASI 3 TAB -->
     <div class="tabs no-print">
-      <button type="button" class="tab-btn active" id="tabBtnPdf" onclick="pindahTab('PDF')">📖 1. Generator RPM dari PDF Buku</button>
-      <button type="button" class="tab-btn" id="tabBtnMengaji" onclick="pindahTab('MENGAJI')">🕌 2. RPP Mengaji (Ummi / Iqro / Tilawah)</button>
-      <button type="button" class="tab-btn" id="tabBtnTahfidz" onclick="pindahTab('TAHFIDZ')">🌟 3. RPP Tahfidz Al-Qur'an</button>
+      <button type="button" class="tab-btn active" id="tabBtnPdf" onclick="pindahTab('PDF')">📖 1. RPM &amp; LKPD dari PDF Buku</button>
+      <button type="button" class="tab-btn" id="tabBtnMengaji" onclick="pindahTab('MENGAJI')">🕌 2. RPP Mengaji</button>
+      <button type="button" class="tab-btn" id="tabBtnTahfidz" onclick="pindahTab('TAHFIDZ')">🌟 3. RPP Tahfidz</button>
     </div>
 
-    <!-- ================= TAB 1: GENERATOR RPM DARI PDF BUKU ================= -->
+    <!-- ================= TAB 1: RPM & LKPD KOMPLIT ================= -->
     <div id="tabPDF">
       <div class="panel no-print">
-        <h3 style="margin:0 0 8px; color:#0a5c48;">1️⃣ Sinkronisasi Kaldik, Jadwal &amp; Unggah PDF Buku</h3>
-        <div class="grid-4">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 style="margin:0; color:#0a5c48;">1️⃣ Sinkron Kaldik, Jadwal &amp; Ekstrak PDF Buku</h3>
+          <button type="button" onclick="bukaModalRiwayatRpm()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:6px 12px; font-size:12px;">📂 Riwayat Draft Tersimpan</button>
+        </div>
+
+        <div class="grid-4" style="margin-top:8px;">
           <div>
             <label>Tahun Pelajaran</label>
             <select id="pdfTA" onchange="sinkronKaldikDanJadwal()">
@@ -110,73 +119,66 @@
           </div>
           <div>
             <label>Kelas / Fase / Paket</label>
-            <input type="text" id="pdfKelas" value="IV (Empat) / Fase B / Paket A" onchange="sinkronKaldikDanJadwal()">
+            <input type="text" id="pdfKelas" value="III (Tiga) / Fase B / Paket A" onchange="sinkronKaldikDanJadwal()">
           </div>
           <div>
             <label>Mata Pelajaran</label>
-            <input type="text" id="pdfMapel" value="Pendidikan Pancasila" onchange="sinkronKaldikDanJadwal()">
+            <input type="text" id="pdfMapel" value="IPAS" onchange="sinkronKaldikDanJadwal()">
           </div>
         </div>
 
-        <div class="info-pill" id="boxInfoSinkron">
-          ⏳ Menarik Minggu Efektif dari Kaldik &amp; frekuensi jadwal per pekan...
-        </div>
+        <div class="info-pill" id="boxInfoSinkron">⏳ Menarik Minggu Efektif dari Kaldik &amp; frekuensi jadwal...</div>
 
-        <div class="grid-4" style="margin-top:8px;">
-          <div>
-            <label>Minggu Efektif (Kaldik)</label>
-            <input type="number" id="inMingguEfektif" value="18" min="1" max="40" oninput="hitungKebutuhanRpp()">
-          </div>
-          <div>
-            <label>Frekuensi / Pekan (Jadwal)</label>
-            <input type="number" id="inFrekPekan" value="2" min="1" max="10" oninput="hitungKebutuhanRpp()">
-          </div>
-          <div>
-            <label>Alokasi Waktu (JP)</label>
-            <input type="text" id="pdfAlokasi" value="2 x 35 menit (2 JP / 70 menit)">
-          </div>
-          <div>
-            <label>Total Kebutuhan RPM (1 Sem)</label>
-            <input type="text" id="outTotalRpp" readonly style="font-weight:900; color:#0a5c48; background:#eef8f4;">
-          </div>
+        <div class="grid-4">
+          <div><label>Minggu Efektif</label><input type="number" id="inMingguEfektif" value="18" min="1" max="40" oninput="hitungKebutuhanRpp()"></div>
+          <div><label>Frekuensi / Pekan</label><input type="number" id="inFrekPekan" value="2" min="1" max="10" oninput="hitungKebutuhanRpp()"></div>
+          <div><label>Alokasi Waktu</label><input type="text" id="pdfAlokasi" value="2 x 35 menit (2 JP / 70 menit)"></div>
+          <div><label>Kebutuhan Semester</label><input type="text" id="outTotalRpp" readonly style="font-weight:900; color:#0a5c48; background:#eef8f4;"></div>
         </div>
 
         <div class="grid-3" style="margin-top:10px; padding-top:10px; border-top:1.5px dashed #cbd5e1;">
           <div>
             <label>📄 Unggah PDF Buku Paket / Modul</label>
             <input type="file" id="filePdfBuku" accept="application/pdf" onchange="ekstrakPdfBuku(event)">
-            <small id="statusPdf" style="color:var(--muted);">Otomatis membaca Bab &amp; ide pokok di browser.</small>
+            <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">Otomatis deteksi Bookmark, Daftar Isi, &amp; Bab/Topik di browser.</small>
           </div>
-          <div>
-            <label>Nama Guru / Tutor</label>
-            <input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor">
-          </div>
-          <div>
-            <label>Acuan CP / Keputusan BSKAP</label>
-            <input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025">
+          <div><label>Nama Guru / Tutor</label><input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor"></div>
+          <div><label>Acuan CP / BSKAP</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
+        </div>
+
+        <!-- CADANGAN TEMPEL TEKS DAFTAR ISI (JIKA PDF HASIL SCAN GAMBAR) -->
+        <div id="boxTempelDaftarIsi" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:12px; margin-top:10px;">
+          <b style="color:#92400e; font-size:13px;">📋 Ekstrak Cepat dari Teks Daftar Isi (Cadangan jika PDF berupa scan gambar)</b>
+          <textarea id="txtDaftarIsiManual" placeholder="Tempel daftar isi buku di sini, contoh:&#10;Bab 1 Mari Kenali Hewan di Sekitar Kita&#10;Topik A: Ada Hewan Apa Saja?&#10;Bab 2 Ayo, Mengenal Siklus pada Makhluk Hidup"></textarea>
+          <div style="margin-top:6px; display:flex; gap:8px;">
+            <button type="button" onclick="prosesTeksDaftarIsiManual()" class="btn btn-amber" style="padding:6px 12px; font-size:12px;">⚡ Pecah Jadi Daftar Bab Otomatis</button>
+            <button type="button" onclick="document.getElementById('boxTempelDaftarIsi').style.display='none'" class="btn btn-white" style="border:1px solid #cbd5e1; padding:6px 10px; font-size:12px;">Tutup</button>
           </div>
         </div>
 
-        <!-- HASIL EKSTRAKSI BAB & IDE POKOK -->
-        <div id="boxDaftarBab" style="display:none; margin-top:12px;">
+        <div id="boxDaftarBab" style="margin-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <b style="color:#0a5c48;">📑 Bab / Subbab &amp; Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):</b>
-            <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab / Subbab</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" onclick="toggleBoxTempelDaftarIsi()" class="btn btn-white" style="border:1.5px solid #fcd34d; color:#92400e; padding:5px 10px; font-size:12px;">📋 Tempel Daftar Isi</button>
+              <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab / Subbab</button>
+            </div>
           </div>
           <div id="listBabContainer"></div>
+
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
-            <button type="button" onclick="generateSemuaRppPdf()" class="btn btn-green">⚡ Generate RPM Standar Dinas</button>
-            <button type="button" onclick="simpanRppPdfKeDb()" class="btn btn-amber">💾 Simpan ke Bank RPP (DB)</button>
-            <button type="button" onclick="downloadDoc('previewRppPdf', 'RPM_' + document.getElementById('pdfMapel').value)" class="btn btn-blue">📄 Unduh RPM (.doc)</button>
+            <button type="button" onclick="generateRpmKomplit()" class="btn btn-green">⚡ Generate RPM &amp; LKPD Komplit</button>
+            <button type="button" onclick="bukaModalEditRpm()" class="btn btn-amber">✏️ Modifikasi / Edit Isi RPM &amp; LKPD</button>
+            <button type="button" onclick="simpanDraftRpmLengkap()" class="btn btn-dark">💾 Simpan Draft ke Database</button>
+            <button type="button" onclick="downloadDoc('previewRppPdf', 'RPM_LKPD_' + document.getElementById('pdfMapel').value)" class="btn btn-blue">📄 Unduh (.doc)</button>
             <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
           </div>
         </div>
       </div>
 
-      <!-- PRATINJAU HASIL RPM STANDAR DINAS -->
       <div class="preview-doc" id="previewRppPdf">
         <div style="text-align:center; color:var(--muted); padding:20px;">
-          Unggah PDF buku (atau klik <b>+ Tambah Bab / Subbab</b>) lalu klik <b>Generate RPM Standar Dinas</b> untuk melihat hasil lengkap (1. Informasi Umum, 2. Komponen Inti, 3. Lampiran &amp; LKPD) siap unduh <code>.doc</code> dan print.
+          Unggah PDF buku paket (atau klik <b>+ Tambah Bab / Subbab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.
         </div>
       </div>
     </div>
@@ -184,15 +186,15 @@
     <!-- ================= TAB 2: RPP MENGAJI ================= -->
     <div id="tabMengaji" style="display:none;">
       <div class="panel no-print">
-        <h3 style="margin:0 0 8px; color:#0a5c48;">🕌 Generator RPP Mengaji (Ummi / Iqro / Tilawah)</h3>
+        <h3 style="margin:0 0 8px; color:#0a5c48;">🕌 RPP Mengaji (Ummi / Iqro / Tilawah)</h3>
         <div class="grid-3">
           <div><label>Tanggal</label><input type="date" id="mgTgl"></div>
           <div><label>Kelompok / Jilid</label><input type="text" id="mgKelompok" value="Jilid 3 / Kelas 4–6"></div>
-          <div><label>Ustadz / Ustadzah Pembimbing</label><input type="text" id="mgTutor" placeholder="Nama Pembimbing"></div>
+          <div><label>Pembimbing</label><input type="text" id="mgTutor"></div>
         </div>
         <div class="grid-2">
-          <div><label>Target Halaman / Materi Pokok</label><input type="text" id="mgTarget" placeholder="Cth: Ummi Jilid 3 Hal. 12–14"></div>
-          <div><label>Fokus Makhraj &amp; Tajwid Harian</label><input type="text" id="mgFokus" placeholder="Cth: Panjang bacaan 2 harakat"></div>
+          <div><label>Target Halaman / Materi</label><input type="text" id="mgTarget" value="Ummi Jilid 3 Hal. 12–14"></div>
+          <div><label>Fokus Makhraj &amp; Tajwid</label><input type="text" id="mgFokus" value="Mad Thabi'i &amp; makhraj huruf"></div>
         </div>
         <div class="grid-2">
           <div><label>Alur Talaqqi</label><textarea id="mgLangkah">1. Pembukaan &amp; Doa (5 menit)&#10;2. Klasikal Alat Peraga (10 menit)&#10;3. Baca Simak / Privat (15 menit)&#10;4. Evaluasi &amp; Penutup (5 menit)</textarea></div>
@@ -200,7 +202,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
           <button type="button" onclick="renderRppMengaji()" class="btn btn-green">⚡ Buat Pratinjau</button>
-          <button type="button" onclick="simpanRppQuranDb('MENGAJI')" class="btn btn-amber">💾 Simpan ke Database</button>
+          <button type="button" onclick="simpanRppQuranDb('MENGAJI')" class="btn btn-amber">💾 Simpan ke DB</button>
           <button type="button" onclick="downloadDoc('previewRppMengaji', 'RPP_Mengaji')" class="btn btn-blue">📄 Unduh (.doc)</button>
           <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
         </div>
@@ -211,15 +213,15 @@
     <!-- ================= TAB 3: RPP TAHFIDZ ================= -->
     <div id="tabTahfidz" style="display:none;">
       <div class="panel no-print">
-        <h3 style="margin:0 0 8px; color:#0a5c48;">🌟 Generator RPP Tahfidz Al-Qur'an</h3>
+        <h3 style="margin:0 0 8px; color:#0a5c48;">🌟 RPP Tahfidz Al-Qur'an</h3>
         <div class="grid-3">
           <div><label>Tanggal</label><input type="date" id="tfTgl"></div>
           <div><label>Kelompok / Halaqah</label><input type="text" id="tfKelompok" value="Halaqah Juz 30 — Kelas 6 Putra"></div>
-          <div><label>Ustadz / Ustadzah Pembimbing</label><input type="text" id="tfTutor" placeholder="Nama Pembimbing"></div>
+          <div><label>Pembimbing</label><input type="text" id="tfTutor"></div>
         </div>
         <div class="grid-2">
-          <div><label>Target Hafalan Baru (Ziyadah)</label><input type="text" id="tfZiyadah" placeholder="Cth: QS. An-Naba ayat 1–10"></div>
-          <div><label>Target Murojaah</label><input type="text" id="tfMurojaah" placeholder="Cth: QS. An-Naziat ayat 1–20"></div>
+          <div><label>Target Ziyadah</label><input type="text" id="tfZiyadah" value="QS. An-Naba ayat 1–10"></div>
+          <div><label>Target Murojaah</label><input type="text" id="tfMurojaah" value="QS. An-Naziat ayat 1–20"></div>
         </div>
         <div class="grid-2">
           <div><label>Metode &amp; Langkah Halaqah</label><textarea id="tfLangkah">1. Doa &amp; Murojaah bersama (10 menit)&#10;2. Talaqqi &amp; Tikrar 5x per ayat (15 menit)&#10;3. Setoran hafalan individu (10 menit)</textarea></div>
@@ -227,7 +229,7 @@
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
           <button type="button" onclick="renderRppTahfidz()" class="btn btn-green">⚡ Buat Pratinjau</button>
-          <button type="button" onclick="simpanRppQuranDb('TAHFIDZ')" class="btn btn-amber">💾 Simpan ke Database</button>
+          <button type="button" onclick="simpanRppQuranDb('TAHFIDZ')" class="btn btn-amber">💾 Simpan ke DB</button>
           <button type="button" onclick="downloadDoc('previewRppTahfidz', 'RPP_Tahfidz')" class="btn btn-blue">📄 Unduh (.doc)</button>
           <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
         </div>
@@ -236,62 +238,75 @@
     </div>
   </div>
 
-  <!-- MODAL UNGGAH & PENGATURAN KOP SURAT TERKINI + MARGIN PRINT -->
+  <!-- MODAL MODIFIKASI / EDIT RPM LENGKAP & LKPD -->
+  <div id="modalEditRpm" class="modal-overlay no-print">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModalEditRpm()">✕</button>
+      <h3 style="margin:0 0 6px; color:#0a5c48;">✏️ Modifikasi Isi RPM &amp; LKPD (Bab Aktif)</h3>
+      <label>Pilih Modul / Bab yang Diedit</label>
+      <select id="selEditBabIdx" onchange="isiFormEditRpm()"></select>
+      <div class="grid-2">
+        <div><label>Judul Modul</label><input type="text" id="edJudulModul"></div>
+        <div><label>Model Pembelajaran</label><input type="text" id="edModel"></div>
+      </div>
+      <label>Kompetensi Awal Peserta Didik</label><textarea id="edKompAwal"></textarea>
+      <label>Sarana &amp; Prasarana</label><textarea id="edSarana"></textarea>
+      <label>Tujuan Pembelajaran (TP)</label><textarea id="edTp"></textarea>
+      <label>Pemahaman Bermakna</label><textarea id="edBermakna"></textarea>
+      <label>Pertanyaan Pemantik</label><textarea id="edPemantik"></textarea>
+      <label>Kegiatan Pembelajaran (Pendahuluan, Inti Mindful/Meaningful/Joyful, Penutup)</label><textarea id="edKegiatan" style="min-height:110px;"></textarea>
+      <label>Pengayaan &amp; Remedial</label><textarea id="edRemedial"></textarea>
+      <label>Refleksi Guru &amp; Murid</label><textarea id="edRefleksi"></textarea>
+      <label>Materi Ringkas &amp; Glosarium</label><textarea id="edLampiran"></textarea>
+      <label>Instruksi &amp; Soal LKPD</label><textarea id="edLkpd" style="min-height:100px;"></textarea>
+      <div style="margin-top:12px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
+        <button type="button" onclick="terapkanEditRpm()" class="btn btn-green">✅ Terapkan Perubahan</button>
+        <button type="button" onclick="tutupModalEditRpm()" class="btn btn-white" style="border:1.5px solid #cbd5e1;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL RIWAYAT DRAFT RPM TERSIMPAN -->
+  <div id="modalRiwayatRpm" class="modal-overlay no-print">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModalRiwayatRpm()">✕</button>
+      <h3 style="margin:0 0 8px; color:#0a5c48;">📂 Riwayat Draft RPM &amp; LKPD Tersimpan</h3>
+      <div id="listRiwayatRpm">⏳ Memuat...</div>
+    </div>
+  </div>
+
+  <!-- MODAL KOP SURAT & PENGATURAN PRINT -->
   <div id="modalKopGlobal" class="modal-overlay no-print">
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModalKop()">✕</button>
-      <h3 style="margin:0 0 8px; color:#0a5c48;">⚙️ Unggah &amp; Pengaturan Kop Surat Global (Siap Print)</h3>
+      <h3 style="margin:0 0 8px; color:#0a5c48;">⚙️ Unggah &amp; Pengaturan Kop Surat Global</h3>
       <div class="grid-3">
-        <div>
-          <label>Mode Kop Surat</label>
-          <select id="kopModeSel" onchange="onKopModeChange()">
-            <option value="LOGO_TEKS">Logo Lembaga + Teks Kop</option>
-            <option value="GAMBAR_UTUH">Gambar Kop Surat Utuh (Upload Terkini)</option>
-          </select>
-        </div>
+        <div><label>Mode Kop</label><select id="kopModeSel" onchange="onKopModeChange()"><option value="LOGO_TEKS">Logo + Teks</option><option value="GAMBAR_UTUH">Gambar Kop Utuh</option></select></div>
         <div><label>Kota Cetak</label><input type="text" id="kopKota" value="Sidoarjo"></div>
-        <div>
-          <label>Margin Cetak A4</label>
-          <select id="kopMarginSel" onchange="terapkanMarginPrint()">
-            <option value="1.0cm">Rapi (1.0 cm)</option>
-            <option value="1.2cm" selected>Standar Dinas (1.2 cm)</option>
-            <option value="1.5cm">Lega (1.5 cm)</option>
-          </select>
-        </div>
+        <div><label>Margin Print A4</label><select id="kopMarginSel" onchange="terapkanMarginPrint()"><option value="1.0cm">1.0 cm</option><option value="1.2cm" selected>1.2 cm</option><option value="1.5cm">1.5 cm</option></select></div>
       </div>
-
       <div id="boxKopTeks" style="margin-top:8px;">
         <div class="grid-2">
-          <div><label>Unggah Logo Lembaga (PNG/JPG)</label><input type="file" accept="image/*" onchange="uploadKopAset(event,'LOGO')"></div>
-          <div><label>Ukuran Logo (px)</label><input type="number" id="kopLogoW" value="64" min="40" max="130"></div>
+          <div><label>Unggah Logo</label><input type="file" accept="image/*" onchange="uploadKopAset(event,'LOGO')"></div>
+          <div><label>Lebar Logo (px)</label><input type="number" id="kopLogoW" value="64" min="40" max="130"></div>
         </div>
         <div class="grid-2" style="margin-top:6px;">
           <div><label>Baris 1</label><input type="text" id="kopB1"></div>
           <div><label>Baris 2</label><input type="text" id="kopB2"></div>
         </div>
-        <label style="margin-top:6px;">Baris 3 (Alamat &amp; Kontak)</label>
-        <input type="text" id="kopB3">
+        <label>Baris 3</label><input type="text" id="kopB3">
       </div>
-
-      <div id="boxKopUtuh" style="display:none; margin-top:8px;">
-        <label>Unggah Gambar Kop Surat Utuh Terkini</label>
-        <input type="file" accept="image/*" onchange="uploadKopAset(event,'KOP_UTUH')">
-      </div>
-
+      <div id="boxKopUtuh" style="display:none; margin-top:8px;"><label>Unggah Gambar Kop Utuh</label><input type="file" accept="image/*" onchange="uploadKopAset(event,'KOP_UTUH')"></div>
       <div class="grid-2" style="margin-top:8px;">
-        <div><label>Nama Kepala PKBM</label><input type="text" id="kopKepala"></div>
-        <div><label>Nama Koordinator Kurikulum</label><input type="text" id="kopKurikulum"></div>
+        <div><label>Kepala PKBM</label><input type="text" id="kopKepala"></div>
+        <div><label>Koordinator Kurikulum</label><input type="text" id="kopKurikulum"></div>
       </div>
-
-      <div style="margin-top:14px; text-align:right;">
-        <button type="button" onclick="simpanKopGlobal()" class="btn btn-green">💾 Simpan Kop Surat Global</button>
-      </div>
+      <div style="margin-top:12px; text-align:right;"><button type="button" onclick="simpanKopGlobal()" class="btn btn-green">💾 Simpan Kop Surat Global</button></div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
-    if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
     let activeTutor = null;
     try { activeTutor = JSON.parse(localStorage.getItem("tutorAuth") || sessionStorage.getItem("tutorAuth") || "null"); } catch (e) {}
@@ -304,9 +319,10 @@
     };
 
     let daftarBab = [];
-    let hasilRppGenerated = [];
+    let modulRpmList = [];
+    let currentRpmId = "RPM-" + Date.now().toString().slice(-6);
 
-    function esc(s) { return String(s || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function pindahTab(t) {
       document.getElementById("tabPDF").style.display = t === "PDF" ? "block" : "none";
@@ -320,8 +336,12 @@
     }
 
     function terapkanMarginPrint() {
-      const m = document.getElementById("kopMarginSel").value || "1.2cm";
-      document.documentElement.style.setProperty("--print-margin", m);
+      document.documentElement.style.setProperty("--print-margin", document.getElementById("kopMarginSel").value || "1.2cm");
+    }
+
+    function toggleBoxTempelDaftarIsi() {
+      const el = document.getElementById("boxTempelDaftarIsi");
+      el.style.display = (el.style.display === "none") ? "block" : "none";
     }
 
     async function muatKopGlobal() {
@@ -374,14 +394,11 @@
       const reader = new FileReader();
       reader.onload = async () => {
         const b64 = String(reader.result).split(",")[1];
-        const res = await fetch(API_URL, {
-          method: "POST", headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "upload_aset_kop_surat", fileName: tipe + "_" + Date.now() + ".png", mimeType: file.type || "image/png", base64Data: b64 })
-        });
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "upload_aset_kop_surat", fileName: tipe + "_" + Date.now() + ".png", mimeType: file.type || "image/png", base64Data: b64 }) });
         const json = await res.json();
         if (json.success && json.url) {
           if (tipe === "LOGO") kopConfig.kop_logo_url = json.url; else kopConfig.kop_gambar_url = json.url;
-          alert("✅ Kop surat/logo berhasil diunggah! Klik Simpan Kop Surat Global.");
+          alert("✅ Kop surat/logo terunggah! Klik Simpan Kop Surat Global.");
         }
       };
       reader.readAsDataURL(file);
@@ -399,7 +416,7 @@
       const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_pengaturan_raport", pengaturan: kopConfig }) });
       const json = await res.json();
       alert(json.success ? "✅ Kop surat global tersimpan!" : "Gagal: " + json.message);
-      if (json.success) { tutupModalKop(); if (hasilRppGenerated.length) generateSemuaRppPdf(); }
+      if (json.success) { tutupModalKop(); renderPreviewRpmKomplit(); }
     }
 
     async function sinkronKaldikDanJadwal() {
@@ -431,36 +448,198 @@
       document.getElementById("outTotalRpp").value = `${m * f} RPM / Pertemuan (1 Semester)`;
     }
 
+    // ================= PARSER CERDAS PDF (3 LAPIS + ANTI-BLOKIR WORKER) =================
+    const SKIP_JUDUL_REGEX = /^(kata pengantar|daftar isi|daftar gambar|daftar tabel|glosarium|daftar pustaka|indeks|profil|hak cipta|panduan|prakata|sambutan|tentang buku|petunjuk)/i;
+
+    function bersihkanJudulBaris(str) {
+      return String(str || "")
+        .replace(/[\.\·…_]{2,}\s*\d*\s*$/g, "")
+        .replace(/\s+\d{1,3}\s*$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function ekstrakBabDariBaris(lines) {
+      const hasil = [];
+      const seen = new Set();
+      let currentBab = null;
+
+      for (let i = 0; i < lines.length; i++) {
+        const raw = bersihkanJudulBaris(lines[i]);
+        if (raw.length < 4 || SKIP_JUDUL_REGEX.test(raw)) continue;
+
+        // Pola Bab / Unit / Tema / Pelajaran
+        const mBab = raw.match(/^(?:BAB|Bab|UNIT|Unit|TEMA|Tema|PELAJARAN|Pelajaran)\s+([0-9]+|[IVX]+)\s*[:.\-–]?\s*(.*)$/i);
+        if (mBab) {
+          const nomor = mBab[1].toUpperCase();
+          let judulSisa = (mBab[2] || "").trim();
+          // Jika judul bab terpecah ke baris berikutnya
+          if (judulSisa.length < 4 && i + 1 < lines.length) {
+            const nextLine = bersihkanJudulBaris(lines[i + 1]);
+            if (nextLine.length >= 4 && !/^(?:BAB|Bab|Topik|Subbab|UNIT|TEMA)/i.test(nextLine)) {
+              judulSisa = nextLine;
+              i++;
+            }
+          }
+          const key = "BAB_" + nomor;
+          if (!seen.has(key)) {
+            seen.add(key);
+            currentBab = {
+              judul: `Bab ${nomor}${judulSisa ? ": " + judulSisa : ""}`,
+              topikList: []
+            };
+            hasil.push(currentBab);
+          } else {
+            currentBab = hasil.find(h => h.judul.toUpperCase().startsWith(`BAB ${nomor}`));
+          }
+          continue;
+        }
+
+        // Pola Topik A / Subbab A / A. ... di bawah Bab aktif
+        if (currentBab) {
+          const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab)\s+([A-Z0-9]+)\s*[:.\-–]?\s*(.+)$/i);
+          if (mTopik) {
+            const tClean = `Topik ${mTopik[1].toUpperCase()}: ${mTopik[2].trim()}`;
+            if (!currentBab.topikList.includes(tClean) && currentBab.topikList.length < 6) {
+              currentBab.topikList.push(tClean);
+            }
+          }
+        }
+      }
+
+      return hasil.map(b => ({
+        judul: b.judul,
+        idePokok: b.topikList.length
+          ? `Membahas ${b.topikList.join("; ")}.`
+          : `Memahami konsep inti dan penerapan materi pada ${b.judul}.`
+      }));
+    }
+
+    function gabungItemJadiBaris(items) {
+      const baris = [];
+      let curY = null;
+      let curStr = "";
+      for (const it of items) {
+        const teks = (it.str || "").trim();
+        if (!teks) continue;
+        const y = it.transform ? Math.round(it.transform[5]) : null;
+        if (curY !== null && y !== null && Math.abs(curY - y) > 4) {
+          if (curStr.trim()) baris.push(curStr.trim());
+          curStr = teks;
+          curY = y;
+        } else {
+          curStr += (curStr ? " " : "") + teks;
+          if (curY === null) curY = y;
+        }
+        if (it.hasEOL) {
+          if (curStr.trim()) baris.push(curStr.trim());
+          curStr = "";
+          curY = null;
+        }
+      }
+      if (curStr.trim()) baris.push(curStr.trim());
+      return baris;
+    }
+
     async function ekstrakPdfBuku(ev) {
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       const st = document.getElementById("statusPdf");
-      st.textContent = "⏳ Membaca PDF & mendeteksi Bab/Subbab...";
+      st.style.color = "#0a5c48";
+      st.textContent = "⏳ Memuat PDF di browser...";
+
+      if (!window.pdfjsLib) {
+        st.style.color = "#b91c1c";
+        st.textContent = "⚠️ Library PDF.js belum termuat (cek koneksi internet atau matikan pemblokir skrip).";
+        return;
+      }
+
       try {
         const buf = await file.arrayBuffer();
-        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-        const maxPages = Math.min(pdf.numPages, 25);
-        let fullText = "";
-        for (let p = 1; p <= maxPages; p++) {
-          const page = await pdfjsLib.getPage(p);
-          const content = await page.getTextContent();
-          fullText += "\n" + content.items.map(it => it.str).join(" ");
+        const loadingTask = pdfjsLib.getDocument({
+          data: new Uint8Array(buf),
+          disableWorker: true,
+          isEvalSupported: false,
+          useSystemFonts: true
+        });
+        const pdf = await loadingTask.promise;
+
+        // LAPIS 1: Cek Outline / Bookmark PDF bawaan Buku Kemendikbud
+        let ditemukan = [];
+        try {
+          const outline = await pdf.getOutline();
+          if (outline && outline.length > 0) {
+            const fromOutline = [];
+            for (const item of outline) {
+              const title = bersihkanJudulBaris(item.title || "");
+              if (!title || SKIP_JUDUL_REGEX.test(title)) continue;
+              if (/^(?:BAB|Bab|UNIT|TEMA|PELAJARAN|\d+\.)/i.test(title) || (item.items && item.items.length > 0)) {
+                const sub = (item.items || [])
+                  .map(c => bersihkanJudulBaris(c.title || ""))
+                  .filter(t => t && !SKIP_JUDUL_REGEX.test(t))
+                  .slice(0, 6);
+                fromOutline.push({
+                  judul: title,
+                  idePokok: sub.length ? `Membahas ${sub.join("; ")}.` : `Memahami konsep inti dan penerapan pada ${title}.`
+                });
+              }
+            }
+            if (fromOutline.length >= 2) ditemukan = fromOutline.slice(0, 14);
+          }
+        } catch (eOutline) {}
+
+        // LAPIS 2: Scan teks halaman Daftar Isi (Halaman 1 s.d. 25, diperluas jika perlu)
+        let totalKarakter = 0;
+        if (!ditemukan.length) {
+          const batasHal = Math.min(pdf.numPages, 25);
+          const semuaBaris = [];
+          for (let p = 1; p <= batasHal; p++) {
+            st.textContent = `⏳ Membaca teks halaman ${p} / ${batasHal} (Total ${pdf.numPages} hlm)...`;
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const lines = gabungItemJadiBaris(content.items || []);
+            lines.forEach(l => { totalKarakter += l.length; semuaBaris.push(l); });
+          }
+          ditemukan = ekstrakBabDariBaris(semuaBaris);
         }
-        const regexBab = /(?:BAB|Bab|UNIT|Unit|TEMA|Tema)\s+([0-9IVX]+)\s*[:.\-]?\s*([^\n.]{4,75})/g;
-        const found = []; const seen = new Set(); let m;
-        while ((m = regexBab.exec(fullText)) !== null) {
-          const judul = `Bab ${m[1]}: ${m[2].trim().replace(/\s+/g, " ")}`;
-          const key = m[1].toUpperCase();
-          if (!seen.has(key)) { seen.add(key); found.push({ judul, idePokok: `Memahami konsep inti dan penerapan pada ${judul}.` }); }
-          if (found.length >= 12) break;
+
+        if (ditemukan.length > 0) {
+          daftarBab = ditemukan;
+          st.style.color = "#065f46";
+          st.textContent = `✅ Berhasil! Terbaca ${pdf.numPages} halaman — terdeteksi ${daftarBab.length} Bab/Subbab otomatis.`;
+          renderDaftarBab();
+        } else if (totalKarakter < 80) {
+          st.style.color = "#b45309";
+          st.textContent = `⚠️ PDF ini berupa hasil scan gambar (tidak ada teks terbaca). Gunakan tombol "📋 Tempel Daftar Isi" di bawah.`;
+          document.getElementById("boxTempelDaftarIsi").style.display = "block";
+        } else {
+          st.style.color = "#b45309";
+          st.textContent = `⚠️ Teks terbaca (${pdf.numPages} hlm), namun pola "Bab" tidak ditemukan di 25 halaman awal. Silakan tempel Daftar Isi atau tambah Bab manual.`;
+          document.getElementById("boxTempelDaftarIsi").style.display = "block";
+          if (!daftarBab.length) tambahBabManual();
         }
-        daftarBab = found.length ? found : [{ judul: "Bab 1: Pengenalan Konsep Dasar", idePokok: "Memahami konsep inti dan contoh nyata di sekitar peserta didik." }];
-        st.textContent = `✅ Terbaca ${pdf.numPages} halaman (${daftarBab.length} Bab/Subbab).`;
-        renderDaftarBab();
       } catch (err) {
-        st.textContent = "⚠️ Gagal baca otomatis, silakan tambah Bab manual.";
-        tambahBabManual();
+        st.style.color = "#b91c1c";
+        st.textContent = `⚠️ Gagal memproses PDF (${err.message || "format tidak didukung"}). Gunakan "📋 Tempel Daftar Isi" atau "+ Tambah Bab".`;
+        document.getElementById("boxTempelDaftarIsi").style.display = "block";
       }
+    }
+
+    function prosesTeksDaftarIsiManual() {
+      const raw = document.getElementById("txtDaftarIsiManual").value || "";
+      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (!lines.length) { alert("Tempel teks daftar isi terlebih dahulu."); return; }
+      let parsed = ekstrakBabDariBaris(lines);
+      if (!parsed.length) {
+        parsed = lines.map((l, i) => ({
+          judul: bersihkanJudulBaris(l),
+          idePokok: `Memahami konsep inti dan penerapan pada ${bersihkanJudulBaris(l)}.`
+        }));
+      }
+      daftarBab = parsed;
+      renderDaftarBab();
+      document.getElementById("boxTempelDaftarIsi").style.display = "none";
+      document.getElementById("statusPdf").textContent = `✅ Berhasil memecah ${daftarBab.length} Bab dari teks Daftar Isi.`;
     }
 
     function tambahBabManual() {
@@ -468,142 +647,232 @@
       renderDaftarBab();
     }
 
+    function hapusBab(idx) {
+      daftarBab.splice(idx, 1);
+      renderDaftarBab();
+    }
+
     function renderDaftarBab() {
-      document.getElementById("boxDaftarBab").style.display = "block";
       document.getElementById("listBabContainer").innerHTML = daftarBab.map((b, i) => `
         <div class="bab-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <small style="font-weight:800; color:#0a5c48;">Bab / Subbab #${i+1}</small>
+            <button type="button" class="btn-red" onclick="hapusBab(${i})">Hapus</button>
+          </div>
           <div class="grid-2">
-            <div><label style="margin-top:0;">Judul Bab / Subbab #${i+1}</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
+            <div><label style="margin-top:0;">Judul Bab / Subbab</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
             <div><label style="margin-top:0;">Ide Pokok / Inti Pengajaran</label><input type="text" value="${esc(b.idePokok)}" oninput="daftarBab[${i}].idePokok=this.value"></div>
           </div>
         </div>
       `).join("");
     }
 
-    function generateSemuaRppPdf() {
-      if (!daftarBab.length) { alert("Tambahkan minimal 1 Bab terlebih dahulu."); return; }
+    function buatObjekRpmKomplit(babObj) {
+      const mapel = document.getElementById("pdfMapel").value.trim();
+      const alokasi = document.getElementById("pdfAlokasi").value.trim();
+      const cp = document.getElementById("pdfCpAcuan").value.trim();
+      const totalRpp = Number(document.getElementById("inMingguEfektif").value || 18) * Number(document.getElementById("inFrekPekan").value || 2);
+      const rppPerBab = Math.max(1, Math.round(totalRpp / Math.max(1, daftarBab.length)));
+      return {
+        judulModul: `RPM ${mapel} — ${babObj.judul}`,
+        babTopik: babObj.judul,
+        alokasi: `${alokasi} (${rppPerBab} Pertemuan)`,
+        cp: cp,
+        model: "Discovery Learning • Deep Learning (Mindful, Meaningful, Joyful)",
+        kompAwal: "Peserta didik telah mengenal konsep prasyarat pada jenjang/topik sebelumnya dan siap mengikuti diskusi terarah.",
+        sarana: "Buku Siswa & Modul Kemendikdasmen, LKPD cetak, papan tulis/spidol, media visual/audio pendukung.",
+        tp: `1. Menjelaskan pengertian & ide pokok ${babObj.judul} dengan bahasa sendiri.\n2. Menyebutkan minimal 2 contoh penerapan nyata di lingkungan sekitar.\n3. Menunjukkan sikap santun, kolaboratif, & bernalar kritis.`,
+        bermakna: babObj.idePokok,
+        pemantik: `1. Bagaimana penerapan ${babObj.judul} dalam kehidupan sehari-hari?\n2. Mengapa pemahaman materi ini penting bagi lingkungan kita?`,
+        kegiatan: `Pendahuluan (5 mnt): Salam, doa, apersepsi, & pertanyaan pemantik.\nKegiatan Inti (55 mnt) — Mindful: Literasi & pengamatan materi; Meaningful: Diskusi kelompok & studi kasus; Joyful: Aktivitas interaktif/presentasi.\nPenutup (10 mnt): Refleksi bersama, kesimpulan, & doa.`,
+        remedial: "Pengayaan: Tugas penguatan/cerita pendek kontekstual. Remedial: Bimbingan ulang bertahap dengan contoh konkret.",
+        refleksi: "Refleksi Guru: Keaktifan murid & bagian tersulit. Refleksi Murid: Perasaan belajar & 1 aksi nyata hari ini.",
+        lampiran: `Materi Ringkas: ${babObj.idePokok}\nGlosarium: Istilah kunci sesuai ${babObj.judul}.\nDaftar Pustaka: Buku Siswa ${mapel} & ${cp}.`,
+        lkpd: `Aktivitas 1 (Kelompok): Diskusikan contoh penerapan ${babObj.judul} di sekolah & rumah.\nAktivitas 2 (Mandiri): Jawab 5 soal latihan singkat & isi kolom refleksi diri.`
+      };
+    }
+
+    function generateRpmKomplit() {
+      if (!daftarBab.length) tambahBabManual();
+      modulRpmList = daftarBab.map(b => buatObjekRpmKomplit(b));
+      renderPreviewRpmKomplit();
+    }
+
+    function renderPreviewRpmKomplit() {
+      if (!modulRpmList.length) {
+        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku (atau klik <b>+ Tambah Bab / Subbab</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+        return;
+      }
       const ta = document.getElementById("pdfTA").value;
       const sem = document.getElementById("pdfSem").value;
       const kls = document.getElementById("pdfKelas").value.trim();
       const mapel = document.getElementById("pdfMapel").value.trim();
-      const alokasi = document.getElementById("pdfAlokasi").value.trim();
-      const cpAcuan = document.getElementById("pdfCpAcuan").value.trim();
       const tutor = document.getElementById("pdfTutor").value.trim() || (activeTutor ? activeTutor.nama : "Guru / Tutor");
-      const totalRpp = Number(document.getElementById("inMingguEfektif").value || 18) * Number(document.getElementById("inFrekPekan").value || 2);
-      const rppPerBab = Math.max(1, Math.round(totalRpp / daftarBab.length));
       const kop = buildKopHtml();
 
-      hasilRppGenerated = daftarBab.map((b, idx) => ({
-        pertemuanKe: `Bab ${idx+1} (${rppPerBab} Pertemuan)`,
-        babTopik: b.judul,
-        idePokok: b.idePokok,
-        tujuan: `Peserta didik mampu menjelaskan konsep inti, memberi contoh nyata, dan menerapkan sikap sesuai ${b.judul}.`,
-        kegiatanInti: `1. Pendahuluan (5 mnt): Salam, doa, apersepsi, & pertanyaan pemantik.\n2. Kegiatan Inti (55 mnt) — Mindful, Meaningful, Joyful: Literasi/eksplorasi ${b.judul}, diskusi/praktik terbimbing, & presentasi hasil.\n3. Penutup (10 mnt): Refleksi murid & guru, kesimpulan, doa penutup.`,
-        asesmen: `Diagnostik (tanya jawab awal), Formatif (observasi & LKPD), Sumatif (latihan/proyek akhir bab).`
-      }));
-
-      document.getElementById("previewRppPdf").innerHTML = hasilRppGenerated.map((r, i) => `
-        <div style="page-break-after:always; margin-bottom:24px;">
+      document.getElementById("previewRppPdf").innerHTML = modulRpmList.map(m => `
+        <div class="page-break">
           ${kop}
           <div style="text-align:center; font-weight:900; font-size:13pt; color:#0a5c48;">RENCANA PEMBELAJARAN MENDALAM (RPM)</div>
-          <div style="text-align:center; font-size:10.5pt; font-weight:700; margin-bottom:8px;">${esc(mapel.toUpperCase())} — ${esc(kls)} | Tahun Ajaran ${esc(ta)} (${esc(sem)})</div>
+          <div style="text-align:center; font-size:10pt; font-weight:700; margin-bottom:8px;">${esc(mapel.toUpperCase())} • ${esc(kls)} • TA ${esc(ta)} (${esc(sem)})</div>
 
-          <h4 style="margin:8px 0 4px; color:#0a5c48;">1. INFORMASI UMUM</h4>
+          <b>1. INFORMASI UMUM</b>
           <table class="rpp-tbl">
-            <tr><td class="lbl-cell">Nama Modul</td><td>RPM ${esc(mapel)} — ${esc(r.babTopik)}</td></tr>
+            <tr><td class="lbl-cell">Nama Modul</td><td>${esc(m.judulModul)}</td></tr>
             <tr><td class="lbl-cell">Satuan Pendidikan</td><td>${esc(kopConfig.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
             <tr><td class="lbl-cell">Nama Guru / Tutor</td><td>${esc(tutor)}</td></tr>
-            <tr><td class="lbl-cell">Kelas / Fase / Paket</td><td>${esc(kls)}</td></tr>
-            <tr><td class="lbl-cell">Alokasi Waktu</td><td>${esc(alokasi)} (${esc(r.pertemuanKe)} dari ${totalRpp} Pertemuan/Sem)</td></tr>
-            <tr><td class="lbl-cell">Model &amp; Pendekatan</td><td>Discovery Learning • Deep Learning (Mindful, Meaningful, Joyful)</td></tr>
+            <tr><td class="lbl-cell">Alokasi Waktu</td><td>${esc(m.alokasi)}</td></tr>
+            <tr><td class="lbl-cell">Kompetensi Awal</td><td style="white-space:pre-line;">${esc(m.kompAwal)}</td></tr>
+            <tr><td class="lbl-cell">Sarana &amp; Prasarana</td><td style="white-space:pre-line;">${esc(m.sarana)}</td></tr>
+            <tr><td class="lbl-cell">Model &amp; Pendekatan</td><td>${esc(m.model)}</td></tr>
           </table>
 
-          <h4 style="margin:8px 0 4px; color:#0a5c48;">2. KOMPONEN INTI</h4>
+          <b>2. KOMPONEN INTI</b>
           <table class="rpp-tbl">
-            <tr><td class="lbl-cell">Capaian Pembelajaran</td><td>Mengacu pada ${esc(cpAcuan)}.</td></tr>
-            <tr><td class="lbl-cell">Tujuan Pembelajaran</td><td>${esc(r.tujuan)}</td></tr>
-            <tr><td class="lbl-cell">Pemahaman Bermakna</td><td>${esc(r.idePokok)}</td></tr>
-            <tr><td class="lbl-cell">Kegiatan Pembelajaran</td><td style="white-space:pre-line;">${esc(r.kegiatanInti)}</td></tr>
-            <tr><td class="lbl-cell">Asesmen &amp; Remedial</td><td>${esc(r.asesmen)} • Pengayaan bagi yang tuntas &amp; bimbingan bertahap bagi yang perlu pendampingan.</td></tr>
+            <tr><td class="lbl-cell">Capaian Pembelajaran</td><td>${esc(m.cp)}</td></tr>
+            <tr><td class="lbl-cell">Tujuan Pembelajaran</td><td style="white-space:pre-line;">${esc(m.tp)}</td></tr>
+            <tr><td class="lbl-cell">Pemahaman Bermakna</td><td>${esc(m.bermakna)}</td></tr>
+            <tr><td class="lbl-cell">Pertanyaan Pemantik</td><td style="white-space:pre-line;">${esc(m.pemantik)}</td></tr>
+            <tr><td class="lbl-cell">Kegiatan Pembelajaran</td><td style="white-space:pre-line;">${esc(m.kegiatan)}</td></tr>
+            <tr><td class="lbl-cell">Pengayaan &amp; Remedial</td><td style="white-space:pre-line;">${esc(m.remedial)}</td></tr>
+            <tr><td class="lbl-cell">Refleksi Guru &amp; Murid</td><td style="white-space:pre-line;">${esc(m.refleksi)}</td></tr>
           </table>
 
-          <h4 style="margin:8px 0 4px; color:#0a5c48;">3. LAMPIRAN — RUBRIK PENILAIAN, GLOSARIUM &amp; LKPD</h4>
+          <b>3. LAMPIRAN RUBRIK, MATERI &amp; LKPD</b>
           <table class="rpp-tbl">
-            <tr><th>Aspek Penilaian</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>
-            <tr><td>Sikap &amp; Adab</td><td>Aktif, santun, &amp; mandiri</td><td>Cukup santun bila diarahkan</td><td>Perlu pendampingan intensif</td></tr>
-            <tr><td>Pengetahuan &amp; LKPD</td><td>Menjawab tepat (80–100)</td><td>Sebagian tepat (60–79)</td><td>Belum tuntas (&lt;60)</td></tr>
-            <tr><td>Keterampilan</td><td>Mampu mempresentasikan jelas</td><td>Cukup jelas dengan bantuan</td><td>Masih ragu / perlu bimbingan</td></tr>
+            <tr><th>Aspek</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>
+            <tr><td>Sikap &amp; Adab</td><td>Aktif &amp; santun</td><td>Cukup santun</td><td>Perlu bimbingan</td></tr>
+            <tr><td>Pengetahuan / LKPD</td><td>Tepat (80–100)</td><td>Cukup (60–79)</td><td>Belum tuntas</td></tr>
+            <tr><td>Keterampilan</td><td>Jelas &amp; mandiri</td><td>Perlu arahan</td><td>Bimbingan penuh</td></tr>
           </table>
-          <div style="border:1px dashed #64748b; padding:8px 10px; border-radius:8px; font-size:11.5px;">
-            <b>LKPD Ringkas (${esc(mapel)}):</b> Nama: .................... | Kelas: ${esc(kls)} | Aktivitas: Tuliskan ringkasan <b>${esc(r.babTopik)}</b> dan refleksi diri hari ini.
+          <div style="white-space:pre-line; font-size:11.5px; margin-bottom:8px;">${esc(m.lampiran)}</div>
+
+          <div style="border:1.5px solid #0a5c48; border-radius:10px; padding:10px; font-size:11.5px;">
+            <b>LEMBAR KERJA PESERTA DIDIK (LKPD) — ${esc(m.babTopik)}</b><br>
+            Nama: ...................................... &nbsp;|&nbsp; Kelas: ${esc(kls)} &nbsp;|&nbsp; Tanggal: ......................
+            <div style="white-space:pre-line; margin-top:6px;">${esc(m.lkpd)}</div>
+            <div style="margin-top:8px;">1. ............................................................................<br>2. ............................................................................<br>3. ............................................................................</div>
           </div>
 
           <table style="width:100%; margin-top:16px; border:0; text-align:center; font-size:11.5px;">
             <tr>
               <td style="width:50%; border:0;">Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia<br><br><br><b>( ${esc(kopConfig.kepala_pkbm || "................................")} )</b></td>
-              <td style="width:50%; border:0;">${esc(kopConfig.kota_tanggal_cetak || "Sidoarjo")}, ................ 2026<br>Guru / Tutor Mata Pelajaran<br><br><br><b>( ${esc(tutor)} )</b></td>
+              <td style="width:50%; border:0;">${esc(kopConfig.kota_tanggal_cetak || "Sidoarjo")}, ................ 2026<br>Guru / Tutor<br><br><br><b>( ${esc(tutor)} )</b></td>
             </tr>
           </table>
         </div>
       `).join("");
     }
 
-    async function simpanRppPdfKeDb() {
-      if (!hasilRppGenerated.length) { alert("Klik Generate RPM Standar Dinas terlebih dahulu."); return; }
-      const r0 = hasilRppGenerated[0];
+    // ================= MODIFIKASI / EDIT RPM & LKPD =================
+    function bukaModalEditRpm() {
+      if (!modulRpmList.length) { alert("Generate RPM terlebih dahulu."); return; }
+      document.getElementById("selEditBabIdx").innerHTML = modulRpmList.map((m, i) => `<option value="${i}">${i+1}. ${esc(m.judulModul)}</option>`).join("");
+      isiFormEditRpm();
+      document.getElementById("modalEditRpm").style.display = "flex";
+    }
+    function tutupModalEditRpm() { document.getElementById("modalEditRpm").style.display = "none"; }
+    function isiFormEditRpm() {
+      const m = modulRpmList[Number(document.getElementById("selEditBabIdx").value || 0)];
+      if (!m) return;
+      document.getElementById("edJudulModul").value = m.judulModul;
+      document.getElementById("edModel").value = m.model;
+      document.getElementById("edKompAwal").value = m.kompAwal;
+      document.getElementById("edSarana").value = m.sarana;
+      document.getElementById("edTp").value = m.tp;
+      document.getElementById("edBermakna").value = m.bermakna;
+      document.getElementById("edPemantik").value = m.pemantik;
+      document.getElementById("edKegiatan").value = m.kegiatan;
+      document.getElementById("edRemedial").value = m.remedial;
+      document.getElementById("edRefleksi").value = m.refleksi;
+      document.getElementById("edLampiran").value = m.lampiran;
+      document.getElementById("edLkpd").value = m.lkpd;
+    }
+    function terapkanEditRpm() {
+      const i = Number(document.getElementById("selEditBabIdx").value || 0);
+      const m = modulRpmList[i];
+      if (!m) return;
+      m.judulModul = document.getElementById("edJudulModul").value;
+      m.model = document.getElementById("edModel").value;
+      m.kompAwal = document.getElementById("edKompAwal").value;
+      m.sarana = document.getElementById("edSarana").value;
+      m.tp = document.getElementById("edTp").value;
+      m.bermakna = document.getElementById("edBermakna").value;
+      m.pemantik = document.getElementById("edPemantik").value;
+      m.kegiatan = document.getElementById("edKegiatan").value;
+      m.remedial = document.getElementById("edRemedial").value;
+      m.refleksi = document.getElementById("edRefleksi").value;
+      m.lampiran = document.getElementById("edLampiran").value;
+      m.lkpd = document.getElementById("edLkpd").value;
+      renderPreviewRpmKomplit();
+      tutupModalEditRpm();
+      alert("✅ Perubahan RPM & LKPD diterapkan! Klik Simpan Draft ke Database agar tersimpan permanen.");
+    }
+
+    async function simpanDraftRpmLengkap() {
+      if (!modulRpmList.length) { alert("Generate RPM terlebih dahulu."); return; }
       const res = await fetch(API_URL, {
         method: "POST", headers: { "Content-Type": "text/plain" },
         body: JSON.stringify({
-          action: "simpan_rpp_mapel",
+          action: "simpan_rpm_lengkap",
+          idRpm: currentRpmId,
           tahunAjaran: document.getElementById("pdfTA").value,
           semester: document.getElementById("pdfSem").value,
-          jenjang: document.getElementById("pdfKelas").value,
           kelas: document.getElementById("pdfKelas").value,
           mapel: document.getElementById("pdfMapel").value,
-          pertemuanKe: r0.pertemuanKe,
-          babTopik: hasilRppGenerated.map(x => x.babTopik).join(" | "),
-          tujuan: r0.tujuan, kegiatanInti: r0.kegiatanInti, asesmen: r0.asesmen,
-          tutor: document.getElementById("pdfTutor").value || (activeTutor ? activeTutor.nama : "Tutor")
+          judulModul: modulRpmList[0].judulModul,
+          tutor: document.getElementById("pdfTutor").value || (activeTutor ? activeTutor.nama : "Tutor"),
+          data: { daftarBab, modulRpmList }
         })
       });
       const json = await res.json();
       alert((json.success ? "✅ " : "⚠️ ") + json.message);
     }
 
+    async function bukaModalRiwayatRpm() {
+      document.getElementById("modalRiwayatRpm").style.display = "flex";
+      const box = document.getElementById("listRiwayatRpm");
+      box.innerHTML = "⏳ Memuat...";
+      try {
+        const res = await fetch(`${API_URL}?action=get_rpm_lengkap`);
+        const json = await res.json();
+        const list = json.data || [];
+        box.innerHTML = list.length ? list.map((r, idx) => `
+          <div class="bab-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div><b>${esc(r.mapel)}</b> — ${esc(r.kelas)} (${esc(r.tahunAjaran)} ${esc(r.semester)})<br><small style="color:var(--muted);">${esc(r.tutor)} • ${esc(r.updatedAt)}</small></div>
+            <button type="button" class="btn btn-green" style="padding:6px 10px; font-size:12px;" onclick='muatDraftKeEditor(${idx})'>Buka</button>
+          </div>
+        `).join("") : "Belum ada draft tersimpan.";
+        window._cacheDraftRpm = list;
+      } catch (e) { box.textContent = "Gagal memuat riwayat."; }
+    }
+    function muatDraftKeEditor(idx) {
+      const r = (window._cacheDraftRpm || [])[idx];
+      if (!r || !r.data) return;
+      currentRpmId = r.idRpm;
+      daftarBab = r.data.daftarBab || [];
+      modulRpmList = r.data.modulRpmList || [];
+      document.getElementById("pdfTA").value = r.tahunAjaran || "2026/2027";
+      document.getElementById("pdfSem").value = r.semester || "Ganjil";
+      document.getElementById("pdfKelas").value = r.kelas || "";
+      document.getElementById("pdfMapel").value = r.mapel || "";
+      renderDaftarBab();
+      renderPreviewRpmKomplit();
+      tutupModalRiwayatRpm();
+    }
+    function tutupModalRiwayatRpm() { document.getElementById("modalRiwayatRpm").style.display = "none"; }
+
+    // ================= MENGAJI & TAHFIDZ =================
     function renderRppMengaji() {
       const kop = buildKopHtml();
       const tgl = document.getElementById("mgTgl").value || "-";
-      const kel = document.getElementById("mgKelompok").value;
-      const tut = document.getElementById("mgTutor").value || (activeTutor ? activeTutor.nama : "Ustadz/Ustadzah");
-      document.getElementById("previewRppMengaji").innerHTML = `
-        ${kop}
-        <div style="background:#0a5c48; color:#fff; text-align:center; padding:7px; font-weight:bold; font-size:11.5pt;">RPP MENGAJI AL-QUR'AN</div>
-        <table class="rpp-tbl">
-          <tr><td class="lbl-cell">Tanggal / Kelompok</td><td>${esc(tgl)} &bull; <b>${esc(kel)}</b></td></tr>
-          <tr><td class="lbl-cell">Target Jilid / Halaman</td><td><b>${esc(document.getElementById("mgTarget").value)}</b></td></tr>
-          <tr><td class="lbl-cell">Fokus Makhraj &amp; Tajwid</td><td>${esc(document.getElementById("mgFokus").value)}</td></tr>
-          <tr><td class="lbl-cell">Alur Talaqqi Harian</td><td style="white-space:pre-line;">${esc(document.getElementById("mgLangkah").value)}</td></tr>
-          <tr><td class="lbl-cell">Evaluasi &amp; Murojaah Rumah</td><td style="white-space:pre-line;">${esc(document.getElementById("mgEval").value)}</td></tr>
-        </table>`;
+      document.getElementById("previewRppMengaji").innerHTML = `${kop}<div style="background:#0a5c48; color:#fff; text-align:center; padding:7px; font-weight:bold;">RPP MENGAJI AL-QUR'AN</div><table class="rpp-tbl"><tr><td class="lbl-cell">Tanggal / Kelompok</td><td>${esc(tgl)} • <b>${esc(document.getElementById("mgKelompok").value)}</b></td></tr><tr><td class="lbl-cell">Target</td><td><b>${esc(document.getElementById("mgTarget").value)}</b></td></tr><tr><td class="lbl-cell">Fokus</td><td>${esc(document.getElementById("mgFokus").value)}</td></tr><tr><td class="lbl-cell">Alur Talaqqi</td><td style="white-space:pre-line;">${esc(document.getElementById("mgLangkah").value)}</td></tr><tr><td class="lbl-cell">Evaluasi</td><td style="white-space:pre-line;">${esc(document.getElementById("mgEval").value)}</td></tr></table>`;
     }
-
     function renderRppTahfidz() {
       const kop = buildKopHtml();
       const tgl = document.getElementById("tfTgl").value || "-";
-      const kel = document.getElementById("tfKelompok").value;
-      const tut = document.getElementById("tfTutor").value || (activeTutor ? activeTutor.nama : "Ustadz/Ustadzah");
-      document.getElementById("previewRppTahfidz").innerHTML = `
-        ${kop}
-        <div style="background:#065f46; color:#fff; text-align:center; padding:7px; font-weight:bold; font-size:11.5pt;">RPP TAHFIDZ AL-QUR'AN</div>
-        <table class="rpp-tbl">
-          <tr><td class="lbl-cell">Tanggal / Halaqah</td><td>${esc(tgl)} &bull; <b>${esc(kel)}</b></td></tr>
-          <tr><td class="lbl-cell">Target Hafalan Baru (Ziyadah)</td><td><b>${esc(document.getElementById("tfZiyadah").value)}</b></td></tr>
-          <tr><td class="lbl-cell">Target Murojaah</td><td>${esc(document.getElementById("tfMurojaah").value)}</td></tr>
-          <tr><td class="lbl-cell">Metode &amp; Langkah Halaqah</td><td style="white-space:pre-line;">${esc(document.getElementById("tfLangkah").value)}</td></tr>
-          <tr><td class="lbl-cell">Indikator &amp; Pendampingan Rumah</td><td style="white-space:pre-line;">${esc(document.getElementById("tfEval").value)}</td></tr>
-        </table>`;
+      document.getElementById("previewRppTahfidz").innerHTML = `${kop}<div style="background:#065f46; color:#fff; text-align:center; padding:7px; font-weight:bold;">RPP TAHFIDZ AL-QUR'AN</div><table class="rpp-tbl"><tr><td class="lbl-cell">Tanggal / Halaqah</td><td>${esc(tgl)} • <b>${esc(document.getElementById("tfKelompok").value)}</b></td></tr><tr><td class="lbl-cell">Ziyadah</td><td><b>${esc(document.getElementById("tfZiyadah").value)}</b></td></tr><tr><td class="lbl-cell">Murojaah</td><td>${esc(document.getElementById("tfMurojaah").value)}</td></tr><tr><td class="lbl-cell">Metode Halaqah</td><td style="white-space:pre-line;">${esc(document.getElementById("tfLangkah").value)}</td></tr><tr><td class="lbl-cell">Evaluasi</td><td style="white-space:pre-line;">${esc(document.getElementById("tfEval").value)}</td></tr></table>`;
     }
-
     async function simpanRppQuranDb(jenis) {
       const isMg = jenis === "MENGAJI";
       const payload = {
@@ -625,14 +894,7 @@
     function downloadDoc(elId, baseName) {
       const htmlContent = document.getElementById(elId).innerHTML;
       const margin = document.getElementById("kopMarginSel") ? document.getElementById("kopMarginSel").value : "1.2cm";
-      const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>
-        @page { size: A4 portrait; margin: ${margin}; }
-        body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; }
-        table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; }
-        table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; }
-        table.rpp-tbl th { background: #0d7a5f; color: #fff; }
-        .lbl-cell { width: 28%; background: #eef8f4; font-weight: bold; color: #0a5c48; }
-      </style></head><body>${htmlContent}</body></html>`;
+      const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page { size: A4 portrait; margin: ${margin}; } body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; } table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; } table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; } table.rpp-tbl th { background: #0d7a5f; color: #fff; } .lbl-cell { width: 28%; background: #eef8f4; font-weight: bold; color: #0a5c48; }</style></head><body>${htmlContent}</body></html>`;
       const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
