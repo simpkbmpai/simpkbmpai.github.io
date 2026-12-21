@@ -166,6 +166,7 @@
     <div class="top-bar">
       <a href="index.html" class="btn-nav">← Beranda Website</a>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="kaldik.html" id="btnNavKaldik" class="btn-nav" style="display:none;">📅 Kaldik</a>
         <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
         <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
@@ -238,6 +239,18 @@
           </div>
           <div class="card-actions">
             <button type="button" onclick="bukaModalRppHariIni()" class="btn-action red">Buka, Unduh .doc &amp; Print RPP →</button>
+          </div>
+        </div>
+
+        <!-- 0B. KALENDER AKADEMIK (KALDIK) -->
+        <div class="tutor-card" id="cardKaldikAkademik" style="border: 2px solid #0d7a5f; background: #ecfdf5;">
+          <div>
+            <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📅</div>
+            <h3 style="color:#065f46;">Kalender Akademik (Kaldik)</h3>
+            <p id="descKaldikCard">Lihat jadwal Kalender Akademik 12 bulan &amp; agenda kegiatan PKBM Pelita Aushaf Indonesia.</p>
+          </div>
+          <div class="card-actions">
+            <a href="kaldik.html" id="btnKaldikCard" class="btn-action">Lihat Kalender Akademik →</a>
           </div>
         </div>
 
@@ -1097,23 +1110,23 @@
     };
 
     const PETA_HAK_JABATAN = {
-      "JBT-001": { yayasanOut: true,  cashIn: true,  paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-002": { yayasanOut: true,  cashIn: true,  paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-003": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-004": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false },
-      "JBT-005": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: true,  direktori: true,  switcher: false },
-      "JBT-006": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false },
-      "JBT-007": { yayasanOut: false, cashIn: true,  paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false },
-      "JBT-008": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-009": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-010": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false },
-      "JBT-011": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: false, ppi: false, pejabat: true,  direktori: false, switcher: false },
-      "JBT-012": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false },
-      "JBT-013": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: false },
-      "JBT-014": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true  },
-      "JBT-015": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: false, direktori: false, switcher: false },
-      "JBT-016": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: false, direktori: false, switcher: false },
-      "JBT-017": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: false, direktori: false, switcher: false }
+      "JBT-001": { yayasanOut: true,  cashIn: true,  paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: true  },
+      "JBT-002": { yayasanOut: true,  cashIn: true,  paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: true  },
+      "JBT-003": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: true  },
+      "JBT-004": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false, kaldik: false },
+      "JBT-005": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: true,  direktori: true,  switcher: false, kaldik: false },
+      "JBT-006": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false, kaldik: false },
+      "JBT-007": { yayasanOut: false, cashIn: true,  paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false, kaldik: false },
+      "JBT-008": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: true  },
+      "JBT-009": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: false },
+      "JBT-010": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: false, ppi: false, pejabat: true,  direktori: true,  switcher: false, kaldik: true  },
+      "JBT-011": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: true,  kesetaraan: false, ppi: false, pejabat: true,  direktori: false, switcher: false, kaldik: true  },
+      "JBT-012": { yayasanOut: false, cashIn: false, paud: true,  analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false, kaldik: false },
+      "JBT-013": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: false, kaldik: true  },
+      "JBT-014": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: true,  direktori: true,  switcher: true , kaldik: true  },
+      "JBT-015": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: false, direktori: false, switcher: false, kaldik: false },
+      "JBT-016": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: true,  pejabat: false, direktori: false, switcher: false, kaldik: false },
+      "JBT-017": { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: true,  ppi: false, pejabat: false, direktori: false, switcher: false, kaldik: false }
     };
 
     const OPSI_SENTRA = [
@@ -1145,7 +1158,7 @@
       const kodeRaw = (user.kodeJabatan || user.kode_jabatan || "").toUpperCase();
       const namaUser = (user.nama || user.username || "").toLowerCase();
 
-      const hak = { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false };
+      const hak = { yayasanOut: false, cashIn: false, paud: false, analisaPaud: false, kesetaraan: false, ppi: false, pejabat: false, direktori: false, switcher: false, kaldik: false };
       kodeRaw.split(",").map(k => k.trim()).filter(Boolean).forEach(kode => {
         const aturan = PETA_HAK_JABATAN[kode];
         if (aturan) Object.keys(hak).forEach(k => { if (aturan[k]) hak[k] = true; });
@@ -1153,10 +1166,11 @@
 
       if (role === "yayasan" || role.includes("super admin") || namaUser.includes("jos")) Object.keys(hak).forEach(k => hak[k] = true);
       if (role.includes("psikolog") || role.includes("konselor") || role.includes("kepala pkbm")) { hak.paud = true; hak.analisaPaud = true; hak.kesetaraan = true; hak.ppi = true; hak.pejabat = true; hak.direktori = true; hak.switcher = true; }
-      if (role.includes("kurikulum")) { hak.kesetaraan = true; hak.ppi = true; hak.pejabat = true; hak.direktori = true; hak.switcher = true; }
+      if (role.includes("kepala pkbm")) { hak.kaldik = true; }
+      if (role.includes("kurikulum") || role.includes("akademik")) { hak.kesetaraan = true; hak.ppi = true; hak.pejabat = true; hak.direktori = true; hak.switcher = true; hak.kaldik = true; }
       if (role.includes("admin yayasan")) { hak.pejabat = true; hak.direktori = true; }
       if (role.includes("keuangan")) { hak.cashIn = true; }
-      if (role.includes("kaur") || role.includes("wakil kepala")) { hak.pejabat = true; }
+      if (role.includes("kaur") || role.includes("wakil kepala")) { hak.pejabat = true; hak.kaldik = true; }
       if (unit.includes("daycare") || unit.includes("paud")) { hak.paud = true; }
       if (unit.includes("paket") || unit.includes("hs")) { hak.kesetaraan = true; }
       if (unit.includes("inklusi") || unit.includes("pdpd")) { hak.kesetaraan = true; hak.ppi = true; }
@@ -1707,6 +1721,15 @@
       document.getElementById("cardEksekutifYayasan").style.display = hak.yayasanOut ? "flex" : "none";
       document.getElementById("cardKeuanganYayasan").style.display = hak.cashIn ? "flex" : "none";
       document.getElementById("cardRppHariIni").style.display = hak.paud ? "flex" : "none";
+      document.getElementById("cardKaldikAkademik").style.display = "flex";
+      document.getElementById("btnNavKaldik").style.display = "inline-flex";
+      if (hak.kaldik) {
+        document.getElementById("descKaldikCard").textContent = "Susun matriks Kaldik 12 bulan, hitung Minggu Efektif, RAB, TTD/Stempel, & unduh .doc.";
+        document.getElementById("btnKaldikCard").textContent = "Buka & Kelola Kaldik →";
+      } else {
+        document.getElementById("descKaldikCard").textContent = "Lihat jadwal Kalender Akademik 12 bulan & agenda kegiatan PKBM (Mode Lihat Saja).";
+        document.getElementById("btnKaldikCard").textContent = "Lihat Kalender Akademik →";
+      }
       document.getElementById("cardBukuPenghubung").style.display = hak.paud ? "flex" : "none";
       document.getElementById("cardRaporPaudDaycare").style.display = hak.paud ? "flex" : "none";
       document.getElementById("linkRaporPaudDiKartu6").style.display = hak.paud ? "block" : "none";
