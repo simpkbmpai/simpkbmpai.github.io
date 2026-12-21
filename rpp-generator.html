@@ -56,7 +56,7 @@
     table.rpp-tbl th { background: #0d7a5f; color: #fff; text-align: left; }
 
     .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px; }
-    .modal-box { background: #fff; width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
+    .modal-box { background: #fff; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
     .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
 
     .rpm-bab-page { padding-bottom: 18px; margin-bottom: 18px; }
@@ -94,7 +94,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">PDF Teks &amp; PDF Scan (Gemini Vision / Kitab Arab) • Mengaji • Tahfidz • Siap LibreOffice (.doc) &amp; Print A4</small>
+      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • PDF Scan (Gemini Vision) • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -161,7 +161,12 @@
             <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">Mendukung PDF teks (Kemendikbud) &amp; PDF hasil scan (Al-Arabiyyah Baina Yadaik, dll).</small>
           </div>
           <div><label>Nama Guru / Tutor</label><input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor"></div>
-          <div><label>Acuan CP / Kurikulum</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
+          <div><label>Acuan CP / Sumber Resmi</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:6px;">
+          <div><label>Moda Pembelajaran</label><input type="text" id="pdfModa" value="Tatap Muka (Luring) / Terpadu TPACK"></div>
+          <div><label>Tanggal Pelaksanaan</label><input type="text" id="pdfTanggalPelaksanaan" value="Semester Berjalan (Sesuai Kaldik)"></div>
         </div>
 
         <!-- PANEL GEMINI VISION UNTUK PDF HASIL SCAN / KITAB ARAB -->
@@ -285,26 +290,27 @@
     </div>
   </div>
 
-  <!-- MODAL MODIFIKASI / EDIT RPM LENGKAP & LKPD -->
+  <!-- MODAL MODIFIKASI / EDIT RPM KERANGKA BARU (A–E + LKPD) -->
   <div id="modalEditRpm" class="modal-overlay no-print">
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModalEditRpm()">✕</button>
-      <h3 style="margin:0 0 6px; color:#0a5c48;">✏️ Modifikasi Isi RPM &amp; LKPD (Bab Aktif)</h3>
+      <h3 style="margin:0 0 6px; color:#0a5c48;">✏️ Modifikasi Isi RPM (Kerangka A–E) &amp; LKPD</h3>
       <label>Pilih Modul / Bab yang Diedit</label>
       <select id="selEditBabIdx" onchange="isiFormEditRpm()"></select>
       <div class="grid-2">
-        <div><label>Judul Modul</label><input type="text" id="edJudulModul"></div>
-        <div><label>Model Pembelajaran</label><input type="text" id="edModel"></div>
+        <div><label>Judul Modul / Materi</label><input type="text" id="edJudulModul"></div>
+        <div><label>Praktik Pedagogis (Model &amp; Metode)</label><input type="text" id="edModel"></div>
       </div>
-      <label>Kompetensi Awal Peserta Didik</label><textarea id="edKompAwal"></textarea>
-      <label>Sarana &amp; Prasarana</label><textarea id="edSarana"></textarea>
-      <label>Tujuan Pembelajaran (TP)</label><textarea id="edTp"></textarea>
-      <label>Pemahaman Bermakna</label><textarea id="edBermakna"></textarea>
-      <label>Pertanyaan Pemantik</label><textarea id="edPemantik"></textarea>
-      <label>Kegiatan Pembelajaran (Pendahuluan, Inti Mindful/Meaningful/Joyful, Penutup)</label><textarea id="edKegiatan" style="min-height:110px;"></textarea>
-      <label>Pengayaan &amp; Remedial</label><textarea id="edRemedial"></textarea>
-      <label>Refleksi Guru &amp; Murid</label><textarea id="edRefleksi"></textarea>
-      <label>Materi Ringkas, Mufradat / Glosarium</label><textarea id="edLampiran"></textarea>
+      <label>A.1 Kesiapan &amp; Karakteristik Peserta Didik</label><textarea id="edKompAwal"></textarea>
+      <label>A.2 Analisis Materi &amp; B.8.4 Sarana / TPACK</label><textarea id="edSarana"></textarea>
+      <label>A.3 Dimensi Profil Lulusan (DPL)</label><textarea id="edDpl"></textarea>
+      <label>B.6 Tujuan Pembelajaran (TP) &amp; Indikator</label><textarea id="edTp"></textarea>
+      <label>A.2.d / B.6 Pemahaman Bermakna</label><textarea id="edBermakna"></textarea>
+      <label>B.7 Topik &amp; Pertanyaan Pemantik</label><textarea id="edPemantik"></textarea>
+      <label>C.9–C.13 Pengalaman Belajar (Awal, Memahami, Mengaplikasi, Merefleksi, Penutup)</label><textarea id="edKegiatan" style="min-height:120px;"></textarea>
+      <label>D.19 Tindak Lanjut, Pengayaan &amp; Remedial</label><textarea id="edRemedial"></textarea>
+      <label>E.22 Refleksi Guru &amp; Rencana Perbaikan</label><textarea id="edRefleksi"></textarea>
+      <label>Lampiran (Mufradat / Materi Ringkas / Glosarium)</label><textarea id="edLampiran"></textarea>
       <label>Instruksi &amp; Soal LKPD</label><textarea id="edLkpd" style="min-height:100px;"></textarea>
       <div style="margin-top:12px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" onclick="terapkanEditRpm()" class="btn btn-green">✅ Terapkan Perubahan</button>
@@ -345,7 +351,7 @@
       </div>
       <div id="boxKopUtuh" style="display:none; margin-top:8px;"><label>Unggah Gambar Kop Utuh</label><input type="file" accept="image/*" onchange="uploadKopAset(event,'KOP_UTUH')"></div>
       <div class="grid-2" style="margin-top:8px;">
-        <div><label>Kepala PKBM</label><input type="text" id="kopKepala"></div>
+        <div><label>Kepala PKBM / Supervisor</label><input type="text" id="kopKepala"></div>
         <div><label>Koordinator Kurikulum</label><input type="text" id="kopKurikulum"></div>
       </div>
       <div style="margin-top:12px; text-align:right;"><button type="button" onclick="simpanKopGlobal()" class="btn btn-green">💾 Simpan Kop Surat Global</button></div>
@@ -431,11 +437,11 @@
       return `<table width="100%" border="0" cellspacing="0" cellpadding="6" style="width:100%; margin-top:16px; border-collapse:collapse; border:0;">
         <tr>
           <td width="50%" align="center" valign="top" style="width:50%; border:0; text-align:center; font-size:9.5pt;">
-            Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia<br><br><br><br>
+            Ditelaah / Disupervisi oleh:<br>Supervisor / Kepala Sekolah<br><br><br><br>
             <b>( ${esc(kepala)} )</b>
           </td>
           <td width="50%" align="center" valign="top" style="width:50%; border:0; text-align:center; font-size:9.5pt;">
-            ${esc(kota)}, ${esc(tgl)}<br>${esc(labelKanan)}<br><br><br><br>
+            Disusun oleh — ${esc(kota)}, ${esc(tgl)}<br>${esc(labelKanan)}<br><br><br><br>
             <b>( ${esc(namaKanan)} )</b>
           </td>
         </tr>
@@ -666,14 +672,14 @@
         if (ditemukan.length > 0) {
           daftarBab = ditemukan;
           st.style.color = "#065f46";
-          st.textContent = `✅ Terbaca ${pdf.numPages} hlm — ${daftarBab.length} Bab terdeteksi otomatis. (Atau pakai panel Gemini Vision di bawah untuk halaman scan).`;
+          st.textContent = `✅ Terbaca ${pdf.numPages} hlm — ${daftarBab.length} Bab terdeteksi otomatis.`;
           renderDaftarBab();
         } else if (totalKarakter < 80) {
           st.style.color = "#5b21b6";
-          st.textContent = `🔍 PDF ini terdeteksi sebagai PDF SCAN / GAMBAR (${pdf.numPages} hlm). Pilih rentang halaman di kotak ungu "Gemini Vision" di bawah lalu klik Baca Scan!`;
+          st.textContent = `🔍 PDF ini terdeteksi sebagai PDF SCAN / GAMBAR (${pdf.numPages} hlm). Pilih rentang halaman di kotak ungu "Gemini Vision" lalu klik Baca Scan!`;
         } else {
           st.style.color = "#b45309";
-          st.textContent = `⚠️ Pola Bab otomatis belum ketemu (${pdf.numPages} hlm). Gunakan panel "Gemini Vision" di bawah untuk membaca halaman Daftar Isi / Wahdah!`;
+          st.textContent = `⚠️ Pola Bab otomatis belum ketemu (${pdf.numPages} hlm). Gunakan panel "Gemini Vision" untuk membaca halaman Daftar Isi / Wahdah!`;
         }
       } catch (err) {
         st.style.color = "#b91c1c";
@@ -681,7 +687,6 @@
       }
     }
 
-    // ================= RENDER HALAMAN PDF SCAN KE JPEG & KIRIM KE GEMINI VISION =================
     async function renderHalamanPdfKeJpegBase64(pdf, pageNum) {
       const page = await pdf.getPage(pageNum);
       const viewport = page.getViewport({ scale: 1.35 });
@@ -690,20 +695,16 @@
       canvas.width = Math.round(viewport.width);
       canvas.height = Math.round(viewport.height);
       await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-      const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
-      return dataUrl.split(",")[1];
+      return canvas.toDataURL("image/jpeg", 0.78).split(",")[1];
     }
 
     async function prosesScanDenganGeminiVision() {
-      if (!currentPdfDoc) {
-        alert("Unggah file PDF terlebih dahulu.");
-        return;
-      }
+      if (!currentPdfDoc) { alert("Unggah file PDF terlebih dahulu."); return; }
       const mulai = Math.max(1, Number(document.getElementById("scanHalMulai").value || 1));
       const akhir = Math.min(currentPdfDoc.numPages, Number(document.getElementById("scanHalAkhir").value || mulai));
       if (akhir < mulai) { alert("Halaman Akhir harus lebih besar atau sama dengan Halaman Awal."); return; }
       if ((akhir - mulai + 1) > 6) {
-        alert("Maksimal 6 halaman per sekali proses agar cepat dan stabil. Silakan pilih rentang maksimal 6 halaman (misal hal 4–9).");
+        alert("Maksimal 6 halaman per sekali proses agar cepat dan stabil.");
         return;
       }
 
@@ -716,11 +717,10 @@
         const imagesBase64 = [];
         for (let p = mulai; p <= akhir; p++) {
           st.textContent = `⏳ Mengubah halaman ${p} dari ${akhir} menjadi gambar...`;
-          const b64 = await renderHalamanPdfKeJpegBase64(currentPdfDoc, p);
-          imagesBase64.push(b64);
+          imagesBase64.push(await renderHalamanPdfKeJpegBase64(currentPdfDoc, p));
         }
 
-        st.textContent = `⏳ Mengirim ${imagesBase64.length} halaman ke Gemini Vision (membaca teks Arab/scan & menyusun draf RPM)...`;
+        st.textContent = `⏳ Mengirim ${imagesBase64.length} halaman ke Gemini Vision...`;
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
@@ -742,7 +742,7 @@
 
         const hasil = json.data || [];
         if (!hasil.length) {
-          st.textContent = "⚠️ Tidak ada Bab/Wahdah yang terbaca di rentang halaman tersebut. Coba rentang halaman lain.";
+          st.textContent = "⚠️ Tidak ada Bab/Wahdah yang terbaca di rentang halaman tersebut.";
           return;
         }
 
@@ -808,31 +808,47 @@
 
     function buatObjekRpmKomplit(babObj) {
       const mapel = document.getElementById("pdfMapel").value.trim();
+      const kls = document.getElementById("pdfKelas").value.trim();
       const alokasi = document.getElementById("pdfAlokasi").value.trim();
       const cp = document.getElementById("pdfCpAcuan").value.trim();
       const totalRpp = Number(document.getElementById("inMingguEfektif").value || 18) * Number(document.getElementById("inFrekPekan").value || 2);
       const rppPerBab = Math.max(1, Math.round(totalRpp / Math.max(1, daftarBab.length)));
 
       const lampiranDefault = babObj.mufradat
-        ? `Materi Ringkas: ${babObj.idePokok}\nMufradat / Kosakata Kunci:\n${babObj.mufradat}\nDaftar Pustaka: Kitab/Buku ${mapel} & ${cp}.`
-        : `Materi Ringkas: ${babObj.idePokok}\nGlosarium: Istilah kunci sesuai ${babObj.judul}.\nDaftar Pustaka: Buku Siswa ${mapel} & ${cp}.`;
+        ? `1. Sumber CP resmi & fokus unit: ${cp}\n3. Materi Ringkas: ${babObj.idePokok}\n   Mufradat / Kosakata Kunci:\n${babObj.mufradat}\n4. LKPD terlampir di bawah.`
+        : `1. Sumber CP resmi & fokus unit: ${cp}\n3. Materi Ringkas: ${babObj.idePokok}\n   Glosarium: Istilah kunci sesuai ${babObj.judul}.\n4. LKPD terlampir di bawah.`;
 
       return {
-        judulModul: `RPM ${mapel} — ${babObj.judul}`,
+        judulModul: babObj.judul,
         babTopik: babObj.judul,
         alokasi: `${alokasi} (${rppPerBab} Pertemuan)`,
-        cp: cp,
-        model: "Discovery Learning • Deep Learning (Mindful, Meaningful, Joyful)",
-        kompAwal: "Peserta didik telah mengenal konsep prasyarat pada jenjang/topik sebelumnya dan siap mengikuti praktik terarah.",
-        sarana: `Buku/Kitab ${mapel}, LKPD cetak, papan tulis/spidol, media visual/audio pendukung.`,
-        tp: babObj.tp || `1. Menjelaskan pengertian & ide pokok ${babObj.judul} dengan bahasa sendiri.\n2. Menyebutkan minimal 2 contoh penerapan nyata di lingkungan sekitar.\n3. Menunjukkan sikap santun, kolaboratif, & bernalar kritis.`,
+        cpSumber: cp,
+        cpFase: kls,
+        cpElemen: `Elemen Inti ${mapel}`,
+        cpRumusan: `Peserta didik memahami, menganalisis, dan menerapkan kompetensi ${mapel} sesuai fase dan konteks satuan pendidikan.`,
+        cpFokus: babObj.idePokok,
+        kesiapan: `a. Prasyarat: Mengenal konsep dasar ${mapel} pada tahap sebelumnya.\nb. Kesiapan belajar: Siap mengikuti diskusi terarah & asesmen awal.\nc. Karakteristik & kebutuhan: Beragam gaya belajar (visual, auditori, kinestetik) & konteks PKBM.\nd. Potensi hambatan: Perbedaan kecepatan membaca/memahami istilah.\ne. Diferensiasi: Pendampingan bertingkat & tugas kontekstual.\nf. Asesmen awal: Tanya jawab pemantik & cek pemahaman awal.`,
+        analisisMateri: `a. Elemen & lingkup: ${babObj.judul}.\nb. Jenis pengetahuan: Faktual, konseptual, prosedural, & metakognitif.\nc. Tingkat kompleksitas: Bertahap dari pengenalan ke penerapan.\nd. Relevansi nyata: ${babObj.idePokok}\ne. Nilai & karakter: Mandiri, bernalar kritis, kolaboratif, & berakhlak.\nf. Miskonsepsi: Kekeliruan menafsirkan istilah/urutan langkah.`,
+        dpl: `Dimensi utama 1: Penalaran Kritis — mengaitkan konsep dengan kasus nyata.\nDimensi utama 2: Kemandirian — menyelesaikan tugas & refleksi diri.\nDimensi tambahan: Kolaborasi dalam kerja kelompok.\nBukti pengembangan: Partisipasi diskusi, ketepatan LKPD, & jurnal refleksi.`,
+        lintasDisiplin: `a. Mapel terkait: Literasi Bahasa & Numerasi/Konteks Sosial.\nb. Konsep terhubung: Pemahaman teks, struktur argumen, & pemecahan masalah.\nc. Bentuk integrasi: Diskusi kasus & penyusunan produk sederhana.\nd. Kontribusi: Memperkuat ketepatan interpretasi dan komunikasi.`,
+        model: "Pembelajaran Mendalam (Deep Learning) • TPACK • Discovery/Inkuiri Terbimbing",
+        tp: babObj.tp || `1. Menjelaskan konsep utama ${babObj.judul} secara runtut.\n2. Menerapkan ${babObj.idePokok} pada contoh kontekstual.\n3. Menyajikan hasil telaah & refleksi diri sesuai kriteria.\nIndikator ketercapaian: Ketepatan uraian, ketepatan contoh, & kelengkapan refleksi.\nKriteria keberhasilan: Minimal mencapai tingkat Cakap pada rubrik.`,
         bermakna: babObj.idePokok,
-        pemantik: babObj.pemantik || `1. Bagaimana penerapan ${babObj.judul} dalam kehidupan sehari-hari?\n2. Mengapa pemahaman materi ini penting bagi kita?`,
-        kegiatan: babObj.kegiatan || `Pendahuluan (5 mnt): Salam, doa, apersepsi, & pertanyaan pemantik.\nKegiatan Inti (55 mnt) — Mindful: Literasi & pengamatan materi; Meaningful: Diskusi kelompok & praktik; Joyful: Aktivitas interaktif/presentasi.\nPenutup (10 mnt): Refleksi bersama, kesimpulan, & doa.`,
-        remedial: "Pengayaan: Tugas penguatan/praktik percakapan mandiri. Remedial: Bimbingan ulang bertahap dengan contoh konkret.",
-        refleksi: "Refleksi Guru: Keaktifan murid & bagian tersulit. Refleksi Murid: Perasaan belajar & 1 aksi nyata hari ini.",
+        pemantik: `Topik: ${babObj.judul}\nPertanyaan esensial: Bagaimana ${babObj.judul} membantu kita memahami persoalan nyata?\n` + (babObj.pemantik || `1. Apa yang sudah Anda ketahui tentang ${babObj.judul}?\n2. Mengapa bagian ini penting diterapkan?\n3. Bagaimana contoh nyatanya di sekitar kita?`) + `\nKonteks autentik: Kasus/situasi sehari-hari di lingkungan belajar & rumah.`,
+        kemitraan: `Pihak: Orang tua/wali & sesama tutor.\nPeran: Pendampingan belajar di rumah & telaah sejawat.\nKolaborasi: Catatan umpan balik mingguan & buku penghubung/portal.`,
+        lingkungan: `Fisik: Penataan tempat duduk fleksibel untuk diskusi.\nSosial-emosional: Kesepakatan kelas yang aman & inklusif.\nDigital: Proyektor/tablet/LMS & panduan etika digital.`,
+        tpack: `TK: Pengoperasian media/portal & dokumen digital.\nPK: Scaffolding & pembelajaran mendalam.\nCK: Penguasaan substansi ${mapel}.\nIntegrasi TPACK: Media digital memvisualisasikan konsep & mempercepat umpan balik.\nAlternatif non-digital: Buku cetak, papan tulis, & kartu/LKPD luring.\nEtika digital: Validasi sumber, privasi, & sitasi yang bertanggung jawab.`,
+        kegiatan: `9. Kegiatan Awal (10 mnt)\n   - Guru: Salam, doa, apersepsi, tujuan & kriteria keberhasilan, asesmen awal.\n   - Murid: Merespons pemantik & mengidentifikasi target belajar.\n   - Prinsip & TPACK: Berkesadaran; bukti diagnostik awal.\n\n10. Kegiatan Inti – Memahami (20 mnt)\n   - Guru: Stimulus, pemandu eksplorasi, pelurusan miskonsepsi.\n   - Murid: Mengamati, menyusun peta konsep/catatan.\n   - Prinsip & DPL/TPACK: Bermakna; asesmen formatif proses.\n\n11. Kegiatan Inti – Mengaplikasi (25 mnt)\n   - Guru: Tugas/kasus autentik, pemantauan, umpan balik.\n   - Murid: Menerapkan konsep & menyusun produk/unjuk kerja.\n   - Prinsip & TPACK: Menggembirakan; rubrik proses.\n\n12. Kegiatan Inti – Merefleksi (10 mnt)\n   - Guru: Memandu evaluasi terhadap kriteria keberhasilan.\n   - Murid: Jurnal refleksi & rencana perbaikan.\n   - Bukti metakognisi: Penjelasan strategi belajar.\n\n13. Kegiatan Penutup (5 mnt)\n   - Guru & Murid: Simpulan, exit ticket, pengayaan/remedial, & doa.`,
+        asesmenAwal: `Tujuan: Cek kesiapan & miskonsepsi. Teknik: Tanya jawab/kuis singkat. Instrumen: Pertanyaan pemantik. Indikator: Prasyarat ${mapel}. Tindak lanjut: Penyesuaian pendampingan.`,
+        asesmenProses: `Tujuan: Pantau kemajuan & beri umpan balik. Teknik: Observasi & diskusi. Instrumen: Ceklis/rubrik proses. Tindak lanjut: Penguatan atau koreksi langsung.`,
+        asesmenAkhir: `Tujuan: Menilai ketercapaian TP. Bentuk: Tes/unjuk kerja/LKPD. Indikator: Sesuai TP. Kriteria: Minimal Cakap. Pengolahan: Rekap skor & interpretasi.`,
+        asesmenSelf: `Bentuk: Lembar refleksi diri & revisi singkat berdasarkan kriteria yang diketahui sejak awal.`,
+        remedial: `Belum mencapai tujuan: Bimbingan ulang & latihan terarah.\nMencapai tujuan: Penguatan konsep.\nMelampaui tujuan: Pengayaan & tugas transfer.\nPemantauan: Evaluasi ulang terjadwal.`,
+        koherensi: `Sesuai — CP, TP, kegiatan pengalaman belajar, asesmen, dan tindak lanjut saling tertelusuri.`,
+        inovasi: `Integrasi konteks nyata, kolaborasi kelompok, dan pemanfaatan media digital fungsional sesuai kebutuhan kelas.`,
+        refleksi: `Tantangan: Variasi pemahaman awal.\nAntisipasi: Diferensiasi & contoh bertahap.\nIndikator keberhasilan: Ketercapaian TP & keaktifan murid.\nPerbaikan berikutnya: Penyesuaian media & soal latihan.`,
         lampiran: lampiranDefault,
-        lkpd: babObj.lkpd || `Aktivitas 1 (Kelompok): Diskusikan/praktikkan ${babObj.judul}.\nAktivitas 2 (Mandiri): Jawab 5 soal latihan singkat & isi kolom refleksi diri.`
+        lkpd: babObj.lkpd || `Aktivitas 1 (Kelompok): Diskusikan/praktikkan ${babObj.judul}.\nAktivitas 2 (Mandiri): Jawab soal latihan & tulis refleksi singkat.`
       };
     }
 
@@ -851,6 +867,8 @@
       const sem = document.getElementById("pdfSem").value;
       const kls = document.getElementById("pdfKelas").value.trim();
       const mapel = document.getElementById("pdfMapel").value.trim();
+      const moda = document.getElementById("pdfModa").value.trim();
+      const tglPel = document.getElementById("pdfTanggalPelaksanaan").value.trim();
       const tutor = document.getElementById("pdfTutor").value.trim() || (activeTutor ? activeTutor.nama : "Guru / Tutor");
       const kop = buildKopHtml();
 
@@ -858,6 +876,7 @@
       const tdVal = `width="72%" bgcolor="#ffffff" valign="top" style="width:72%; background-color:#ffffff; border:1px solid #64748b; padding:5px 7px;"`;
       const thRub = `bgcolor="#0d7a5f" align="left" valign="middle" style="background-color:#0d7a5f; color:#ffffff; font-weight:bold; border:1px solid #64748b; padding:6px 8px;"`;
       const tdRub = `bgcolor="#ffffff" valign="top" style="background-color:#ffffff; border:1px solid #64748b; padding:5px 7px;"`;
+      const secHdr = `bgcolor="#0a5c48" style="background-color:#0a5c48; color:#ffffff; font-weight:bold; padding:5px 8px; border:1px solid #0a5c48;"`;
 
       document.getElementById("previewRppPdf").innerHTML = modulRpmList.map((m, idx) => {
         const isFirst = idx === 0;
@@ -868,49 +887,91 @@
         return `${pageBreakBefore}
         <div class="rpm-bab-page">
           ${kop}
-          <p align="center" style="text-align:center; margin:4px 0 2px; font-weight:bold; font-size:13pt; color:#0a5c48;">RENCANA PEMBELAJARAN MENDALAM (RPM)</p>
-          <p align="center" style="text-align:center; margin:0 0 10px; font-size:10pt; font-weight:bold; color:#1f2937;">${esc(mapel.toUpperCase())} &bull; ${esc(kls)} &bull; TA ${esc(ta)} (${esc(sem)})</p>
+          <p align="center" style="text-align:center; margin:4px 0 2px; font-weight:bold; font-size:12.5pt; color:#0a5c48;">MODUL AJAR / RENCANA PEMBELAJARAN MENDALAM (RPM)</p>
+          <p align="center" style="text-align:center; margin:0 0 8px; font-size:9.5pt; color:#334155;">Berbasis Pembelajaran Mendalam dan TPACK</p>
 
-          <p style="margin:8px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">1. INFORMASI UMUM</p>
-          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
-            <tr><td ${tdLbl}>Nama Modul</td><td ${tdVal}><b>${esc(m.judulModul)}</b></td></tr>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
             <tr><td ${tdLbl}>Satuan Pendidikan</td><td ${tdVal}>${esc(kopConfig.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
-            <tr><td ${tdLbl}>Nama Guru / Tutor</td><td ${tdVal}>${esc(tutor)}</td></tr>
+            <tr><td ${tdLbl}>Nama Guru</td><td ${tdVal}>${esc(tutor)}</td></tr>
+            <tr><td ${tdLbl}>Mata Pelajaran</td><td ${tdVal}>${esc(mapel)}</td></tr>
+            <tr><td ${tdLbl}>Fase / Kelas</td><td ${tdVal}>${esc(kls)}</td></tr>
+            <tr><td ${tdLbl}>Semester / Tahun Pelajaran</td><td ${tdVal}>${esc(sem)} / ${esc(ta)}</td></tr>
+            <tr><td ${tdLbl}>Materi / Topik</td><td ${tdVal}><b>${esc(m.judulModul)}</b></td></tr>
             <tr><td ${tdLbl}>Alokasi Waktu</td><td ${tdVal}>${esc(m.alokasi)}</td></tr>
-            <tr><td ${tdLbl}>Kompetensi Awal</td><td ${tdVal}>${escBr(m.kompAwal)}</td></tr>
-            <tr><td ${tdLbl}>Sarana &amp; Prasarana</td><td ${tdVal}>${escBr(m.sarana)}</td></tr>
-            <tr><td ${tdLbl}>Model &amp; Pendekatan</td><td ${tdVal}>${esc(m.model)}</td></tr>
+            <tr><td ${tdLbl}>Moda Pembelajaran</td><td ${tdVal}>${esc(moda)}</td></tr>
+            <tr><td ${tdLbl}>Tanggal Pelaksanaan</td><td ${tdVal}>${esc(tglPel)}</td></tr>
           </table>
 
-          <p style="margin:10px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">2. KOMPONEN INTI</p>
-          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
-            <tr><td ${tdLbl}>Capaian Pembelajaran</td><td ${tdVal}>${escBr(m.cp)}</td></tr>
-            <tr><td ${tdLbl}>Tujuan Pembelajaran</td><td ${tdVal}>${escBr(m.tp)}</td></tr>
-            <tr><td ${tdLbl}>Pemahaman Bermakna</td><td ${tdVal}>${escBr(m.bermakna)}</td></tr>
-            <tr><td ${tdLbl}>Pertanyaan Pemantik</td><td ${tdVal}>${escBr(m.pemantik)}</td></tr>
-            <tr><td ${tdLbl}>Kegiatan Pembelajaran</td><td ${tdVal}>${escBr(m.kegiatan)}</td></tr>
-            <tr><td ${tdLbl}>Pengayaan &amp; Remedial</td><td ${tdVal}>${escBr(m.remedial)}</td></tr>
-            <tr><td ${tdLbl}>Refleksi Guru &amp; Murid</td><td ${tdVal}>${escBr(m.refleksi)}</td></tr>
+          <table width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-top:8px;">
+            <tr><td ${secHdr}><font color="#ffffff"><b>A. IDENTIFIKASI PEMBELAJARAN</b></font></td></tr>
+          </table>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr><td ${tdLbl}>1. Kesiapan &amp; Karakteristik Peserta Didik</td><td ${tdVal}>${escBr(m.kesiapan)}</td></tr>
+            <tr><td ${tdLbl}>2. Analisis Materi Pelajaran</td><td ${tdVal}>${escBr(m.analisisMateri)}</td></tr>
+            <tr><td ${tdLbl}>3. Dimensi Profil Lulusan (DPL)</td><td ${tdVal}>${escBr(m.dpl)}</td></tr>
           </table>
 
-          <p style="margin:10px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">3. LAMPIRAN RUBRIK, MATERI &amp; LKPD</p>
-          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+          <table width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-top:8px;">
+            <tr><td ${secHdr}><font color="#ffffff"><b>B. DESAIN PEMBELAJARAN</b></font></td></tr>
+          </table>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr><td ${tdLbl}>4. Capaian Pembelajaran (CP)</td><td ${tdVal}><b>Sumber resmi:</b> ${esc(m.cpSumber)}<br><b>Fase:</b> ${esc(m.cpFase)} | <b>Elemen:</b> ${esc(m.cpElemen)}<br><b>Rumusan:</b> ${esc(m.cpRumusan)}<br><b>Fokus unit:</b> ${esc(m.cpFokus)}</td></tr>
+            <tr><td ${tdLbl}>5. Keterkaitan Lintas Disiplin Ilmu</td><td ${tdVal}>${escBr(m.lintasDisiplin)}</td></tr>
+            <tr><td ${tdLbl}>6. Tujuan Pembelajaran (TP)</td><td ${tdVal}>${escBr(m.tp)}<br><b>Pemahaman bermakna:</b> ${escBr(m.bermakna)}</td></tr>
+            <tr><td ${tdLbl}>7. Topik &amp; Pertanyaan Pemantik</td><td ${tdVal}>${escBr(m.pemantik)}</td></tr>
+            <tr><td ${tdLbl}>8.1 Praktik Pedagogis</td><td ${tdVal}>${esc(m.model)}</td></tr>
+            <tr><td ${tdLbl}>8.2 Kemitraan Pembelajaran</td><td ${tdVal}>${escBr(m.kemitraan)}</td></tr>
+            <tr><td ${tdLbl}>8.3 Lingkungan Pembelajaran</td><td ${tdVal}>${escBr(m.lingkungan)}</td></tr>
+            <tr><td ${tdLbl}>8.4 Pemanfaatan Digital &amp; TPACK</td><td ${tdVal}>${escBr(m.tpack)}</td></tr>
+          </table>
+
+          <table width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-top:8px;">
+            <tr><td ${secHdr}><font color="#ffffff"><b>C. PENGALAMAN BELAJAR</b></font></td></tr>
+          </table>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr><td ${tdLbl}>9–13. Kegiatan Awal, Inti (Memahami, Mengaplikasi, Merefleksi) &amp; Penutup</td><td ${tdVal}>${escBr(m.kegiatan)}</td></tr>
+          </table>
+
+          <table width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-top:8px;">
+            <tr><td ${secHdr}><font color="#ffffff"><b>D. ASESMEN PEMBELAJARAN</b></font></td></tr>
+          </table>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr><td ${tdLbl}>14. Asesmen Awal</td><td ${tdVal}>${esc(m.asesmenAwal)}</td></tr>
+            <tr><td ${tdLbl}>15. Asesmen Proses / Formatif</td><td ${tdVal}>${esc(m.asesmenProses)}</td></tr>
+            <tr><td ${tdLbl}>16. Asesmen Akhir</td><td ${tdVal}>${esc(m.asesmenAkhir)}</td></tr>
+            <tr><td ${tdLbl}>17. Assessment as Learning</td><td ${tdVal}>${esc(m.asesmenSelf)}</td></tr>
+            <tr><td ${tdLbl}>19. Tindak Lanjut Asesmen</td><td ${tdVal}>${escBr(m.remedial)}</td></tr>
+          </table>
+
+          <p style="margin:6px 0 3px; font-weight:bold; font-size:9.5pt; color:#0a5c48;">18. Rubrik Penilaian (Baru Memulai – Mahir)</p>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
             <tr>
-              <th width="25%" ${thRub}><font color="#ffffff"><b>Aspek</b></font></th>
-              <th width="25%" ${thRub}><font color="#ffffff"><b>Baik (3)</b></font></th>
-              <th width="25%" ${thRub}><font color="#ffffff"><b>Cukup (2)</b></font></th>
-              <th width="25%" ${thRub}><font color="#ffffff"><b>Perlu Bimbingan (1)</b></font></th>
+              <th width="20%" ${thRub}><font color="#ffffff"><b>Aspek</b></font></th>
+              <th width="20%" ${thRub}><font color="#ffffff"><b>Baru Memulai</b></font></th>
+              <th width="20%" ${thRub}><font color="#ffffff"><b>Berkembang</b></font></th>
+              <th width="20%" ${thRub}><font color="#ffffff"><b>Cakap</b></font></th>
+              <th width="20%" ${thRub}><font color="#ffffff"><b>Mahir</b></font></th>
             </tr>
-            <tr><td ${tdRub}><b>Sikap &amp; Adab</b></td><td ${tdRub}>Aktif &amp; santun</td><td ${tdRub}>Cukup santun</td><td ${tdRub}>Perlu bimbingan</td></tr>
-            <tr><td ${tdRub}><b>Pengetahuan / LKPD</b></td><td ${tdRub}>Tepat (80–100)</td><td ${tdRub}>Cukup (60–79)</td><td ${tdRub}>Belum tuntas</td></tr>
-            <tr><td ${tdRub}><b>Keterampilan</b></td><td ${tdRub}>Jelas &amp; mandiri</td><td ${tdRub}>Perlu arahan</td><td ${tdRub}>Bimbingan penuh</td></tr>
+            <tr><td ${tdRub}><b>Sikap &amp; Adab</b></td><td ${tdRub}>Bantuan intensif</td><td ${tdRub}>Belum konsisten</td><td ${tdRub}>Memadai</td><td ${tdRub}>Konsisten &amp; teladan</td></tr>
+            <tr><td ${tdRub}><b>Pemahaman / LKPD</b></td><td ${tdRub}>Perlu arahan</td><td ${tdRub}>Sebagian tepat</td><td ${tdRub}>Tepat &amp; runtut</td><td ${tdRub}>Mendalam &amp; transfer</td></tr>
+            <tr><td ${tdRub}><b>Keterampilan</b></td><td ${tdRub}>Belum terarah</td><td ${tdRub}>Mulai terstruktur</td><td ${tdRub}>Mandiri</td><td ${tdRub}>Inovatif &amp; tuntas</td></tr>
           </table>
 
-          <p style="margin:6px 0 10px; font-size:9.5pt; color:#1f2937; line-height:1.5;">${escBr(m.lampiran)}</p>
+          <table width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9.5pt; margin-top:8px;">
+            <tr><td ${secHdr}><font color="#ffffff"><b>E. KUALITAS KESELURUHAN PERENCANAAN</b></font></td></tr>
+          </table>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="5" style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <tr><td ${tdLbl}>20. Koherensi &amp; Konsistensi</td><td ${tdVal}>${esc(m.koherensi)}</td></tr>
+            <tr><td ${tdLbl}>21. Inovasi &amp; Abad ke-21</td><td ${tdVal}>${esc(m.inovasi)}</td></tr>
+            <tr><td ${tdLbl}>22. Refleksi Guru &amp; Perbaikan</td><td ${tdVal}>${escBr(m.refleksi)}</td></tr>
+          </table>
+
+          <p style="margin:8px 0 4px; font-weight:bold; font-size:9.5pt; color:#0a5c48;">LAMPIRAN (CP, ATP, Materi/Mufradat, Refleksi, Pengayaan/Remedial &amp; LKPD)</p>
+          <p style="margin:4px 0 8px; font-size:9pt; color:#1f2937; line-height:1.45;">${escBr(m.lampiran)}</p>
 
           <table width="100%" border="1" cellspacing="0" cellpadding="10" style="width:100%; border-collapse:collapse; border:1.5pt solid #0a5c48; margin-top:6px;">
             <tr>
-              <td bgcolor="#ffffff" style="background-color:#ffffff; border:1.5pt solid #0a5c48; padding:10px; font-size:9.5pt; line-height:1.5;">
+              <td bgcolor="#ffffff" style="background-color:#ffffff; border:1.5pt solid #0a5c48; padding:10px; font-size:9pt; line-height:1.5;">
                 <b>LEMBAR KERJA PESERTA DIDIK (LKPD) — ${esc(m.babTopik)}</b><br>
                 Nama: ...................................... &nbsp;|&nbsp; Kelas: ${esc(kls)} &nbsp;|&nbsp; Tanggal: ......................<br><br>
                 ${escBr(m.lkpd)}<br><br>
@@ -922,7 +983,7 @@
             </tr>
           </table>
 
-          ${buildTtdHtml("Guru / Tutor", tutor, "...................... 2026")}
+          ${buildTtdHtml("Guru Mata Pelajaran / Tutor", tutor, "...................... 2026")}
           ${pemisahLayar}
         </div>`;
       }).join("");
@@ -941,8 +1002,9 @@
       if (!m) return;
       document.getElementById("edJudulModul").value = m.judulModul;
       document.getElementById("edModel").value = m.model;
-      document.getElementById("edKompAwal").value = m.kompAwal;
-      document.getElementById("edSarana").value = m.sarana;
+      document.getElementById("edKompAwal").value = m.kesiapan;
+      document.getElementById("edSarana").value = m.tpack;
+      document.getElementById("edDpl").value = m.dpl;
       document.getElementById("edTp").value = m.tp;
       document.getElementById("edBermakna").value = m.bermakna;
       document.getElementById("edPemantik").value = m.pemantik;
@@ -957,9 +1019,11 @@
       const m = modulRpmList[i];
       if (!m) return;
       m.judulModul = document.getElementById("edJudulModul").value;
+      m.babTopik = m.judulModul;
       m.model = document.getElementById("edModel").value;
-      m.kompAwal = document.getElementById("edKompAwal").value;
-      m.sarana = document.getElementById("edSarana").value;
+      m.kesiapan = document.getElementById("edKompAwal").value;
+      m.tpack = document.getElementById("edSarana").value;
+      m.dpl = document.getElementById("edDpl").value;
       m.tp = document.getElementById("edTp").value;
       m.bermakna = document.getElementById("edBermakna").value;
       m.pemantik = document.getElementById("edPemantik").value;
@@ -1134,9 +1198,9 @@
 <meta charset="utf-8" />
 <style>
   @page { size: A4 portrait; margin: ${margin}; }
-  body { font-family: Calibri, "Traditional Arabic", Arial, sans-serif; font-size: 9.5pt; color: #1f2937; margin: 0; line-height: 1.45; }
+  body { font-family: Calibri, "Traditional Arabic", Arial, sans-serif; font-size: 9pt; color: #1f2937; margin: 0; line-height: 1.4; }
   table { border-collapse: collapse; }
-  table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 10px; font-size: 9.5pt; }
+  table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 8px; font-size: 9pt; }
   table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; }
 </style>
 </head>
