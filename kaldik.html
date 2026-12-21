@@ -149,6 +149,20 @@
       transform: translate(-88%, -52%); pointer-events: none; object-fit: contain;
     }
 
+    /* MODE LIHAT SAJA (TUTOR BIASA & WALISANTRI) */
+    body.read-only-mode .admin-only { display: none !important; }
+    body.read-only-mode .day-cell { cursor: default !important; }
+    body.read-only-mode .day-cell:hover { outline: none !important; }
+    body.read-only-mode .col-rab { display: none !important; }
+    body.read-only-mode .rab-summary { display: none !important; }
+    @media print {
+      body.read-only-mode * { display: none !important; }
+      body.read-only-mode::after {
+        content: "Dokumen Kalender Akademik ini hanya untuk dilihat (Mode Lihat Saja).";
+        display: block; font-size: 16pt; font-weight: bold; text-align: center; margin-top: 40px;
+      }
+    }
+
     @media print {
       @page { size: A4 landscape; margin: 0.7cm; }
       body { background: #fff; }
@@ -169,11 +183,11 @@
       <small style="color:#a7f3d0;">Tahap 1 Sistem Akademik PKBM Pelita Aushaf Indonesia • Terintegrasi DB_AKADEMIK_AUSHAF</small>
     </div>
     <div class="topbar-actions">
-      <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
-      <button type="button" onclick="bukaModalPejabat()" class="btn btn-purple">🖋️ Menu Pejabat, TTD &amp; Stempel</button>
-      <button type="button" onclick="simpanKaldikKeDatabase()" id="btnSimpanDb" class="btn btn-green">💾 Simpan ke Database</button>
-      <button type="button" onclick="downloadKaldikDoc()" class="btn btn-blue">📄 Unduh Kaldik (.doc)</button>
-      <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
+      <a href="portal-tutor.html" id="btnBackPortal" class="btn btn-white">← Portal Tutor</a>
+      <button type="button" onclick="bukaModalPejabat()" class="btn btn-purple admin-only">🖋️ Menu Pejabat, TTD &amp; Stempel</button>
+      <button type="button" onclick="simpanKaldikKeDatabase()" id="btnSimpanDb" class="btn btn-green admin-only">💾 Simpan ke Database</button>
+      <button type="button" onclick="downloadKaldikDoc()" class="btn btn-blue admin-only">📄 Unduh Kaldik (.doc)</button>
+      <button type="button" onclick="window.print()" class="btn btn-dark admin-only">🖨️ Print A4</button>
     </div>
   </div>
 
@@ -198,20 +212,20 @@
             <option value="KESETARAAN">Kesetaraan (Paket A/B/C &amp; HS)</option>
           </select>
         </div>
-        <div>
+        <div class="admin-only">
           <label>Status TTD &amp; Stempel Digital</label>
           <select id="selTampilTtdStempel" onchange="onToggleTampilTtdQuick(this.value)">
             <option value="YA">✅ Tampilkan TTD &amp; Stempel Digital</option>
             <option value="TIDAK">📝 Kosongkan (TTD &amp; Stempel Basah Manual)</option>
           </select>
         </div>
-        <div>
+        <div class="admin-only">
           <button type="button" onclick="resetOtomatisHariMinggu()" class="btn btn-amber" style="width:100%; justify-content:center;">🔄 Tandai Hari Minggu Otomatis</button>
         </div>
       </div>
 
       <!-- PALET KUAS WARNA KEGIATAN -->
-      <div style="margin-top:12px;">
+      <div class="admin-only" style="margin-top:12px;">
         <label>🖌️ Pilih Kuas Kegiatan (Klik pada sel tanggal di tabel bawah untuk menandai / klik lagi untuk menghapus):</label>
         <div class="palette-bar" id="paletteBar"></div>
       </div>
@@ -235,6 +249,10 @@
         <div class="num" id="statMingguSem2">0 Minggu</div>
         <div class="lbl">Estimasi Minggu Efektif Sem 2</div>
       </div>
+    </div>
+
+    <div id="readOnlyBanner" style="display:none; background:#eff6ff; border:1.5px solid #bfdbfe; color:#1e40af; border-radius:14px; padding:10px 16px; margin-bottom:14px; font-size:13px; font-weight:700;">
+      👁️ Mode Lihat Saja — Anda dapat melihat Kalender Akademik PKBM Pelita Aushaf Indonesia. Fitur ubah, simpan, cetak, dan unduh dikhususkan bagi Yayasan, Kepala PKBM, Kaur, dan Bagian Akademik.
     </div>
 
     <!-- AREA UTAMA KALDIK (TAMPILAN CETAK & EXPORT .DOC) -->
@@ -278,7 +296,7 @@
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
             <b style="font-size:12.5px; color:#0a5c48;">Daftar Kegiatan &amp; Estimasi RAB:</b>
-            <button type="button" onclick="tambahBarisKegiatan()" class="btn btn-green no-print" style="padding:5px 10px; font-size:11.5px;">+ Tambah Kegiatan</button>
+            <button type="button" onclick="tambahBarisKegiatan()" class="btn btn-green no-print admin-only" style="padding:5px 10px; font-size:11.5px;">+ Tambah Kegiatan</button>
           </div>
           <div style="overflow-x:auto;">
             <table class="mini-table" id="tblKegiatanRab">
@@ -289,9 +307,9 @@
                   <th style="width:62px;">Minggu Ke</th>
                   <th style="width:72px;">Bulan</th>
                   <th style="width:45px;">Sem</th>
-                  <th style="width:95px;">RAB (Rp)</th>
+                  <th class="col-rab" style="width:95px;">RAB (Rp)</th>
                   <th>Ket. Teknis</th>
-                  <th class="no-print" style="width:40px;">Aksi</th>
+                  <th class="no-print admin-only" style="width:40px;">Aksi</th>
                 </tr>
               </thead>
               <tbody id="tbodyKegiatanRab"></tbody>
@@ -427,6 +445,62 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
 
+    // ================= HAK AKSES KALDIK (ADMIN EDIT vs TUTOR BIASA & WALISANTRI LIHAT SAJA) =================
+    let isAdminKaldik = false;
+    let modePenggunaKaldik = "GUEST"; // "ADMIN" | "TUTOR_VIEW" | "SANTRI_VIEW"
+
+    (function cekAksesKaldik() {
+      const rawTutor = localStorage.getItem("tutorAuth") || sessionStorage.getItem("tutorAuth");
+      const rawSiswa = localStorage.getItem("siswaAuth") || sessionStorage.getItem("siswaAuth") || localStorage.getItem("santriAuth") || sessionStorage.getItem("santriAuth");
+
+      if (rawTutor) {
+        try {
+          const u = JSON.parse(rawTutor);
+          const role = String(u.role || "").toLowerCase();
+          const kode = String(u.kodeJabatan || u.kode_jabatan || "").toUpperCase();
+          const nama = String(u.nama || u.username || "").toLowerCase();
+          const kodeIzinkan = ["JBT-001", "JBT-002", "JBT-003", "JBT-008", "JBT-010", "JBT-011", "JBT-013", "JBT-014"];
+          const punyaKode = kode.split(",").map(k => k.trim()).some(k => kodeIzinkan.includes(k));
+          const punyaRole = (
+            role === "yayasan" || role.includes("super admin") || nama.includes("jos") ||
+            role.includes("kepala pkbm") || role.includes("kaur") || role.includes("wakil kepala") ||
+            role.includes("kurikulum") || role.includes("akademik")
+          );
+          if (punyaKode || punyaRole) {
+            isAdminKaldik = true;
+            modePenggunaKaldik = "ADMIN";
+          } else {
+            isAdminKaldik = false;
+            modePenggunaKaldik = "TUTOR_VIEW";
+          }
+        } catch (e) {}
+      } else if (rawSiswa) {
+        isAdminKaldik = false;
+        modePenggunaKaldik = "SANTRI_VIEW";
+      } else {
+        alert("Silakan login melalui Portal Tutor atau Portal Siswa terlebih dahulu.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      if (!isAdminKaldik) {
+        document.body.classList.add("read-only-mode");
+        const banner = document.getElementById("readOnlyBanner");
+        if (banner) banner.style.display = "block";
+        const btnBack = document.getElementById("btnBackPortal");
+        if (btnBack && modePenggunaKaldik === "SANTRI_VIEW") {
+          btnBack.href = "portal-siswa.html";
+          btnBack.textContent = "← Portal Siswa";
+        }
+        window.addEventListener("keydown", function(e) {
+          if ((e.ctrlKey || e.metaKey) && String(e.key || "").toLowerCase() === "p") {
+            e.preventDefault();
+            alert("Fitur cetak/unduh Kaldik dikhususkan untuk pengelola akademik.");
+          }
+        });
+      }
+    })();
+
     const KODE_KALDIK = [
       { kode: "MPLS", label: "Masa Pengenalan Lingkungan Sekolah", bg: "#84cc16", fg: "#000000", isEfektif: true },
       { kode: "LHB",  label: "Libur Hari Besar / Nasional",         bg: "#ef4444", fg: "#ffffff", isEfektif: false },
@@ -476,7 +550,6 @@
       kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
       kop_baris3: "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur",
       kota_tanggal_cetak: "Sidoarjo",
-      // Pengaturan Pejabat, TTD & Stempel Global
       jabatan_kepala_pkbm: "Kepala PKBM Pelita Aushaf Indonesia",
       kepala_pkbm: "",
       ttd_kepala_url: "",
@@ -553,6 +626,7 @@
     }
 
     function toggleCell(mIdx, day) {
+      if (!isAdminKaldik) return;
       const key = `${mIdx}-${day}`;
       if (activeBrush === "HPS" || gridData[key] === activeBrush) delete gridData[key];
       else gridData[key] = activeBrush;
@@ -639,23 +713,38 @@
         tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#64748b;">Belum ada daftar kegiatan. Klik "+ Tambah Kegiatan".</td></tr>';
         hitungRingkasanRab(); return;
       }
-      tbody.innerHTML = kegiatanList.map((k, idx) => `
-        <tr>
-          <td><input type="text" value="${escapeHtml(k.nama)}" oninput="updateKegiatanField(${idx},'nama',this.value)" placeholder="Cth: MPLS / Mabit" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td><input type="text" value="${escapeHtml(k.tanggal)}" oninput="updateKegiatanField(${idx},'tanggal',this.value)" placeholder="14-16" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td><input type="text" value="${escapeHtml(k.mingguKe)}" oninput="updateKegiatanField(${idx},'mingguKe',this.value)" placeholder="2" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td><input type="text" value="${escapeHtml(k.bulan)}" oninput="updateKegiatanField(${idx},'bulan',this.value)" placeholder="Juli" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td>
-            <select onchange="updateKegiatanField(${idx},'sem',this.value)" style="padding:4px; font-size:11.5px;">
-              <option value="1" ${String(k.sem)==='1'?'selected':''}>1</option>
-              <option value="2" ${String(k.sem)==='2'?'selected':''}>2</option>
-            </select>
-          </td>
-          <td><input type="number" value="${Number(k.rab||0)}" oninput="updateKegiatanField(${idx},'rab',this.value)" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td><input type="text" value="${escapeHtml(k.ket)}" oninput="updateKegiatanField(${idx},'ket',this.value)" placeholder="Lokasi / catatan" style="padding:4px 6px; font-size:11.5px;"></td>
-          <td class="no-print" style="text-align:center;"><button type="button" class="btn-red" onclick="hapusBarisKegiatan(${idx})">✕</button></td>
-        </tr>
-      `).join("");
+      if (!isAdminKaldik) {
+        tbody.innerHTML = kegiatanList.map(k => `
+          <tr>
+            <td><b>${escapeHtml(k.nama)}</b></td>
+            <td style="text-align:center;">${escapeHtml(k.tanggal)}</td>
+            <td style="text-align:center;">${escapeHtml(k.mingguKe)}</td>
+            <td>${escapeHtml(k.bulan)}</td>
+            <td style="text-align:center;">${escapeHtml(k.sem)}</td>
+            <td class="col-rab"></td>
+            <td>${escapeHtml(k.ket)}</td>
+            <td class="no-print admin-only"></td>
+          </tr>
+        `).join("");
+      } else {
+        tbody.innerHTML = kegiatanList.map((k, idx) => `
+          <tr>
+            <td><input type="text" value="${escapeHtml(k.nama)}" oninput="updateKegiatanField(${idx},'nama',this.value)" placeholder="Cth: MPLS / Mabit" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td><input type="text" value="${escapeHtml(k.tanggal)}" oninput="updateKegiatanField(${idx},'tanggal',this.value)" placeholder="14-16" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td><input type="text" value="${escapeHtml(k.mingguKe)}" oninput="updateKegiatanField(${idx},'mingguKe',this.value)" placeholder="2" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td><input type="text" value="${escapeHtml(k.bulan)}" oninput="updateKegiatanField(${idx},'bulan',this.value)" placeholder="Juli" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td>
+              <select onchange="updateKegiatanField(${idx},'sem',this.value)" style="padding:4px; font-size:11.5px;">
+                <option value="1" ${String(k.sem)==='1'?'selected':''}>1</option>
+                <option value="2" ${String(k.sem)==='2'?'selected':''}>2</option>
+              </select>
+            </td>
+            <td class="col-rab"><input type="number" value="${Number(k.rab||0)}" oninput="updateKegiatanField(${idx},'rab',this.value)" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td><input type="text" value="${escapeHtml(k.ket)}" oninput="updateKegiatanField(${idx},'ket',this.value)" placeholder="Lokasi / catatan" style="padding:4px 6px; font-size:11.5px;"></td>
+            <td class="no-print admin-only" style="text-align:center;"><button type="button" class="btn-red" onclick="hapusBarisKegiatan(${idx})">✕</button></td>
+          </tr>
+        `).join("");
+      }
       hitungRingkasanRab();
     }
 
@@ -876,7 +965,6 @@
       }
     }
 
-    // Gabungkan Stempel + TTD Kepala jadi 1 PNG utuh agar presisi & tidak bergeser di LibreOffice Writer / Word
     function loadImgPromise(src) {
       return new Promise(resolve => {
         if (!src) return resolve(null);
@@ -896,7 +984,6 @@
 
       const [imgTtd, imgStp] = await Promise.all([loadImgPromise(srcTtd), loadImgPromise(srcStp)]);
       if (!imgTtd && !imgStp) {
-        // Fallback jika CORS menghalangi canvas dari URL Drive
         return srcTtd ? `<img src="${srcTtd}" width="${kopConfig.ttd_kepala_width || 110}" />` : `<img src="${srcStp}" width="${kopConfig.stempel_width || 90}" />`;
       }
 
@@ -1004,6 +1091,7 @@
     }
 
     async function simpanKaldikKeDatabase() {
+      if (!isAdminKaldik) { alert("Mode Lihat Saja: Anda tidak memiliki akses menyimpan Kaldik."); return; }
       const btn = document.getElementById("btnSimpanDb");
       btn.disabled = true; btn.textContent = "⏳ Menyimpan...";
       const ta = document.getElementById("selTahunAjaran").value;
@@ -1037,6 +1125,7 @@
     }
 
     async function downloadKaldikDoc() {
+      if (!isAdminKaldik) { alert("Mode Lihat Saja: Fitur unduh .doc dikhususkan untuk pengelola akademik."); return; }
       const ta = document.getElementById("selTahunAjaran").value;
       const unitTxt = document.getElementById("selUnitKaldik").options[document.getElementById("selUnitKaldik").selectedIndex].text;
       const kep = kopConfig.kepala_pkbm || "........................................";
