@@ -60,20 +60,10 @@
     .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
 
     /* PEMISAH HALAMAN ANTAR BAB (DI LAYAR & SAAT PRINT) */
-    .rpm-bab-page {
-      padding-bottom: 24px;
-      margin-bottom: 28px;
-      page-break-after: always;
-      break-after: page;
-    }
-    .rpm-bab-page:last-child {
-      padding-bottom: 0;
-      margin-bottom: 0;
-      page-break-after: auto;
-      break-after: auto;
-    }
+    .rpm-bab-page { padding-bottom: 18px; margin-bottom: 18px; }
+    .rpm-bab-page:last-child { padding-bottom: 0; margin-bottom: 0; }
     .pemisah-halaman-screen {
-      margin: 26px 0 6px;
+      margin: 24px 0 8px;
       border-top: 2.5px dashed #94a3b8;
       text-align: center;
       position: relative;
@@ -96,8 +86,7 @@
       .no-print, .pemisah-halaman-screen { display: none !important; }
       .wrap { max-width: 100%; margin: 0; padding: 0; }
       .panel, .preview-doc { border: 0; box-shadow: none; padding: 0; margin: 0; }
-      .rpm-bab-page { padding-bottom: 0; margin-bottom: 0; page-break-after: always; break-after: page; }
-      .rpm-bab-page:last-child { page-break-after: auto; break-after: auto; }
+      .rpm-bab-page { padding-bottom: 0; margin-bottom: 0; }
     }
   </style>
 </head>
@@ -106,7 +95,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">PDF Buku (Anti-Blokir Worker) • Mengaji • Tahfidz • Edit &amp; Simpan Draft • Siap .doc &amp; Print A4</small>
+      <small style="color:#a7f3d0;">PDF Buku • Mengaji • Tahfidz • Siap Rapi di LibreOffice Writer (.doc) &amp; Print A4</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -200,7 +189,7 @@
             <button type="button" onclick="generateRpmKomplit()" class="btn btn-green">⚡ Generate RPM &amp; LKPD Komplit</button>
             <button type="button" onclick="bukaModalEditRpm()" class="btn btn-amber">✏️ Modifikasi / Edit Isi RPM &amp; LKPD</button>
             <button type="button" onclick="simpanDraftRpmLengkap()" class="btn btn-dark">💾 Simpan Draft ke Database</button>
-            <button type="button" onclick="downloadDoc('previewRppPdf', 'RPM_LKPD_' + document.getElementById('pdfMapel').value)" class="btn btn-blue">📄 Unduh (.doc)</button>
+            <button type="button" id="btnUnduhRpmDoc" onclick="downloadDoc('previewRppPdf', 'RPM_LKPD_' + document.getElementById('pdfMapel').value, this)" class="btn btn-blue">📄 Unduh (.doc)</button>
             <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
           </div>
         </div>
@@ -233,7 +222,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
           <button type="button" onclick="renderRppMengaji()" class="btn btn-green">⚡ Buat Pratinjau</button>
           <button type="button" onclick="simpanRppQuranDb('MENGAJI')" class="btn btn-amber">💾 Simpan ke DB</button>
-          <button type="button" onclick="downloadDoc('previewRppMengaji', 'RPP_Mengaji')" class="btn btn-blue">📄 Unduh (.doc)</button>
+          <button type="button" onclick="downloadDoc('previewRppMengaji', 'RPP_Mengaji', this)" class="btn btn-blue">📄 Unduh (.doc)</button>
           <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
         </div>
       </div>
@@ -260,7 +249,7 @@
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
           <button type="button" onclick="renderRppTahfidz()" class="btn btn-green">⚡ Buat Pratinjau</button>
           <button type="button" onclick="simpanRppQuranDb('TAHFIDZ')" class="btn btn-amber">💾 Simpan ke DB</button>
-          <button type="button" onclick="downloadDoc('previewRppTahfidz', 'RPP_Tahfidz')" class="btn btn-blue">📄 Unduh (.doc)</button>
+          <button type="button" onclick="downloadDoc('previewRppTahfidz', 'RPP_Tahfidz', this)" class="btn btn-blue">📄 Unduh (.doc)</button>
           <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
         </div>
       </div>
@@ -353,6 +342,7 @@
     let currentRpmId = "RPM-" + Date.now().toString().slice(-6);
 
     function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function escBr(s) { return esc(s).replace(/\r?\n/g, "<br>"); }
 
     function pindahTab(t) {
       document.getElementById("tabPDF").style.display = t === "PDF" ? "block" : "none";
@@ -382,18 +372,43 @@
       } catch (e) {}
     }
 
+    // KOP SURAT RAMAH LIBREOFFICE WRITER (atribut width, border-bottom di td)
     function buildKopHtml() {
       if (kopConfig.kop_mode === "GAMBAR_UTUH" && kopConfig.kop_gambar_url) {
-        return `<div style="text-align:center; border-bottom:2pt solid #0a5c48; padding-bottom:4px; margin-bottom:10px;"><img src="${kopConfig.kop_gambar_url}" style="width:100%; max-height:28mm; object-fit:contain;" /></div>`;
+        return `<table width="100%" border="0" cellspacing="0" cellpadding="0" style="width:100%; border-collapse:collapse; margin-bottom:10px;">
+          <tr><td align="center" style="border:0; border-bottom:2.5pt solid #0a5c48; padding-bottom:6px;">
+            <img src="${kopConfig.kop_gambar_url}" width="640" style="width:100%; max-height:28mm; object-fit:contain;" />
+          </td></tr>
+        </table>`;
       }
       const w = Number(kopConfig.kop_logo_width || 64);
-      return `<table style="width:100%; border-collapse:collapse; border-bottom:2pt solid #0a5c48; margin-bottom:10px;">
+      return `<table width="100%" border="0" cellspacing="0" cellpadding="4" style="width:100%; border-collapse:collapse; margin-bottom:10px;">
         <tr>
-          <td style="width:${w+12}px; text-align:center; border:0; padding:2px;"><img src="${kopConfig.kop_logo_url || 'logo-pkbm.png'}" width="${w}" /></td>
-          <td style="text-align:center; border:0; padding:2px;">
+          <td width="${w + 16}" align="center" valign="middle" style="width:${w + 16}px; border:0; border-bottom:2.5pt solid #0a5c48; padding:4px;">
+            <img src="${kopConfig.kop_logo_url || 'logo-pkbm.png'}" width="${w}" height="${w}" style="width:${w}px; height:auto;" />
+          </td>
+          <td align="center" valign="middle" style="border:0; border-bottom:2.5pt solid #0a5c48; padding:4px; text-align:center;">
             <div style="font-size:10pt; font-weight:bold; color:#0d7a5f;">${esc(kopConfig.kop_baris1)}</div>
-            <div style="font-size:12.5pt; font-weight:900; color:#0a5c48;">${esc(kopConfig.kop_baris2)}</div>
+            <div style="font-size:13pt; font-weight:bold; color:#0a5c48;">${esc(kopConfig.kop_baris2)}</div>
             <div style="font-size:8.5pt; color:#374151;">${esc(kopConfig.kop_baris3)}</div>
+          </td>
+        </tr>
+      </table>`;
+    }
+
+    function buildTtdHtml(labelKanan, namaKanan, tglTeks) {
+      const kepala = kopConfig.kepala_pkbm || "........................................";
+      const kota = kopConfig.kota_tanggal_cetak || "Sidoarjo";
+      const tgl = tglTeks || "...................... 2026";
+      return `<table width="100%" border="0" cellspacing="0" cellpadding="6" style="width:100%; margin-top:16px; border-collapse:collapse; border:0;">
+        <tr>
+          <td width="50%" align="center" valign="top" style="width:50%; border:0; text-align:center; font-size:9.5pt;">
+            Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia<br><br><br><br>
+            <b>( ${esc(kepala)} )</b>
+          </td>
+          <td width="50%" align="center" valign="top" style="width:50%; border:0; text-align:center; font-size:9.5pt;">
+            ${esc(kota)}, ${esc(tgl)}<br>${esc(labelKanan)}<br><br><br><br>
+            <b>( ${esc(namaKanan)} )</b>
           </td>
         </tr>
       </table>`;
@@ -723,6 +738,7 @@
       renderPreviewRpmKomplit();
     }
 
+    // RENDER RPM RAMAH LIBREOFFICE WRITER (tabel width="100%", bgcolor eksplisit, kotak LKPD berupa tabel 1 sel)
     function renderPreviewRpmKomplit() {
       if (!modulRpmList.length) {
         document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku (atau klik <b>+ Tambah Bab / Subbab</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
@@ -735,62 +751,77 @@
       const tutor = document.getElementById("pdfTutor").value.trim() || (activeTutor ? activeTutor.nama : "Guru / Tutor");
       const kop = buildKopHtml();
 
+      const tdLbl = `width="28%" bgcolor="#eef8f4" valign="top" style="width:28%; background-color:#eef8f4; font-weight:bold; color:#0a5c48; border:1px solid #64748b; padding:5px 7px;"`;
+      const tdVal = `width="72%" bgcolor="#ffffff" valign="top" style="width:72%; background-color:#ffffff; border:1px solid #64748b; padding:5px 7px;"`;
+      const thRub = `bgcolor="#0d7a5f" align="left" valign="middle" style="background-color:#0d7a5f; color:#ffffff; font-weight:bold; border:1px solid #64748b; padding:6px 8px;"`;
+      const tdRub = `bgcolor="#ffffff" valign="top" style="background-color:#ffffff; border:1px solid #64748b; padding:5px 7px;"`;
+
       document.getElementById("previewRppPdf").innerHTML = modulRpmList.map((m, idx) => {
+        const isFirst = idx === 0;
         const isLast = idx === modulRpmList.length - 1;
-        const pageBreakDoc = isLast ? "" : `<br clear="all" style="page-break-before:always; mso-special-character:line-break;" />`;
+        const pageBreakBefore = isFirst ? "" : `<p style="page-break-before: always; margin:0; padding:0; font-size:1pt; line-height:1px;">&nbsp;</p>`;
         const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Bab Berikutnya Dimulai di Halaman Baru</span></div>`;
-        return `
+
+        return `${pageBreakBefore}
         <div class="rpm-bab-page">
           ${kop}
-          <div style="text-align:center; font-weight:900; font-size:13pt; color:#0a5c48;">RENCANA PEMBELAJARAN MENDALAM (RPM)</div>
-          <div style="text-align:center; font-size:10pt; font-weight:700; margin-bottom:8px;">${esc(mapel.toUpperCase())} • ${esc(kls)} • TA ${esc(ta)} (${esc(sem)})</div>
+          <p align="center" style="text-align:center; margin:4px 0 2px; font-weight:bold; font-size:13pt; color:#0a5c48;">RENCANA PEMBELAJARAN MENDALAM (RPM)</p>
+          <p align="center" style="text-align:center; margin:0 0 10px; font-size:10pt; font-weight:bold; color:#1f2937;">${esc(mapel.toUpperCase())} &bull; ${esc(kls)} &bull; TA ${esc(ta)} (${esc(sem)})</p>
 
-          <b>1. INFORMASI UMUM</b>
-          <table class="rpp-tbl">
-            <tr><td class="lbl-cell">Nama Modul</td><td>${esc(m.judulModul)}</td></tr>
-            <tr><td class="lbl-cell">Satuan Pendidikan</td><td>${esc(kopConfig.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
-            <tr><td class="lbl-cell">Nama Guru / Tutor</td><td>${esc(tutor)}</td></tr>
-            <tr><td class="lbl-cell">Alokasi Waktu</td><td>${esc(m.alokasi)}</td></tr>
-            <tr><td class="lbl-cell">Kompetensi Awal</td><td style="white-space:pre-line;">${esc(m.kompAwal)}</td></tr>
-            <tr><td class="lbl-cell">Sarana &amp; Prasarana</td><td style="white-space:pre-line;">${esc(m.sarana)}</td></tr>
-            <tr><td class="lbl-cell">Model &amp; Pendekatan</td><td>${esc(m.model)}</td></tr>
+          <p style="margin:8px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">1. INFORMASI UMUM</p>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+            <tr><td ${tdLbl}>Nama Modul</td><td ${tdVal}><b>${esc(m.judulModul)}</b></td></tr>
+            <tr><td ${tdLbl}>Satuan Pendidikan</td><td ${tdVal}>${esc(kopConfig.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
+            <tr><td ${tdLbl}>Nama Guru / Tutor</td><td ${tdVal}>${esc(tutor)}</td></tr>
+            <tr><td ${tdLbl}>Alokasi Waktu</td><td ${tdVal}>${esc(m.alokasi)}</td></tr>
+            <tr><td ${tdLbl}>Kompetensi Awal</td><td ${tdVal}>${escBr(m.kompAwal)}</td></tr>
+            <tr><td ${tdLbl}>Sarana &amp; Prasarana</td><td ${tdVal}>${escBr(m.sarana)}</td></tr>
+            <tr><td ${tdLbl}>Model &amp; Pendekatan</td><td ${tdVal}>${esc(m.model)}</td></tr>
           </table>
 
-          <b>2. KOMPONEN INTI</b>
-          <table class="rpp-tbl">
-            <tr><td class="lbl-cell">Capaian Pembelajaran</td><td>${esc(m.cp)}</td></tr>
-            <tr><td class="lbl-cell">Tujuan Pembelajaran</td><td style="white-space:pre-line;">${esc(m.tp)}</td></tr>
-            <tr><td class="lbl-cell">Pemahaman Bermakna</td><td>${esc(m.bermakna)}</td></tr>
-            <tr><td class="lbl-cell">Pertanyaan Pemantik</td><td style="white-space:pre-line;">${esc(m.pemantik)}</td></tr>
-            <tr><td class="lbl-cell">Kegiatan Pembelajaran</td><td style="white-space:pre-line;">${esc(m.kegiatan)}</td></tr>
-            <tr><td class="lbl-cell">Pengayaan &amp; Remedial</td><td style="white-space:pre-line;">${esc(m.remedial)}</td></tr>
-            <tr><td class="lbl-cell">Refleksi Guru &amp; Murid</td><td style="white-space:pre-line;">${esc(m.refleksi)}</td></tr>
+          <p style="margin:10px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">2. KOMPONEN INTI</p>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+            <tr><td ${tdLbl}>Capaian Pembelajaran</td><td ${tdVal}>${escBr(m.cp)}</td></tr>
+            <tr><td ${tdLbl}>Tujuan Pembelajaran</td><td ${tdVal}>${escBr(m.tp)}</td></tr>
+            <tr><td ${tdLbl}>Pemahaman Bermakna</td><td ${tdVal}>${escBr(m.bermakna)}</td></tr>
+            <tr><td ${tdLbl}>Pertanyaan Pemantik</td><td ${tdVal}>${escBr(m.pemantik)}</td></tr>
+            <tr><td ${tdLbl}>Kegiatan Pembelajaran</td><td ${tdVal}>${escBr(m.kegiatan)}</td></tr>
+            <tr><td ${tdLbl}>Pengayaan &amp; Remedial</td><td ${tdVal}>${escBr(m.remedial)}</td></tr>
+            <tr><td ${tdLbl}>Refleksi Guru &amp; Murid</td><td ${tdVal}>${escBr(m.refleksi)}</td></tr>
           </table>
 
-          <b>3. LAMPIRAN RUBRIK, MATERI &amp; LKPD</b>
-          <table class="rpp-tbl">
-            <tr><th>Aspek</th><th>Baik (3)</th><th>Cukup (2)</th><th>Perlu Bimbingan (1)</th></tr>
-            <tr><td>Sikap &amp; Adab</td><td>Aktif &amp; santun</td><td>Cukup santun</td><td>Perlu bimbingan</td></tr>
-            <tr><td>Pengetahuan / LKPD</td><td>Tepat (80–100)</td><td>Cukup (60–79)</td><td>Belum tuntas</td></tr>
-            <tr><td>Keterampilan</td><td>Jelas &amp; mandiri</td><td>Perlu arahan</td><td>Bimbingan penuh</td></tr>
-          </table>
-          <div style="white-space:pre-line; font-size:11.5px; margin-bottom:8px;">${esc(m.lampiran)}</div>
-
-          <div style="border:1.5px solid #0a5c48; border-radius:10px; padding:10px; font-size:11.5px;">
-            <b>LEMBAR KERJA PESERTA DIDIK (LKPD) — ${esc(m.babTopik)}</b><br>
-            Nama: ...................................... &nbsp;|&nbsp; Kelas: ${esc(kls)} &nbsp;|&nbsp; Tanggal: ......................
-            <div style="white-space:pre-line; margin-top:6px;">${esc(m.lkpd)}</div>
-            <div style="margin-top:8px;">1. ............................................................................<br>2. ............................................................................<br>3. ............................................................................</div>
-          </div>
-
-          <table style="width:100%; margin-top:16px; border:0; text-align:center; font-size:11.5px;">
+          <p style="margin:10px 0 4px; font-weight:bold; font-size:10.5pt; color:#0a5c48;">3. LAMPIRAN RUBRIK, MATERI &amp; LKPD</p>
+          <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
             <tr>
-              <td style="width:50%; border:0;">Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia<br><br><br><b>( ${esc(kopConfig.kepala_pkbm || "................................")} )</b></td>
-              <td style="width:50%; border:0;">${esc(kopConfig.kota_tanggal_cetak || "Sidoarjo")}, ................ 2026<br>Guru / Tutor<br><br><br><b>( ${esc(tutor)} )</b></td>
+              <th width="25%" ${thRub}><font color="#ffffff"><b>Aspek</b></font></th>
+              <th width="25%" ${thRub}><font color="#ffffff"><b>Baik (3)</b></font></th>
+              <th width="25%" ${thRub}><font color="#ffffff"><b>Cukup (2)</b></font></th>
+              <th width="25%" ${thRub}><font color="#ffffff"><b>Perlu Bimbingan (1)</b></font></th>
+            </tr>
+            <tr><td ${tdRub}><b>Sikap &amp; Adab</b></td><td ${tdRub}>Aktif &amp; santun</td><td ${tdRub}>Cukup santun</td><td ${tdRub}>Perlu bimbingan</td></tr>
+            <tr><td ${tdRub}><b>Pengetahuan / LKPD</b></td><td ${tdRub}>Tepat (80–100)</td><td ${tdRub}>Cukup (60–79)</td><td ${tdRub}>Belum tuntas</td></tr>
+            <tr><td ${tdRub}><b>Keterampilan</b></td><td ${tdRub}>Jelas &amp; mandiri</td><td ${tdRub}>Perlu arahan</td><td ${tdRub}>Bimbingan penuh</td></tr>
+          </table>
+
+          <p style="margin:6px 0 10px; font-size:9pt; color:#1f2937;">${escBr(m.lampiran)}</p>
+
+          <!-- KOTAK LKPD MENGGUNAKAN TABEL 1 SEL AGAR UTUH DI LIBREOFFICE WRITER -->
+          <table width="100%" border="1" cellspacing="0" cellpadding="10" style="width:100%; border-collapse:collapse; border:1.5pt solid #0a5c48; margin-top:6px;">
+            <tr>
+              <td bgcolor="#ffffff" style="background-color:#ffffff; border:1.5pt solid #0a5c48; padding:10px; font-size:9.5pt; line-height:1.5;">
+                <b>LEMBAR KERJA PESERTA DIDIK (LKPD) — ${esc(m.babTopik)}</b><br>
+                Nama: ...................................... &nbsp;|&nbsp; Kelas: ${esc(kls)} &nbsp;|&nbsp; Tanggal: ......................<br><br>
+                ${escBr(m.lkpd)}<br><br>
+                1. ........................................................................................................................<br>
+                2. ........................................................................................................................<br>
+                3. ........................................................................................................................
+              </td>
             </tr>
           </table>
+
+          ${buildTtdHtml("Guru / Tutor", tutor, "...................... 2026")}
           ${pemisahLayar}
-        </div>${pageBreakDoc}`;
+        </div>`;
       }).join("");
     }
 
@@ -892,17 +923,49 @@
     }
     function tutupModalRiwayatRpm() { document.getElementById("modalRiwayatRpm").style.display = "none"; }
 
-    // ================= MENGAJI & TAHFIDZ =================
+    // ================= MENGAJI & TAHFIDZ (RAMAH LIBREOFFICE WRITER) =================
     function renderRppMengaji() {
       const kop = buildKopHtml();
       const tgl = document.getElementById("mgTgl").value || "-";
-      document.getElementById("previewRppMengaji").innerHTML = `${kop}<div style="background:#0a5c48; color:#fff; text-align:center; padding:7px; font-weight:bold;">RPP MENGAJI AL-QUR'AN</div><table class="rpp-tbl"><tr><td class="lbl-cell">Tanggal / Kelompok</td><td>${esc(tgl)} • <b>${esc(document.getElementById("mgKelompok").value)}</b></td></tr><tr><td class="lbl-cell">Target</td><td><b>${esc(document.getElementById("mgTarget").value)}</b></td></tr><tr><td class="lbl-cell">Fokus</td><td>${esc(document.getElementById("mgFokus").value)}</td></tr><tr><td class="lbl-cell">Alur Talaqqi</td><td style="white-space:pre-line;">${esc(document.getElementById("mgLangkah").value)}</td></tr><tr><td class="lbl-cell">Evaluasi</td><td style="white-space:pre-line;">${esc(document.getElementById("mgEval").value)}</td></tr></table>`;
+      const tut = document.getElementById("mgTutor").value || (activeTutor ? activeTutor.nama : "Ustadz/Ustadzah");
+      const tdLbl = `width="28%" bgcolor="#eef8f4" valign="top" style="width:28%; background-color:#eef8f4; font-weight:bold; color:#0a5c48; border:1px solid #64748b; padding:6px 8px;"`;
+      const tdVal = `width="72%" bgcolor="#ffffff" valign="top" style="width:72%; background-color:#ffffff; border:1px solid #64748b; padding:6px 8px;"`;
+      document.getElementById("previewRppMengaji").innerHTML = `
+        ${kop}
+        <table width="100%" border="0" cellspacing="0" cellpadding="7" style="width:100%; margin-bottom:8px;">
+          <tr><td bgcolor="#0a5c48" align="center" style="background-color:#0a5c48; color:#ffffff; font-weight:bold; font-size:11.5pt;"><font color="#ffffff"><b>RPP MENGAJI AL-QUR'AN</b></font></td></tr>
+        </table>
+        <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+          <tr><td ${tdLbl}>Tanggal / Kelompok</td><td ${tdVal}>${esc(tgl)} &bull; <b>${esc(document.getElementById("mgKelompok").value)}</b></td></tr>
+          <tr><td ${tdLbl}>Target Halaman / Materi</td><td ${tdVal}><b>${esc(document.getElementById("mgTarget").value)}</b></td></tr>
+          <tr><td ${tdLbl}>Fokus Makhraj &amp; Tajwid</td><td ${tdVal}>${esc(document.getElementById("mgFokus").value)}</td></tr>
+          <tr><td ${tdLbl}>Alur Talaqqi Harian</td><td ${tdVal}>${escBr(document.getElementById("mgLangkah").value)}</td></tr>
+          <tr><td ${tdLbl}>Evaluasi &amp; Murojaah Rumah</td><td ${tdVal}>${escBr(document.getElementById("mgEval").value)}</td></tr>
+        </table>
+        ${buildTtdHtml("Pembimbing Mengaji", tut, tgl)}`;
     }
+
     function renderRppTahfidz() {
       const kop = buildKopHtml();
       const tgl = document.getElementById("tfTgl").value || "-";
-      document.getElementById("previewRppTahfidz").innerHTML = `${kop}<div style="background:#065f46; color:#fff; text-align:center; padding:7px; font-weight:bold;">RPP TAHFIDZ AL-QUR'AN</div><table class="rpp-tbl"><tr><td class="lbl-cell">Tanggal / Halaqah</td><td>${esc(tgl)} • <b>${esc(document.getElementById("tfKelompok").value)}</b></td></tr><tr><td class="lbl-cell">Ziyadah</td><td><b>${esc(document.getElementById("tfZiyadah").value)}</b></td></tr><tr><td class="lbl-cell">Murojaah</td><td>${esc(document.getElementById("tfMurojaah").value)}</td></tr><tr><td class="lbl-cell">Metode Halaqah</td><td style="white-space:pre-line;">${esc(document.getElementById("tfLangkah").value)}</td></tr><tr><td class="lbl-cell">Evaluasi</td><td style="white-space:pre-line;">${esc(document.getElementById("tfEval").value)}</td></tr></table>`;
+      const tut = document.getElementById("tfTutor").value || (activeTutor ? activeTutor.nama : "Ustadz/Ustadzah");
+      const tdLbl = `width="28%" bgcolor="#eef8f4" valign="top" style="width:28%; background-color:#eef8f4; font-weight:bold; color:#0a5c48; border:1px solid #64748b; padding:6px 8px;"`;
+      const tdVal = `width="72%" bgcolor="#ffffff" valign="top" style="width:72%; background-color:#ffffff; border:1px solid #64748b; padding:6px 8px;"`;
+      document.getElementById("previewRppTahfidz").innerHTML = `
+        ${kop}
+        <table width="100%" border="0" cellspacing="0" cellpadding="7" style="width:100%; margin-bottom:8px;">
+          <tr><td bgcolor="#065f46" align="center" style="background-color:#065f46; color:#ffffff; font-weight:bold; font-size:11.5pt;"><font color="#ffffff"><b>RPP TAHFIDZ AL-QUR'AN</b></font></td></tr>
+        </table>
+        <table class="rpp-tbl" width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%; border-collapse:collapse; font-size:9.5pt;">
+          <tr><td ${tdLbl}>Tanggal / Halaqah</td><td ${tdVal}>${esc(tgl)} &bull; <b>${esc(document.getElementById("tfKelompok").value)}</b></td></tr>
+          <tr><td ${tdLbl}>Target Ziyadah</td><td ${tdVal}><b>${esc(document.getElementById("tfZiyadah").value)}</b></td></tr>
+          <tr><td ${tdLbl}>Target Murojaah</td><td ${tdVal}>${esc(document.getElementById("tfMurojaah").value)}</td></tr>
+          <tr><td ${tdLbl}>Metode &amp; Langkah Halaqah</td><td ${tdVal}>${escBr(document.getElementById("tfLangkah").value)}</td></tr>
+          <tr><td ${tdLbl}>Evaluasi &amp; Pendampingan Rumah</td><td ${tdVal}>${escBr(document.getElementById("tfEval").value)}</td></tr>
+        </table>
+        ${buildTtdHtml("Pembimbing Tahfidz", tut, tgl)}`;
     }
+
     async function simpanRppQuranDb(jenis) {
       const isMg = jenis === "MENGAJI";
       const payload = {
@@ -921,18 +984,73 @@
       alert((json.success ? "✅ " : "⚠️ ") + json.message);
     }
 
-    function downloadDoc(elId, baseName) {
-      const clone = document.getElementById(elId).cloneNode(true);
-      clone.querySelectorAll(".no-print, .pemisah-halaman-screen").forEach(el => el.remove());
-      const htmlContent = clone.innerHTML;
-      const margin = document.getElementById("kopMarginSel") ? document.getElementById("kopMarginSel").value : "1.2cm";
-      const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page { size: A4 portrait; margin: ${margin}; } body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; } table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; } table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; } table.rpp-tbl th { background: #0d7a5f; color: #fff; } .lbl-cell { width: 28%; background: #eef8f4; font-weight: bold; color: #0a5c48; }</style></head><body>${htmlContent}</body></html>`;
-      const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = `${baseName.replace(/\s+/g, "_")}.doc`;
-      document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    // ================= UNDUH .DOC DENGAN EMBED LOGO BASE64 (100% RAPI DI LIBREOFFICE) =================
+    async function embedImagesAsBase64(container) {
+      const imgs = Array.from(container.querySelectorAll("img"));
+      const cache = {};
+      for (const img of imgs) {
+        const rawSrc = img.getAttribute("src") || "";
+        if (!rawSrc || rawSrc.startsWith("data:")) continue;
+        let absUrl = rawSrc;
+        try { absUrl = new URL(rawSrc, window.location.href).href; } catch (e) {}
+        if (cache[absUrl]) {
+          img.setAttribute("src", cache[absUrl]);
+          continue;
+        }
+        try {
+          const res = await fetch(absUrl);
+          if (res.ok) {
+            const blob = await res.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(reader.result);
+              reader.onerror = reject;
+              reader.readAsDataURL(blob);
+            });
+            cache[absUrl] = dataUrl;
+            img.setAttribute("src", dataUrl);
+          } else {
+            img.setAttribute("src", absUrl);
+          }
+        } catch (e) {
+          img.setAttribute("src", absUrl);
+        }
+      }
+    }
+
+    async function downloadDoc(elId, baseName, btnEl) {
+      const oldText = btnEl ? btnEl.textContent : "";
+      if (btnEl) { btnEl.disabled = true; btnEl.textContent = "⏳ Menyiapkan .doc..."; }
+      try {
+        const clone = document.getElementById(elId).cloneNode(true);
+        clone.querySelectorAll(".no-print, .pemisah-halaman-screen").forEach(el => el.remove());
+        await embedImagesAsBase64(clone);
+
+        const htmlContent = clone.innerHTML;
+        const margin = document.getElementById("kopMarginSel") ? document.getElementById("kopMarginSel").value : "1.2cm";
+        const docHtml = `<!DOCTYPE html>
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8" />
+<style>
+  @page { size: A4 portrait; margin: ${margin}; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; margin: 0; line-height: 1.4; }
+  table { border-collapse: collapse; }
+  table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 4px 0 10px; font-size: 9.5pt; }
+  table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; }
+</style>
+</head>
+<body>${htmlContent}</body>
+</html>`;
+        const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = `${baseName.replace(/\s+/g, "_")}.doc`;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      } finally {
+        if (btnEl) { btnEl.disabled = false; btnEl.textContent = oldText; }
+      }
     }
 
     const today = new Date();
