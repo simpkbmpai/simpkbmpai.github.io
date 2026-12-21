@@ -137,11 +137,11 @@
           </div>
           <div>
             <label>Kelas / Fase / Paket</label>
-            <input type="text" id="pdfKelas" value="IV (Empat) / Fase B / Paket A" onchange="sinkronKaldikDanJadwal()">
+            <input type="text" id="pdfKelas" value="III (Tiga) / Fase B / Paket A" onchange="sinkronKaldikDanJadwal()">
           </div>
           <div>
             <label>Mata Pelajaran</label>
-            <input type="text" id="pdfMapel" value="Bahasa Arab" onchange="sinkronKaldikDanJadwal()">
+            <input type="text" id="pdfMapel" value="IPAS" onchange="sinkronKaldikDanJadwal()">
           </div>
         </div>
 
@@ -210,11 +210,11 @@
 
         <div id="boxDaftarBab" style="margin-top:12px;">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <b style="color:#0a5c48;">📑 Bab / Wahdah &amp; Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):</b>
+            <b id="labelDaftarBab" style="color:#0a5c48;">📑 Bab / Subbab &amp; Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):</b>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button type="button" id="btnBukaAiStudioManual" onclick="bukaPanelAiStudioManual()" class="btn btn-white" style="border:1.5px solid #c4b5fd; color:#5b21b6; padding:5px 10px; font-size:12px; display:none;">✨ Buka AI Studio (Gemini Vision)</button>
               <button type="button" onclick="toggleBoxTempelDaftarIsi()" class="btn btn-white" style="border:1.5px solid #fcd34d; color:#92400e; padding:5px 10px; font-size:12px;">📋 Tempel Daftar Isi</button>
-              <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab / Wahdah</button>
+              <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab</button>
             </div>
           </div>
           <div id="listBabContainer"></div>
@@ -231,7 +231,7 @@
 
       <div class="preview-doc" id="previewRppPdf">
         <div style="text-align:center; color:var(--muted); padding:20px;">
-          Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Wahdah</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.
+          Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.
         </div>
       </div>
     </div>
@@ -311,7 +311,7 @@
       <label>C.9–C.13 Pengalaman Belajar (Awal, Memahami, Mengaplikasi, Merefleksi, Penutup)</label><textarea id="edKegiatan" style="min-height:120px;"></textarea>
       <label>D.19 Tindak Lanjut, Pengayaan &amp; Remedial</label><textarea id="edRemedial"></textarea>
       <label>E.22 Refleksi Guru &amp; Rencana Perbaikan</label><textarea id="edRefleksi"></textarea>
-      <label>Lampiran (Mufradat / Materi Ringkas / Glosarium)</label><textarea id="edLampiran"></textarea>
+      <label>Lampiran (Materi Ringkas / Mufradat / Glosarium)</label><textarea id="edLampiran"></textarea>
       <label>Instruksi &amp; Soal LKPD</label><textarea id="edLkpd" style="min-height:100px;"></textarea>
       <div style="margin-top:12px; text-align:right; display:flex; gap:8px; justify-content:flex-end;">
         <button type="button" onclick="terapkanEditRpm()" class="btn btn-green">✅ Terapkan Perubahan</button>
@@ -406,11 +406,32 @@
       box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function deteksiModeKitabOtomatis(fileName) {
-      const mapel = String(document.getElementById("pdfMapel").value || "").toLowerCase();
+    function deteksiModeDanMapelOtomatis(fileName) {
+      const mapelEl = document.getElementById("pdfMapel");
+      const mapelCurr = String(mapelEl.value || "").trim();
       const nama = String(fileName || "").toLowerCase();
-      const isArab = /(arab|aby|baina|yadaik|kitab|nahwu|sharaf|balaghah)/.test(mapel + " " + nama);
-      document.getElementById("scanModeKitab").value = isArab ? "ARAB" : "UMUM";
+      const isArabFile = /(arab|aby|baina|yadaik|kitab|nahwu|sharaf|balaghah)/.test(nama);
+
+      if (isArabFile) {
+        if (!mapelCurr || /^ipas$/i.test(mapelCurr)) mapelEl.value = "Bahasa Arab";
+        document.getElementById("scanModeKitab").value = "ARAB";
+      } else {
+        if (/^bahasa arab$/i.test(mapelCurr)) {
+          if (nama.includes("ipas")) mapelEl.value = "IPAS";
+          else if (nama.includes("mtk") || nama.includes("matematika")) mapelEl.value = "Matematika";
+          else if (nama.includes("indo")) mapelEl.value = "Bahasa Indonesia";
+          else if (nama.includes("pancasila") || nama.includes("ppkn")) mapelEl.value = "Pendidikan Pancasila";
+        }
+        document.getElementById("scanModeKitab").value = "UMUM";
+      }
+      updateLabelDaftarBab();
+    }
+
+    function updateLabelDaftarBab() {
+      const isArab = document.getElementById("scanModeKitab").value === "ARAB" || /arab/i.test(document.getElementById("pdfMapel").value);
+      document.getElementById("labelDaftarBab").textContent = isArab
+        ? "📑 Bab / Wahdah & Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):"
+        : "📑 Bab / Subbab & Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):";
     }
 
     function resetStatePdfBaru() {
@@ -421,7 +442,7 @@
       document.getElementById("boxTempelDaftarIsi").style.display = "none";
       document.getElementById("btnBukaAiStudioManual").style.display = "none";
       document.getElementById("statusScanVision").textContent = "Pilih rentang halaman (maksimal 6 halaman per proses) lalu klik Baca Scan (Gemini Vision).";
-      document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Wahdah</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+      document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
     }
 
     async function muatKopGlobal() {
@@ -524,6 +545,7 @@
     }
 
     async function sinkronKaldikDanJadwal() {
+      updateLabelDaftarBab();
       const ta = document.getElementById("pdfTA").value;
       const sem = document.getElementById("pdfSem").value;
       const mapel = document.getElementById("pdfMapel").value.trim().toLowerCase();
@@ -636,7 +658,7 @@
       const file = ev.target.files && ev.target.files[0];
       if (!file) return;
       resetStatePdfBaru();
-      deteksiModeKitabOtomatis(file.name);
+      deteksiModeDanMapelOtomatis(file.name);
 
       const st = document.getElementById("statusPdf");
       st.style.color = "#0a5c48";
@@ -678,13 +700,13 @@
                 fromOutline.push({ judul: title, idePokok: sub.length ? `Membahas ${sub.join("; ")}.` : `Memahami konsep inti dan penerapan pada ${title}.` });
               }
             }
-            if (fromOutline.length >= 2) ditemukan = fromOutline.slice(0, 14);
+            if (fromOutline.length >= 2) ditemukan = fromOutline.slice(0, 20);
           }
         } catch (eOutline) {}
 
         let totalKarakter = 0;
         if (!ditemukan.length) {
-          const batasHal = Math.min(pdf.numPages, 20);
+          const batasHal = Math.min(pdf.numPages, 45);
           const semuaBaris = [];
           for (let p = 1; p <= batasHal; p++) {
             st.textContent = `⏳ Memeriksa teks halaman ${p} / ${batasHal} (Total ${pdf.numPages} hlm)...`;
@@ -820,14 +842,17 @@
     }
 
     function renderDaftarBab() {
+      updateLabelDaftarBab();
+      const isArab = document.getElementById("scanModeKitab").value === "ARAB" || /arab/i.test(document.getElementById("pdfMapel").value);
+      const itemLabel = isArab ? "Bab / Wahdah" : "Bab";
       document.getElementById("listBabContainer").innerHTML = daftarBab.map((b, i) => `
         <div class="bab-item">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <small style="font-weight:800; color:#0a5c48;">Bab / Wahdah #${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</small>
+            <small style="font-weight:800; color:#0a5c48;">${itemLabel} #${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</small>
             <button type="button" class="btn-red" onclick="hapusBab(${i})">Hapus</button>
           </div>
           <div class="grid-2">
-            <div><label style="margin-top:0;">Judul Bab / Wahdah</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
+            <div><label style="margin-top:0;">Judul ${itemLabel}</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
             <div><label style="margin-top:0;">Ide Pokok / Inti Pengajaran</label><input type="text" value="${esc(b.idePokok)}" oninput="daftarBab[${i}].idePokok=this.value"></div>
           </div>
         </div>
@@ -841,10 +866,11 @@
       const cp = document.getElementById("pdfCpAcuan").value.trim();
       const totalRpp = Number(document.getElementById("inMingguEfektif").value || 18) * Number(document.getElementById("inFrekPekan").value || 2);
       const rppPerBab = Math.max(1, Math.round(totalRpp / Math.max(1, daftarBab.length)));
+      const isArab = document.getElementById("scanModeKitab").value === "ARAB" || /arab/i.test(mapel);
 
-      const lampiranDefault = babObj.mufradat
+      const lampiranDefault = (isArab && babObj.mufradat)
         ? `1. Sumber CP resmi & fokus unit: ${cp}\n3. Materi Ringkas: ${babObj.idePokok}\n   Mufradat / Kosakata Kunci:\n${babObj.mufradat}\n4. LKPD terlampir di bawah.`
-        : `1. Sumber CP resmi & fokus unit: ${cp}\n3. Materi Ringkas: ${babObj.idePokok}\n   Glosarium: Istilah kunci sesuai ${babObj.judul}.\n4. LKPD terlampir di bawah.`;
+        : `1. Sumber CP resmi & fokus unit: ${cp}\n3. Materi Ringkas: ${babObj.idePokok}${babObj.mufradat ? `\n   Istilah Kunci: ${babObj.mufradat}` : ""}\n4. LKPD terlampir di bawah.`;
 
       return {
         judulModul: babObj.judul,
@@ -888,7 +914,7 @@
 
     function renderPreviewRpmKomplit() {
       if (!modulRpmList.length) {
-        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Wahdah</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
         return;
       }
       const ta = document.getElementById("pdfTA").value;
@@ -910,7 +936,7 @@
         const isFirst = idx === 0;
         const isLast = idx === modulRpmList.length - 1;
         const pageBreakBefore = isFirst ? "" : `<p style="page-break-before: always; margin:0; padding:0; font-size:1pt; line-height:1px;">&nbsp;</p>`;
-        const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Bab / Wahdah Berikutnya Dimulai di Halaman Baru</span></div>`;
+        const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Bab Berikutnya Dimulai di Halaman Baru</span></div>`;
 
         return `${pageBreakBefore}
         <div class="rpm-bab-page">
@@ -994,7 +1020,7 @@
             <tr><td ${tdLbl}>22. Refleksi Guru &amp; Perbaikan</td><td ${tdVal}>${escBr(m.refleksi)}</td></tr>
           </table>
 
-          <p style="margin:8px 0 4px; font-weight:bold; font-size:9.5pt; color:#0a5c48;">LAMPIRAN (CP, ATP, Materi/Mufradat, Refleksi, Pengayaan/Remedial &amp; LKPD)</p>
+          <p style="margin:8px 0 4px; font-weight:bold; font-size:9.5pt; color:#0a5c48;">LAMPIRAN (CP, ATP, Materi/Glosarium, Refleksi, Pengayaan/Remedial &amp; LKPD)</p>
           <p style="margin:4px 0 8px; font-size:9pt; color:#1f2937; line-height:1.45;">${escBr(m.lampiran)}</p>
 
           <table width="100%" border="1" cellspacing="0" cellpadding="10" style="width:100%; border-collapse:collapse; border:1.5pt solid #0a5c48; margin-top:6px;">
