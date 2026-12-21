@@ -168,6 +168,7 @@
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a href="kaldik.html" id="btnNavKaldik" class="btn-nav" style="display:none;">📅 Kaldik</a>
         <a href="jadwal-belajar.html" id="btnNavJadwal" class="btn-nav" style="display:none;">🗓️ Jadwal</a>
+        <a href="rpp-generator.html" id="btnNavRpp" class="btn-nav">📚 RPM &amp; RPP</a>
         <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
         <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
@@ -264,6 +265,18 @@
           </div>
           <div class="card-actions">
             <a href="jadwal-belajar.html" id="btnJadwalCard" class="btn-action" style="background:#0284c7;">Lihat Jadwal Mengajar →</a>
+          </div>
+        </div>
+
+        <!-- 0D. GENERATOR RPM & RPP (PDF BUKU, MENGAJI & TAHFIDZ) -->
+        <div class="tutor-card" id="cardRppGenerator" style="border: 2px solid #0a5c48; background: #eef8f4;">
+          <div>
+            <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📚</div>
+            <h3 style="color:#065f46;">Generator RPM &amp; RPP (PDF Buku)</h3>
+            <p>Unggah PDF buku paket, ekstrak bab &amp; ide pokok, edit RPM + LKPD, simpan draft, &amp; unduh .doc/Print A4.</p>
+          </div>
+          <div class="card-actions">
+            <a href="rpp-generator.html" class="btn-action">Buka Generator RPM / RPP →</a>
           </div>
         </div>
 
@@ -1745,6 +1758,8 @@
       }
       document.getElementById("cardJadwalBelajar").style.display = "flex";
       document.getElementById("btnNavJadwal").style.display = "inline-flex";
+      document.getElementById("cardRppGenerator").style.display = "flex";
+      document.getElementById("btnNavRpp").style.display = "inline-flex";
       if (hak.kaldik) {
         document.getElementById("descJadwalCard").textContent = "Susun jadwal pelajaran kelas, atur penugasan tutor anti-bentrok, rekap beban jam, & unduh .doc.";
         document.getElementById("btnJadwalCard").textContent = "Kelola Jadwal & Plotting Tutor →";
@@ -2247,3 +2262,6 @@
   </script>
 </body>
 </html>
+```[cite: 25]
+
+Apakah setelah di-*commit* tombol dan kartu **Generator RPM & RPP (PDF Buku)** sudah tampil di akun Yayasan Anda?
