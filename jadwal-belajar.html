@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jadwal Belajar &amp; Plotting Tutor - PKBM Pelita Aushaf Indonesia</title>
+  <title>Jadwal Pelajaran &amp; Plotting Tutor - PKBM Pelita Aushaf Indonesia</title>
   <link rel="icon" type="image/png" href="logo-pkbm.png" />
   <style>
     :root {
@@ -15,7 +15,7 @@
       --muted: #64748b;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: Calibri, Arial, Helvetica, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.45; }
+    body { margin: 0; font-family: Calibri, Arial, Helvetica, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.4; }
     .topbar { background: #0a5c48; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
     .topbar h1 { margin: 0; font-size: 18px; }
     .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -24,36 +24,57 @@
     .btn-green { background: #10b981; color: #fff; }
     .btn-blue { background: #2563eb; color: #fff; }
     .btn-dark { background: #1e293b; color: #fff; }
-    .btn-red { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; padding: 3px 7px; font-size: 11px; border-radius: 6px; }
 
     .wrap { max-width: 1280px; margin: 16px auto; padding: 0 14px 40px; }
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .tab-btn { background: #fff; border: 2px solid #cbd5e1; color: #334155; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    .tab-btn { background: #fff; border: 2px solid #cbd5e1; color: #334155; padding: 9px 15px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
     .tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
 
     .panel { background: #fff; border: 1px solid #d6eee5; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(13,122,95,0.06); }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media(max-width: 860px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
 
     label { display: block; font-size: 12px; font-weight: 800; color: var(--green-dark); margin-bottom: 3px; }
     input, select { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; }
 
+    /* TABEL MATRIKS JADWAL PERSIS FORMAT PDF */
+    table.tbl-resmi { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; margin-top: 8px; }
+    table.tbl-resmi th, table.tbl-resmi td { border: 1.5px solid #334155; padding: 6px 5px; vertical-align: middle; }
+    table.tbl-resmi th { background: #0d7a5f; color: #fff; font-weight: 800; }
+    table.tbl-resmi td.col-jam { width: 52px; font-weight: 800; background: #f8fafc; }
+    table.tbl-resmi td.col-wkt { width: 92px; font-weight: 700; background: #eef8f4; white-space: nowrap; }
+    table.tbl-resmi tr.row-break td { background: #fef3c7; font-weight: 900; color: #92400e; letter-spacing: 0.5px; }
+    table.tbl-resmi tr.row-sholat td { background: #e0f2fe; font-weight: 900; color: #0369a1; letter-spacing: 0.5px; }
+
     table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
-    table.tbl th, table.tbl td { border: 1px solid #94a3b8; padding: 7px 8px; vertical-align: top; text-align: left; }
+    table.tbl th, table.tbl td { border: 1px solid #94a3b8; padding: 6px 8px; vertical-align: top; text-align: left; }
     table.tbl th { background: #eef8f4; color: var(--green-dark); }
 
-    .badge-ok { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
-    .badge-warn { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    .ket-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; margin-top: 14px; font-size: 12px; }
+    @media(max-width: 768px) { .ket-grid { grid-template-columns: 1fr; } }
 
-    body.read-only-mode .admin-only { display: none !important; }
+    .alert-bentrok { background: #fee2e2; border: 2px solid #ef4444; color: #991b1b; border-radius: 12px; padding: 12px; margin-bottom: 12px; font-size: 13px; }
+    .alert-aman { background: #dcfce7; border: 2px solid #22c55e; color: #166534; border-radius: 12px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; font-weight: 800; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; width: 100%; max-width: 820px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
+    .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+
+    body.non-admin .admin-only { display: none !important; }
+    body.siswa-mode .tutor-only { display: none !important; }
+
     @media print {
-      @page { size: A4 landscape; margin: 0.8cm; }
+      @page { size: A4 portrait; margin: 1cm; }
       body { background: #fff; }
       .no-print { display: none !important; }
       .wrap { max-width: 100%; margin: 0; padding: 0; }
-      .panel { border: 0; box-shadow: none; padding: 0; }
+      .panel { border: 0; box-shadow: none; padding: 0; margin: 0; }
+      table.tbl-resmi { font-size: 9pt; }
+      table.tbl-resmi th, table.tbl-resmi td { padding: 4px 3px; }
     }
   </style>
 </head>
@@ -61,30 +82,28 @@
 
   <div class="topbar no-print">
     <div>
-      <h1>🗓️ Aplikasi Jadwal Belajar &amp; Plotting Tutor</h1>
-      <small style="color:#a7f3d0;">Tahap 2 Sistem Akademik PKBM Pelita Aushaf Indonesia • Anti-Bentrok &amp; Siap Cetak .doc</small>
+      <h1>🗓️ Jadwal Pelajaran Kelas &amp; Plotting Tutor</h1>
+      <small style="color:#a7f3d0;">PKBM Pelita Aushaf Indonesia • Format Resmi Siap Unduh (.doc) &amp; Print A4</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" id="btnBackPortal" class="btn btn-white">← Portal Tutor</a>
-      <button type="button" onclick="downloadJadwalDoc()" class="btn btn-blue admin-only">📄 Unduh Jadwal (.doc)</button>
-      <button type="button" onclick="window.print()" class="btn btn-dark admin-only">🖨️ Print A4</button>
+      <button type="button" onclick="bukaModalKop()" class="btn btn-purple admin-only">⚙️ Kop Surat &amp; Pejabat</button>
+      <button type="button" onclick="downloadAktifDoc()" class="btn btn-blue">📄 Unduh Jadwal (.doc)</button>
+      <button type="button" onclick="window.print()" class="btn btn-dark">🖨️ Print A4</button>
     </div>
   </div>
 
   <div class="wrap">
-    <div id="readOnlyBanner" style="display:none; background:#eff6ff; border:1.5px solid #bfdbfe; color:#1e40af; border-radius:14px; padding:10px 16px; margin-bottom:14px; font-size:13px; font-weight:700;">
-      👁️ Mode Lihat Saja — Anda dapat melihat Jadwal Pelajaran kelas. Perubahan jadwal &amp; plotting tutor dikhususkan bagi Yayasan, Kepala PKBM, Kaur, dan Akademik.
-    </div>
-
     <!-- NAVIGASI TAB -->
     <div class="tabs no-print">
-      <button type="button" class="tab-btn active" id="tabBtnJadwal" onclick="pindahTab('JADWAL')">📅 1. Jadwal Belajar &amp; Plotting Tutor</button>
-      <button type="button" class="tab-btn admin-only" id="tabBtnProfil" onclick="pindahTab('PROFIL')">👨‍🏫 2. Profil Mengajar Tutor (db_tutor)</button>
-      <button type="button" class="tab-btn admin-only" id="tabBtnBeban" onclick="pindahTab('BEBAN')">📊 3. Rekap Beban Jam Tutor / Pekan</button>
+      <button type="button" class="tab-btn active" id="tabBtnKelas" onclick="pindahTab('KELAS')">📅 1. Jadwal Pelajaran per Kelas</button>
+      <button type="button" class="tab-btn tutor-only" id="tabBtnTutor" onclick="pindahTab('TUTOR')">👨‍🏫 2. Jadwal Mengajar Tutor</button>
+      <button type="button" class="tab-btn admin-only" id="tabBtnRekap" onclick="pindahTab('REKAP')">📊 3. Rekap Total &amp; Cek Bentrok</button>
+      <button type="button" class="tab-btn admin-only" id="tabBtnProfil" onclick="pindahTab('PROFIL')">📝 4. Profil Mengajar (db_tutor)</button>
     </div>
 
-    <!-- ================= TAB 1: JADWAL BELAJAR ================= -->
-    <div id="tabJadwal">
+    <!-- ================= TAB 1: JADWAL PELAJARAN PER KELAS ================= -->
+    <div id="tabKelas">
       <div class="panel no-print">
         <div class="grid-4">
           <div>
@@ -119,37 +138,31 @@
           </div>
         </div>
 
-        <!-- FORM TAMBAH SLOT JADWAL (ADMIN ONLY) -->
+        <!-- FORM INPUT SLOT JADWAL (KHUSUS ADMIN: YAYASAN, KEPALA PKBM, KAUR, KURIKULUM) -->
         <div class="admin-only" style="margin-top:14px; padding-top:14px; border-top:1.5px dashed #cbd5e1;">
-          <b style="color:#0a5c48; font-size:13.5px; display:block; margin-bottom:8px;">➕ Tambah Slot Jadwal &amp; Plotting Tutor (Otomatis Cek Bentrok)</b>
+          <b style="color:#0a5c48; font-size:13.5px; display:block; margin-bottom:8px;">➕ Plotting Slot Jadwal Kelas (Otomatis Anti-Bentrok Tutor)</b>
           <div class="grid-4">
             <div>
               <label>Hari</label>
-              <select id="inHari">
+              <select id="inHari" onchange="sesuaikanSlotJam()">
                 <option value="Senin">Senin</option><option value="Selasa">Selasa</option>
                 <option value="Rabu">Rabu</option><option value="Kamis">Kamis</option>
-                <option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option>
+                <option value="Jumat">Jum'at</option>
               </select>
             </div>
-            <div class="grid-2" style="gap:6px;">
-              <div><label>Jam Mulai</label><input type="time" id="inMulai" value="07:30"></div>
-              <div><label>Jam Selesai</label><input type="time" id="inSelesai" value="08:30"></div>
+            <div>
+              <label>Jam Ke (Sesuai Format Resmi)</label>
+              <select id="inJamKe"></select>
             </div>
             <div>
-              <label>Mata Pelajaran / Mengaji / Tahfidz</label>
-              <input type="text" id="inMapel" list="listMapelSaran" placeholder="Cth: Matematika / Tahfidz">
+              <label>Mata Pelajaran / Kegiatan</label>
+              <input type="text" id="inMapel" list="listMapelSaran" placeholder="Cth: MTK / UMMI / TAHFIZH / B. INDO">
               <datalist id="listMapelSaran">
-                <option value="Mengaji (Iqro / Tilawah)">
-                <option value="Tahfidz Al-Qur'an">
-                <option value="Pendidikan Agama Islam & Adab">
-                <option value="Pendidikan Pancasila">
-                <option value="Bahasa Indonesia">
-                <option value="Matematika">
-                <option value="IPAS (Alam & Sosial)">
-                <option value="IPA"><option value="IPS">
-                <option value="Bahasa Inggris"><option value="Bahasa Arab">
-                <option value="Seni Budaya & Prakarya"><option value="PJOK">
-                <option value="Informatika"><option value="Keterampilan Vokasi">
+                <option value="MC"><option value="UMMI"><option value="TAHFIZH">
+                <option value="B. INDO"><option value="SKH"><option value="MTK">
+                <option value="IPAS"><option value="B. PEKERTI"><option value="B. ARAB">
+                <option value="B. ING"><option value="PKN"><option value="PJOK">
+                <option value="INFORMATIKA"><option value="VOKASI">
               </datalist>
             </div>
             <div>
@@ -158,51 +171,164 @@
             </div>
           </div>
           <div class="grid-3" style="margin-top:8px;">
-            <div><label>Ruang / Keterangan (Opsional)</label><input type="text" id="inRuang" placeholder="Cth: Ruang A1 / Sentra Balok / Online"></div>
-            <div style="grid-column: span 2; display:flex; align-items:end;">
-              <button type="button" id="btnTambahJadwal" onclick="simpanSlotJadwal()" class="btn btn-green" style="width:100%; justify-content:center;">💾 Simpan ke Jadwal (Cek Bentrok Otomatis)</button>
+            <div>
+              <label>Wali Kelas (Tampil di Bawah Jadwal)</label>
+              <input type="text" id="inWaliKelas" placeholder="Cth: Ustadzah Puput Puji Rahayu, ST." oninput="renderMatriksKelas()">
+            </div>
+            <div>
+              <label>Ruang / Catatan (Opsional)</label>
+              <input type="text" id="inRuang" placeholder="Cth: Ruang 6 Putra">
+            </div>
+            <div style="display:flex; align-items:end;">
+              <button type="button" id="btnTambahJadwal" onclick="simpanSlotJadwal()" class="btn btn-green" style="width:100%; justify-content:center;">💾 Simpan Slot (Cek Bentrok)</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- AREA CETAK JADWAL -->
-      <div class="panel" id="areaCetakJadwal">
+      <!-- AREA CETAK JADWAL KELAS (PERSIS CONTOH PDF) -->
+      <div class="panel" id="areaCetakKelas">
         <div id="kopJadwalBox"></div>
-        <div style="text-align:center; margin-bottom:10px;">
-          <div style="font-size:15px; font-weight:900; color:#0a5c48;" id="judulJadwal">JADWAL PELAJARAN</div>
-          <div style="font-size:13px; font-weight:700; color:#334155;" id="subJudulJadwal"></div>
+        <div style="text-align:center; margin:8px 0;">
+          <div style="font-size:15px; font-weight:900; color:#0a5c48;" id="judulJadwalKelas">JADWAL PELAJARAN KELAS 6 PUTRA</div>
+          <div style="font-size:12.5px; font-weight:700; color:#334155;" id="subJudulJadwalKelas">Tahun Pelajaran 2026/2027 • Semester Ganjil</div>
         </div>
+
         <div style="overflow-x:auto;">
-          <table class="tbl">
+          <table class="tbl-resmi">
             <thead>
               <tr>
-                <th style="width:100px;">Hari</th>
-                <th style="width:120px;">Waktu</th>
-                <th>Mata Pelajaran</th>
-                <th>Tutor Pengajar</th>
-                <th style="width:130px;">Ruang / Ket.</th>
-                <th class="no-print admin-only" style="width:65px;">Aksi</th>
+                <th style="width:52px;">Jam Ke</th>
+                <th style="width:92px;">WAKTU</th>
+                <th>SENIN</th>
+                <th>SELASA</th>
+                <th>RABU</th>
+                <th>KAMIS</th>
+                <th style="width:92px;">WAKTU</th>
+                <th>JUM'AT</th>
               </tr>
             </thead>
-            <tbody id="tbodyJadwal"></tbody>
+            <tbody id="tbodyMatriksKelas"></tbody>
           </table>
+        </div>
+
+        <!-- KETERANGAN PELAJARAN & MORNING CYCLE (2 KOLOM PERSIS PDF) -->
+        <div class="ket-grid">
+          <div>
+            <b style="color:#0a5c48;">Keterangan Pelajaran:</b>
+            <table class="tbl" style="margin-top:4px; font-size:11.5px;">
+              <tr><td style="width:65px;"><b>MC</b></td><td>Morning Cycle (Giat Pagi)</td><td style="width:65px;"><b>PKN</b></td><td>Pendidikan Kewarganegaraan</td></tr>
+              <tr><td><b>SKH</b></td><td>Seni &amp; Keterampilan Hidup</td><td><b>BP</b></td><td>Budi Pekerti</td></tr>
+              <tr><td><b>BDD</b></td><td>Bela Diri Dasar</td><td><b>KPKD</b></td><td>Keterampilan Praktis &amp; Kemandirian Dasar</td></tr>
+              <tr><td><b>MTK</b></td><td>Matematika</td><td><b>IPAS</b></td><td>IPA &amp; IPS</td></tr>
+            </table>
+            <div style="margin-top:8px; font-size:12.5px; font-weight:900; color:#0a5c48;" id="txtWaliKelas">
+              WALI KELAS: -
+            </div>
+          </div>
+          <div>
+            <b style="color:#0a5c48;">Morning Cycle (Giat Pagi):</b>
+            <table class="tbl" style="margin-top:4px; font-size:11.5px;">
+              <tr><td style="width:75px;"><b>Senin</b></td><td>Literasi / Numerasi</td></tr>
+              <tr><td><b>Selasa</b></td><td>Penguatan Profil Lulusan</td></tr>
+              <tr><td><b>Rabu</b></td><td>Beladiri Dasar</td></tr>
+              <tr><td><b>Kamis</b></td><td>Memanah</td></tr>
+              <tr><td><b>Jumat</b></td><td>KPKD</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- BLOK TANDA TANGAN 3 PEJABAT (PERSIS PDF) -->
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; text-align:center; font-size:12px;">
+          <div>
+            <div><span id="lblKaurUnit">Kepala Urusan Paket A</span></div>
+            <div style="height:56px;"></div>
+            <b id="txtNamaKaur">( ........................................ )</b>
+          </div>
+          <div>
+            <div><span id="txtKotaTgl">Sidoarjo, ...................... 2026</span><br>Koordinator Kurikulum</div>
+            <div style="height:44px;"></div>
+            <b id="txtNamaKurikulum">( ........................................ )</b>
+          </div>
+        </div>
+        <div style="text-align:center; margin-top:14px; font-size:12px;">
+          <div>Mengetahui,<br>Kepala PKBM Pelita Aushaf Indonesia</div>
+          <div style="height:58px; display:flex; align-items:center; justify-content:center;" id="stageTtdKepalaJadwal"></div>
+          <b id="txtNamaKepala">( ........................................ )</b>
         </div>
       </div>
     </div>
 
-    <!-- ================= TAB 2: PROFIL MENGAJAR TUTOR (db_tutor) ================= -->
+    <!-- ================= TAB 2: JADWAL MENGAJAR MASING-MASING TUTOR ================= -->
+    <div id="tabTutor" style="display:none;">
+      <div class="panel no-print">
+        <div class="grid-3">
+          <div>
+            <label>Pilih Tutor (Pimpinan bisa pilih semua tutor)</label>
+            <select id="filTutorView" onchange="renderJadwalTutor()"></select>
+          </div>
+          <div>
+            <label>Total Sesi Mengajar / Pekan</label>
+            <input type="text" id="statSesiTutor" readonly style="font-weight:900; color:#0a5c48; background:#eef8f4;">
+          </div>
+          <div>
+            <label>Total Jam Pelajaran / Pekan</label>
+            <input type="text" id="statJamTutor" readonly style="font-weight:900; color:#0a5c48; background:#eef8f4;">
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="areaCetakTutor">
+        <div id="kopJadwalTutorBox"></div>
+        <div style="text-align:center; margin-bottom:10px;">
+          <div style="font-size:15px; font-weight:900; color:#0a5c48;" id="judulJadwalTutor">JADWAL MENGAJAR TUTOR</div>
+          <div style="font-size:12.5px; color:#334155;" id="subJudulJadwalTutor"></div>
+        </div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th style="width:90px;">Hari</th>
+              <th style="width:120px;">Waktu</th>
+              <th style="width:150px;">Jenjang &amp; Kelas</th>
+              <th>Mata Pelajaran</th>
+              <th style="width:140px;">Ruang / Ket.</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyJadwalTutor"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= TAB 3: REKAP TOTAL & CEK BENTROK (ADMIN ONLY) ================= -->
+    <div id="tabRekap" style="display:none;">
+      <div class="panel">
+        <h3 style="margin:0 0 8px; color:#0a5c48;">📊 Rekap Total Mengajar &amp; Deteksi Bentrok Lintas Kelas</h3>
+        <div id="boxStatusBentrok"></div>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Nama Tutor</th>
+              <th style="width:100px;">Sesi / Pekan</th>
+              <th style="width:110px;">Total Jam</th>
+              <th>Rincian Jadwal Mengajar (Hari, Jam, Kelas, Mapel)</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyRekapTotal"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= TAB 4: PROFIL MENGAJAR TUTOR (db_tutor) ================= -->
     <div id="tabProfil" style="display:none;">
       <div class="panel">
-        <h3 style="margin:0 0 6px; color:#0a5c48;">👨‍🏫 Lengkapi Profil Mengajar Tutor (db_tutor)</h3>
-        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Tentukan mata pelajaran apa saja (termasuk Mengaji &amp; Tahfidz) dan kelas mana saja yang siap diampu oleh masing-masing tutor.</p>
+        <h3 style="margin:0 0 6px; color:#0a5c48;">📝 Profil Mengajar Tutor (db_tutor)</h3>
+        <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">Atur mata pelajaran &amp; kelas yang siap diampu masing-masing tutor.</p>
         <div style="overflow-x:auto;">
           <table class="tbl">
             <thead>
               <tr>
-                <th style="width:180px;">Nama Tutor &amp; Unit</th>
-                <th>Mata Pelajaran Siap Diampu (pisahkan koma)</th>
-                <th>Kelas Siap Diampu (pisahkan koma)</th>
+                <th style="width:190px;">Nama Tutor &amp; Unit</th>
+                <th>Mata Pelajaran Siap Diampu</th>
+                <th>Kelas Siap Diampu</th>
                 <th style="width:95px;">Simpan</th>
               </tr>
             </thead>
@@ -211,23 +337,47 @@
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- ================= TAB 3: REKAP BEBAN JAM MENGAJAR TUTOR ================= -->
-    <div id="tabBeban" style="display:none;">
-      <div class="panel">
-        <h3 style="margin:0 0 6px; color:#0a5c48;">📊 Rekap Beban Mengajar Tutor per Pekan</h3>
-        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Dihitung otomatis dari seluruh jadwal aktif pada Tahun Pelajaran &amp; Semester terpilih (untuk bahan monitoring Kurikulum &amp; HRD).</p>
-        <table class="tbl">
-          <thead>
-            <tr>
-              <th>Nama Tutor</th>
-              <th>Jumlah Sesi / Pekan</th>
-              <th>Total Jam / Pekan</th>
-              <th>Daftar Kelas &amp; Mapel yang Diampu</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyBebanTutor"></tbody>
-        </table>
+  <!-- MODAL PENGATURAN KOP SURAT & PEJABAT GLOBAL -->
+  <div id="modalKopGlobal" class="modal-overlay no-print">
+    <div class="modal-box">
+      <button class="modal-close" onclick="tutupModalKop()">✕</button>
+      <h3 style="margin:0 0 8px; color:#0a5c48;">⚙️ Pengaturan Kop Surat &amp; Pejabat Pengesahan Global</h3>
+      <div class="grid-2">
+        <div>
+          <label>Mode Kop Surat</label>
+          <select id="kopModeSel" onchange="onKopModeChange()">
+            <option value="LOGO_TEKS">Logo Lembaga + Teks Kop</option>
+            <option value="GAMBAR_UTUH">Gambar Kop Surat Utuh (Upload Terkini)</option>
+          </select>
+        </div>
+        <div><label>Kota Cetak</label><input type="text" id="kopKota" value="Sidoarjo"></div>
+      </div>
+      <div id="boxKopTeks" style="margin-top:8px;">
+        <div class="grid-2">
+          <div><label>Unggah Logo Lembaga (PNG/JPG)</label><input type="file" accept="image/*" onchange="uploadKopAset(event,'LOGO')"></div>
+          <div><label>Ukuran Logo (px)</label><input type="number" id="kopLogoW" value="64" min="40" max="130"></div>
+        </div>
+        <div class="grid-2" style="margin-top:6px;">
+          <div><label>Baris 1</label><input type="text" id="kopB1"></div>
+          <div><label>Baris 2</label><input type="text" id="kopB2"></div>
+        </div>
+        <label style="margin-top:6px;">Baris 3 (Alamat &amp; Kontak)</label>
+        <input type="text" id="kopB3">
+      </div>
+      <div id="boxKopUtuh" style="display:none; margin-top:8px;">
+        <label>Unggah Gambar Kop Surat Utuh Terkini</label>
+        <input type="file" accept="image/*" onchange="uploadKopAset(event,'KOP_UTUH')">
+      </div>
+      <hr style="margin:14px 0; border:0; border-top:1px solid #e2e8f0;">
+      <div class="grid-3">
+        <div><label>Nama Kepala PKBM</label><input type="text" id="kopKepala" placeholder="Dimas Novianto, S.Pd.I"></div>
+        <div><label>Nama Koordinator Kurikulum</label><input type="text" id="kopKurikulum" placeholder="Puput Puji Rahayu, ST."></div>
+        <div><label>Nama Kepala Urusan (Kaur)</label><input type="text" id="kopKaur" placeholder="Warsongko Widiharto, ST."></div>
+      </div>
+      <div style="margin-top:14px; text-align:right;">
+        <button type="button" id="btnSimpanKop" onclick="simpanKopGlobal()" class="btn btn-green">💾 Simpan Pengaturan Global</button>
       </div>
     </div>
   </div>
@@ -235,18 +385,35 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
 
-    let isAdminJadwal = false;
-    let allTutors = [];
-    let allJadwalSemester = [];
-    let kopConfig = {
-      kop_mode: "LOGO_TEKS", kop_logo_url: "logo-pkbm.png", kop_logo_width: "60",
-      kop_baris1: "YAYASAN PELITA AUSHAF INDONESIA", kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
-      kop_baris3: "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur",
-      kepala_pkbm: "", kurikulum_nama: ""
-    };
+    // Slot jam persis format PDF Kelas 6 Putra
+    const SLOTS_SENIN_KAMIS = [
+      { no: 1, mulai: "07:00", selesai: "07:35", label: "07.00-07.35" },
+      { no: 2, mulai: "07:35", selesai: "08:10", label: "07.35-08.10" },
+      { no: 3, mulai: "08:10", selesai: "08:45", label: "08.10-08.45" },
+      { no: 4, mulai: "08:45", selesai: "09:20", label: "08.45-09.20" },
+      { no: 5, mulai: "09:20", selesai: "09:55", label: "09.20-09.55", isBreak: true, breakText: "ISTIRAHAT" },
+      { no: 6, mulai: "09:55", selesai: "10:30", label: "09.55-10.30" },
+      { no: 7, mulai: "10:30", selesai: "11:05", label: "10.30-11.05" },
+      { no: 8, mulai: "11:05", selesai: "11:40", label: "11.05-11.40" },
+      { no: 9, mulai: "11:40", selesai: "12:10", label: "11.40-12.10", isSholat: true, sholatText: "SHOLAT DZUHUR" },
+      { no: 10, mulai: "12:10", selesai: "12:45", label: "12.10-12.45" }
+    ];
+
+    const SLOTS_JUMAT = [
+      { no: 1, mulai: "07:00", selesai: "07:30", label: "07.00-07.30" },
+      { no: 2, mulai: "07:30", selesai: "08:00", label: "07.30-08.00" },
+      { no: 3, mulai: "08:00", selesai: "08:30", label: "08.00-08.30" },
+      { no: 4, mulai: "08:30", selesai: "09:00", label: "08.30-09.00" },
+      { no: 5, mulai: "09:00", selesai: "09:30", label: "09.00-09.30", isBreak: true, breakText: "ISTIRAHAT" },
+      { no: 6, mulai: "09:30", selesai: "10:00", label: "09.30-10.00" },
+      { no: 7, mulai: "10:00", selesai: "10:30", label: "10.00-10.30" },
+      { no: 8, mulai: "", selesai: "", label: "" },
+      { no: 9, mulai: "11:40", selesai: "12:10", label: "", isSholat: true, sholatText: "SHOLAT JUM'AT" },
+      { no: 10, mulai: "", selesai: "", label: "" }
+    ];
 
     const KELAS_MAP = {
-      "Paket A": ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4", "Kelas 5", "Kelas 6"],
+      "Paket A": ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4", "Kelas 5", "Kelas 6 Putra", "Kelas 6 Putri"],
       "Paket B": ["Kelas 7", "Kelas 8", "Kelas 9"],
       "Paket C": ["Kelas 10", "Kelas 11", "Kelas 12"],
       "Home Schooling": ["HS Paket A", "HS Paket B", "HS Paket C"],
@@ -254,7 +421,20 @@
       "Daycare": ["Bayi (0-12 Bln)", "KP 1-3", "Daycare PAUD", "Daycare SD Sore"]
     };
 
-    const URUTAN_HARI = { "Senin": 1, "Selasa": 2, "Rabu": 3, "Kamis": 4, "Jumat": 5, "Sabtu": 6 };
+    const URUTAN_HARI = { "Senin": 1, "Selasa": 2, "Rabu": 3, "Kamis": 4, "Jumat": 5, "Jum'at": 5 };
+
+    let isAdminJadwal = false;
+    let currentUser = null;
+    let userMode = "GUEST"; // ADMIN | TUTOR | SISWA
+    let activeTab = "KELAS";
+    let allTutors = [];
+    let allJadwalSemester = [];
+    let kopConfig = {
+      kop_mode: "LOGO_TEKS", kop_logo_url: "logo-pkbm.png", kop_logo_width: "64", kop_gambar_url: "",
+      kop_baris1: "PUSAT KEGIATAN BELAJAR MASYARAKAT (PKBM)", kop_baris2: "PELITA AUSHAF INDONESIA",
+      kop_baris3: "Perum. Griya Permata Gedangan Blok G2 no 29, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur | Telp: 087751325199",
+      kota_tanggal_cetak: "Sidoarjo", kepala_pkbm: "", kurikulum_nama: "", kaur_nama: "", ttd_kepala_url: "", stempel_url: ""
+    };
 
     (function cekAkses() {
       const rawTutor = localStorage.getItem("tutorAuth") || sessionStorage.getItem("tutorAuth");
@@ -262,6 +442,7 @@
       if (rawTutor) {
         try {
           const u = JSON.parse(rawTutor);
+          currentUser = u;
           const role = String(u.role || "").toLowerCase();
           const kode = String(u.kodeJabatan || u.kode_jabatan || "").toUpperCase();
           const nama = String(u.nama || u.username || "").toLowerCase();
@@ -269,9 +450,13 @@
           const punyaKode = kode.split(",").map(k => k.trim()).some(k => kodeOk.includes(k));
           const punyaRole = (role === "yayasan" || role.includes("super admin") || nama.includes("jos") || role.includes("kepala pkbm") || role.includes("kaur") || role.includes("wakil kepala") || role.includes("kurikulum") || role.includes("akademik"));
           isAdminJadwal = punyaKode || punyaRole;
+          userMode = isAdminJadwal ? "ADMIN" : "TUTOR";
         } catch (e) {}
       } else if (rawSiswa) {
+        try { currentUser = JSON.parse(rawSiswa); } catch (e) {}
         isAdminJadwal = false;
+        userMode = "SISWA";
+        document.body.classList.add("siswa-mode");
         const btn = document.getElementById("btnBackPortal");
         btn.href = "portal-siswa.html"; btn.textContent = "← Portal Siswa";
       } else {
@@ -279,23 +464,21 @@
         window.location.href = "index.html";
         return;
       }
-
-      if (!isAdminJadwal) {
-        document.body.classList.add("read-only-mode");
-        document.getElementById("readOnlyBanner").style.display = "block";
-      }
+      if (!isAdminJadwal) document.body.classList.add("non-admin");
     })();
 
     function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
     function pindahTab(tab) {
-      document.getElementById("tabJadwal").style.display = tab === "JADWAL" ? "block" : "none";
-      document.getElementById("tabProfil").style.display = tab === "PROFIL" ? "block" : "none";
-      document.getElementById("tabBeban").style.display = tab === "BEBAN" ? "block" : "none";
-      document.getElementById("tabBtnJadwal").classList.toggle("active", tab === "JADWAL");
-      document.getElementById("tabBtnProfil").classList.toggle("active", tab === "PROFIL");
-      document.getElementById("tabBtnBeban").classList.toggle("active", tab === "BEBAN");
-      if (tab === "BEBAN") renderRekapBeban();
+      activeTab = tab;
+      ["Kelas", "Tutor", "Rekap", "Profil"].forEach(t => {
+        const key = t.toUpperCase();
+        document.getElementById("tab" + t).style.display = (tab === key) ? "block" : "none";
+        const btn = document.getElementById("tabBtn" + t);
+        if (btn) btn.classList.toggle("active", tab === key);
+      });
+      if (tab === "TUTOR") renderJadwalTutor();
+      if (tab === "REKAP") renderRekapTotalDanBentrok();
     }
 
     function isiOpsiKelas() {
@@ -304,50 +487,136 @@
       document.getElementById("filKelas").innerHTML = list.map(k => `<option value="${k}">${k}</option>`).join("");
     }
 
+    function sesuaikanSlotJam() {
+      const hari = document.getElementById("inHari").value;
+      const slots = (hari === "Jumat") ? SLOTS_JUMAT.filter(s => s.mulai && !s.isBreak && !s.isSholat) : SLOTS_SENIN_KAMIS.filter(s => !s.isBreak && !s.isSholat);
+      document.getElementById("inJamKe").innerHTML = slots.map(s => `<option value="${s.no}" data-mulai="${s.mulai}" data-selesai="${s.selesai}">Jam Ke-${s.no} (${s.label})</option>`).join("");
+    }
+
+    // ================= KOP SURAT & PEJABAT GLOBAL =================
     async function muatKopGlobal() {
       try {
         const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
         const json = await res.json();
         if (json.success && json.pengaturan) kopConfig = { ...kopConfig, ...json.pengaturan };
       } catch (e) {}
-      document.getElementById("kopJadwalBox").innerHTML = buildKopHtml();
+      const html = buildKopHtml();
+      document.getElementById("kopJadwalBox").innerHTML = html;
+      document.getElementById("kopJadwalTutorBox").innerHTML = html;
+      updateTtdFooter();
     }
 
     function buildKopHtml() {
       if (kopConfig.kop_mode === "GAMBAR_UTUH" && kopConfig.kop_gambar_url) {
         return `<div style="text-align:center; border-bottom:2pt solid #0a5c48; padding-bottom:4px; margin-bottom:8px;"><img src="${kopConfig.kop_gambar_url}" style="width:100%; max-height:28mm; object-fit:contain;" /></div>`;
       }
-      return `<table style="width:100%; border-collapse:collapse; border-bottom:2pt solid #0a5c48; margin-bottom:8px;">
+      const w = Number(kopConfig.kop_logo_width || 64);
+      return `<table style="width:100%; border-collapse:collapse; border-bottom:2.5pt solid #0a5c48; margin-bottom:8px;">
         <tr>
-          <td style="width:72px; text-align:center; border:0; padding:2px;"><img src="${kopConfig.kop_logo_url || 'logo-pkbm.png'}" width="58" /></td>
+          <td style="width:${w+12}px; text-align:center; border:0; padding:2px;"><img src="${kopConfig.kop_logo_url || 'logo-pkbm.png'}" width="${w}" style="width:${w}px; height:auto;" /></td>
           <td style="text-align:center; border:0; padding:2px;">
-            <div style="font-size:10pt; font-weight:bold; color:#0d7a5f;">${escapeHtml(kopConfig.kop_baris1)}</div>
-            <div style="font-size:12pt; font-weight:bold; color:#0a5c48;">${escapeHtml(kopConfig.kop_baris2)}</div>
+            <div style="font-size:10.5pt; font-weight:bold; color:#0d7a5f;">${escapeHtml(kopConfig.kop_baris1)}</div>
+            <div style="font-size:13pt; font-weight:900; color:#0a5c48;">${escapeHtml(kopConfig.kop_baris2)}</div>
             <div style="font-size:8.5pt; color:#374151;">${escapeHtml(kopConfig.kop_baris3)}</div>
           </td>
         </tr>
       </table>`;
     }
 
+    function updateTtdFooter() {
+      const jg = document.getElementById("filJenjang").value;
+      document.getElementById("lblKaurUnit").textContent = "Kepala Urusan " + jg;
+      document.getElementById("txtNamaKaur").textContent = kopConfig.kaur_nama || "( ........................................ )";
+      document.getElementById("txtNamaKurikulum").textContent = kopConfig.kurikulum_nama || "( ........................................ )";
+      document.getElementById("txtNamaKepala").textContent = kopConfig.kepala_pkbm || "( ........................................ )";
+      const tgl = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+      document.getElementById("txtKotaTgl").textContent = `${kopConfig.kota_tanggal_cetak || "Sidoarjo"}, ${tgl}`;
+    }
+
+    function bukaModalKop() {
+      document.getElementById("kopModeSel").value = kopConfig.kop_mode || "LOGO_TEKS";
+      document.getElementById("kopKota").value = kopConfig.kota_tanggal_cetak || "Sidoarjo";
+      document.getElementById("kopLogoW").value = Number(kopConfig.kop_logo_width || 64);
+      document.getElementById("kopB1").value = kopConfig.kop_baris1 || "";
+      document.getElementById("kopB2").value = kopConfig.kop_baris2 || "";
+      document.getElementById("kopB3").value = kopConfig.kop_baris3 || "";
+      document.getElementById("kopKepala").value = kopConfig.kepala_pkbm || "";
+      document.getElementById("kopKurikulum").value = kopConfig.kurikulum_nama || "";
+      document.getElementById("kopKaur").value = kopConfig.kaur_nama || "";
+      onKopModeChange();
+      document.getElementById("modalKopGlobal").style.display = "flex";
+    }
+    function tutupModalKop() { document.getElementById("modalKopGlobal").style.display = "none"; }
+    function onKopModeChange() {
+      const m = document.getElementById("kopModeSel").value;
+      document.getElementById("boxKopTeks").style.display = m === "LOGO_TEKS" ? "block" : "none";
+      document.getElementById("boxKopUtuh").style.display = m === "GAMBAR_UTUH" ? "block" : "none";
+    }
+
+    async function uploadKopAset(ev, tipe) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const b64 = String(reader.result).split(",")[1];
+        const res = await fetch(API_URL, {
+          method: "POST", headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "upload_aset_kop_surat", fileName: tipe + "_" + Date.now() + ".png", mimeType: file.type || "image/png", base64Data: b64 })
+        });
+        const json = await res.json();
+        if (json.success && json.url) {
+          if (tipe === "LOGO") kopConfig.kop_logo_url = json.url; else kopConfig.kop_gambar_url = json.url;
+          alert("✅ Gambar berhasil diunggah! Klik Simpan Pengaturan Global.");
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function simpanKopGlobal() {
+      kopConfig.kop_mode = document.getElementById("kopModeSel").value;
+      kopConfig.kota_tanggal_cetak = document.getElementById("kopKota").value.trim() || "Sidoarjo";
+      kopConfig.kop_logo_width = document.getElementById("kopLogoW").value;
+      kopConfig.kop_baris1 = document.getElementById("kopB1").value.trim();
+      kopConfig.kop_baris2 = document.getElementById("kopB2").value.trim();
+      kopConfig.kop_baris3 = document.getElementById("kopB3").value.trim();
+      kopConfig.kepala_pkbm = document.getElementById("kopKepala").value.trim();
+      kopConfig.kurikulum_nama = document.getElementById("kopKurikulum").value.trim();
+      kopConfig.kaur_nama = document.getElementById("kopKaur").value.trim();
+
+      const res = await fetch(API_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "simpan_pengaturan_raport", pengaturan: kopConfig })
+      });
+      const json = await res.json();
+      alert(json.success ? "✅ Pengaturan Kop Surat & Pejabat Global tersimpan!" : "Gagal: " + json.message);
+      if (json.success) { tutupModalKop(); muatKopGlobal(); }
+    }
+
+    // ================= DATA TUTOR & PROFIL MENGAJAR =================
     async function muatDaftarTutor() {
       try {
         const res = await fetch(`${API_URL}?action=get_all_tutor`);
         const json = await res.json();
         allTutors = (json.success && json.data) ? json.data : [];
-        document.getElementById("inTutor").innerHTML = allTutors.map(t =>
-          `<option value="${escapeHtml(t.nip)}" data-nama="${escapeHtml(t.nama)}">${escapeHtml(t.nama)} (${escapeHtml(t.unit || '-')})${t.mapelDiampu ? ' — ' + escapeHtml(t.mapelDiampu) : ''}</option>`
-        ).join("");
+        const opts = allTutors.map(t => `<option value="${escapeHtml(t.nip)}" data-nama="${escapeHtml(t.nama)}">${escapeHtml(t.nama)} (${escapeHtml(t.unit || '-')})${t.mapelDiampu ? ' — ' + escapeHtml(t.mapelDiampu) : ''}</option>`).join("");
+        document.getElementById("inTutor").innerHTML = opts;
+
+        const filTut = document.getElementById("filTutorView");
+        if (isAdminJadwal) {
+          filTut.innerHTML = opts;
+        } else if (userMode === "TUTOR" && currentUser) {
+          filTut.innerHTML = `<option value="${escapeHtml(currentUser.username)}">${escapeHtml(currentUser.nama)}</option>`;
+        }
         renderTabelProfilTutor();
       } catch (e) {}
     }
 
     function renderTabelProfilTutor() {
-      const tbody = document.getElementById("tbodyProfilTutor");
-      tbody.innerHTML = allTutors.map((t, idx) => `
+      document.getElementById("tbodyProfilTutor").innerHTML = allTutors.map((t, idx) => `
         <tr>
           <td><b>${escapeHtml(t.nama)}</b><br><small style="color:var(--muted);">${escapeHtml(t.nip)} • ${escapeHtml(t.unit || '-')}</small></td>
-          <td><input type="text" id="mp_${idx}" value="${escapeHtml(t.mapelDiampu || '')}" placeholder="Cth: Matematika, IPA, Tahfidz"></td>
-          <td><input type="text" id="kl_${idx}" value="${escapeHtml(t.kelasDiampu || '')}" placeholder="Cth: Paket A Kls 4-6, Paket B"></td>
+          <td><input type="text" id="mp_${idx}" value="${escapeHtml(t.mapelDiampu || '')}" placeholder="Cth: MTK, IPAS, TAHFIZH"></td>
+          <td><input type="text" id="kl_${idx}" value="${escapeHtml(t.kelasDiampu || '')}" placeholder="Cth: Paket A Kls 4-6"></td>
           <td><button type="button" class="btn btn-green" style="padding:6px 10px; font-size:12px;" onclick="simpanProfilTutor(${idx})">💾 Simpan</button></td>
         </tr>
       `).join("");
@@ -355,60 +624,103 @@
 
     async function simpanProfilTutor(idx) {
       const t = allTutors[idx];
-      const mapelDiampu = document.getElementById(`mp_${idx}`).value.trim();
-      const kelasDiampu = document.getElementById(`kl_${idx}`).value.trim();
       const res = await fetch(API_URL, {
         method: "POST", headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ action: "simpan_profil_mengajar_tutor", nip: t.nip, mapelDiampu, kelasDiampu })
+        body: JSON.stringify({
+          action: "simpan_profil_mengajar_tutor", nip: t.nip,
+          mapelDiampu: document.getElementById(`mp_${idx}`).value.trim(),
+          kelasDiampu: document.getElementById(`kl_${idx}`).value.trim()
+        })
       });
       const json = await res.json();
       alert(json.success ? "✅ " + json.message : "Gagal: " + json.message);
       if (json.success) muatDaftarTutor();
     }
 
+    // ================= JADWAL PELAJARAN PER KELAS (MATRIKS RESMI) =================
     async function muatJadwal() {
+      const ta = document.getElementById("filTA").value;
+      const sem = document.getElementById("filSem").value;
+      try {
+        const res = await fetch(`${API_URL}?action=get_jadwal_pelajaran&tahunAjaran=${encodeURIComponent(ta)}&semester=${encodeURIComponent(sem)}`);
+        const json = await res.json();
+        allJadwalSemester = (json.success && json.data) ? json.data : [];
+      } catch (e) { allJadwalSemester = []; }
+      renderMatriksKelas();
+      if (activeTab === "TUTOR") renderJadwalTutor();
+      if (activeTab === "REKAP") renderRekapTotalDanBentrok();
+    }
+
+    function cariSlot(listKelas, hariTarget, jamMulaiTarget) {
+      return listKelas.find(x =>
+        (x.hari.toLowerCase() === hariTarget.toLowerCase() || (hariTarget === "Jumat" && x.hari.toLowerCase() === "jum'at")) &&
+        String(x.jamMulai).replace(".", ":") === jamMulaiTarget
+      ) || null;
+    }
+
+    function formatCellJadwal(slot) {
+      if (!slot) return `<span style="color:#cbd5e1;">-</span>`;
+      const delBtn = isAdminJadwal ? `<br><button type="button" class="btn-red no-print" style="margin-top:2px;" onclick="hapusSlot('${slot.idJadwal}')">✕</button>` : "";
+      return `<b>${escapeHtml(slot.mapel)}</b><div style="font-size:10px; color:#475569;">${escapeHtml(slot.tutorNama)}</div>${delBtn}`;
+    }
+
+    function renderMatriksKelas() {
       const ta = document.getElementById("filTA").value;
       const sem = document.getElementById("filSem").value;
       const jg = document.getElementById("filJenjang").value;
       const kls = document.getElementById("filKelas").value;
 
-      document.getElementById("judulJadwal").textContent = `JADWAL PELAJARAN ${jg.toUpperCase()} — ${kls.toUpperCase()}`;
-      document.getElementById("subJudulJadwal").textContent = `Tahun Pelajaran ${ta} • Semester ${sem}`;
+      document.getElementById("judulJadwalKelas").textContent = `JADWAL PELAJARAN ${jg.toUpperCase()} — ${kls.toUpperCase()}`;
+      document.getElementById("subJudulJadwalKelas").textContent = `Tahun Pelajaran ${ta} • Semester ${sem}`;
+      const wali = document.getElementById("inWaliKelas").value.trim() || "-";
+      document.getElementById("txtWaliKelas").textContent = `WALI KELAS: ${wali.toUpperCase()}`;
+      updateTtdFooter();
 
-      const tbody = document.getElementById("tbodyJadwal");
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">⏳ Memuat jadwal...</td></tr>';
+      const listKelas = allJadwalSemester.filter(x => x.jenjang === jg && x.kelas === kls);
+      let html = "";
 
-      try {
-        const res = await fetch(`${API_URL}?action=get_jadwal_pelajaran&tahunAjaran=${encodeURIComponent(ta)}&semester=${encodeURIComponent(sem)}`);
-        const json = await res.json();
-        allJadwalSemester = (json.success && json.data) ? json.data : [];
+      for (let i = 0; i < SLOTS_SENIN_KAMIS.length; i++) {
+        const sSK = SLOTS_SENIN_KAMIS[i];
+        const sJM = SLOTS_JUMAT[i];
 
-        const filtered = allJadwalSemester.filter(x => x.jenjang === jg && x.kelas === kls);
-        filtered.sort((a, b) => (URUTAN_HARI[a.hari] || 9) - (URUTAN_HARI[b.hari] || 9) || a.jamMulai.localeCompare(b.jamMulai));
-
-        if (!filtered.length) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Belum ada jadwal untuk kelas ini.</td></tr>';
-          return;
+        if (sSK.isBreak) {
+          html += `<tr class="row-break">
+            <td class="col-jam">${sSK.no}</td><td class="col-wkt">${sSK.label}</td>
+            <td colspan="4">${sSK.breakText}</td>
+            <td class="col-wkt">${sJM.label}</td><td>${sJM.breakText}</td>
+          </tr>`;
+          continue;
+        }
+        if (sSK.isSholat) {
+          html += `<tr class="row-sholat">
+            <td class="col-jam">${sSK.no}</td><td class="col-wkt">${sSK.label}</td>
+            <td colspan="4">${sSK.sholatText}</td>
+            <td colspan="2">${sJM.sholatText}</td>
+          </tr>`;
+          continue;
         }
 
-        tbody.innerHTML = filtered.map(r => `
-          <tr>
-            <td><b>${escapeHtml(r.hari)}</b></td>
-            <td style="white-space:nowrap;">${escapeHtml(r.jamMulai)} – ${escapeHtml(r.jamSelesai)}</td>
-            <td><b>${escapeHtml(r.mapel)}</b></td>
-            <td>${escapeHtml(r.tutorNama)}</td>
-            <td>${escapeHtml(r.ruang)}</td>
-            <td class="no-print admin-only" style="text-align:center;"><button type="button" class="btn-red" onclick="hapusSlotJadwal('${r.idJadwal}')">Hapus</button></td>
-          </tr>
-        `).join("");
-      } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red;">Gagal memuat jadwal.</td></tr>';
+        const cSen = formatCellJadwal(cariSlot(listKelas, "Senin", sSK.mulai));
+        const cSel = formatCellJadwal(cariSlot(listKelas, "Selasa", sSK.mulai));
+        const cRab = formatCellJadwal(cariSlot(listKelas, "Rabu", sSK.mulai));
+        const cKam = formatCellJadwal(cariSlot(listKelas, "Kamis", sSK.mulai));
+        const cJum = sJM.mulai ? formatCellJadwal(cariSlot(listKelas, "Jumat", sJM.mulai)) : "";
+
+        html += `<tr>
+          <td class="col-jam">${sSK.no}</td><td class="col-wkt">${sSK.label}</td>
+          <td>${cSen}</td><td>${cSel}</td><td>${cRab}</td><td>${cKam}</td>
+          <td class="col-wkt">${sJM.label}</td><td>${cJum}</td>
+        </tr>`;
       }
+      document.getElementById("tbodyMatriksKelas").innerHTML = html;
     }
 
     async function simpanSlotJadwal() {
-      const selTutor = document.getElementById("inTutor");
-      const opt = selTutor.options[selTutor.selectedIndex];
+      const selJam = document.getElementById("inJamKe");
+      const optJam = selJam.options[selJam.selectedIndex];
+      const selTut = document.getElementById("inTutor");
+      const optTut = selTut.options[selTut.selectedIndex];
+
       const payload = {
         action: "simpan_jadwal_pelajaran",
         tahunAjaran: document.getElementById("filTA").value,
@@ -416,93 +728,137 @@
         jenjang: document.getElementById("filJenjang").value,
         kelas: document.getElementById("filKelas").value,
         hari: document.getElementById("inHari").value,
-        jamMulai: document.getElementById("inMulai").value,
-        jamSelesai: document.getElementById("inSelesai").value,
+        jamMulai: optJam.getAttribute("data-mulai"),
+        jamSelesai: optJam.getAttribute("data-selesai"),
         mapel: document.getElementById("inMapel").value.trim(),
-        tutorNip: opt ? opt.value : "",
-        tutorNama: opt ? opt.getAttribute("data-nama") : "",
+        tutorNip: optTut ? optTut.value : "",
+        tutorNama: optTut ? optTut.getAttribute("data-nama") : "",
         ruang: document.getElementById("inRuang").value.trim() || "-"
       };
       if (!payload.mapel) { alert("Isi nama Mata Pelajaran terlebih dahulu."); return; }
 
       const btn = document.getElementById("btnTambahJadwal");
-      btn.disabled = true; btn.textContent = "⏳ Memeriksa bentrok & menyimpan...";
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa bentrok...";
       try {
         const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
         const json = await res.json();
         alert((json.success ? "✅ " : "⚠️ ") + json.message);
         if (json.success) { document.getElementById("inMapel").value = ""; muatJadwal(); }
       } finally {
-        btn.disabled = false; btn.textContent = "💾 Simpan ke Jadwal (Cek Bentrok Otomatis)";
+        btn.disabled = false; btn.textContent = "💾 Simpan Slot (Cek Bentrok)";
       }
     }
 
-    async function hapusSlotJadwal(idJadwal) {
+    async function hapusSlot(idJadwal) {
       if (!confirm("Hapus slot jadwal ini?")) return;
       const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "hapus_jadwal_pelajaran", idJadwal }) });
       const json = await res.json();
       if (json.success) muatJadwal();
     }
 
-    function hitungDurasiJam(mulai, selesai) {
-      const [h1, m1] = String(mulai || "00:00").split(":").map(Number);
-      const [h2, m2] = String(selesai || "00:00").split(":").map(Number);
+    // ================= TAB 2: JADWAL MENGAJAR TUTOR =================
+    function hitungDurasiJam(m, s) {
+      const [h1, m1] = String(m || "00:00").split(":").map(Number);
+      const [h2, m2] = String(s || "00:00").split(":").map(Number);
       return Math.max(0, ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60);
     }
 
-    function renderRekapBeban() {
+    function renderJadwalTutor() {
+      const sel = document.getElementById("filTutorView");
+      const nip = sel.value;
+      const nama = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text.split(" (")[0] : "-";
+      document.getElementById("judulJadwalTutor").textContent = `JADWAL MENGAJAR — ${nama.toUpperCase()}`;
+      document.getElementById("subJudulJadwalTutor").textContent = `Tahun Pelajaran ${document.getElementById("filTA").value} • Semester ${document.getElementById("filSem").value}`;
+
+      const list = allJadwalSemester.filter(x => String(x.tutorNip).toLowerCase() === String(nip).toLowerCase())
+        .sort((a, b) => (URUTAN_HARI[a.hari] || 9) - (URUTAN_HARI[b.hari] || 9) || a.jamMulai.localeCompare(b.jamMulai));
+
+      let totalJam = 0;
+      list.forEach(x => totalJam += hitungDurasiJam(x.jamMulai, x.jamSelesai));
+      document.getElementById("statSesiTutor").value = `${list.length} Sesi / Pekan`;
+      document.getElementById("statJamTutor").value = `${totalJam.toFixed(1)} Jam / Pekan`;
+
+      document.getElementById("tbodyJadwalTutor").innerHTML = list.length
+        ? list.map(r => `<tr><td><b>${escapeHtml(r.hari)}</b></td><td>${escapeHtml(r.jamMulai)} – ${escapeHtml(r.jamSelesai)}</td><td><b>${escapeHtml(r.jenjang)}</b> • ${escapeHtml(r.kelas)}</td><td><b>${escapeHtml(r.mapel)}</b></td><td>${escapeHtml(r.ruang)}</td></tr>`).join("")
+        : '<tr><td colspan="5" style="text-align:center; color:#64748b;">Belum ada jadwal mengajar pada semester ini.</td></tr>';
+    }
+
+    // ================= TAB 3: REKAP TOTAL & RADAR BENTROK =================
+    function renderRekapTotalDanBentrok() {
+      const bentrokList = [];
+      for (let i = 0; i < allJadwalSemester.length; i++) {
+        for (let j = i + 1; j < allJadwalSemester.length; j++) {
+          const a = allJadwalSemester[i], b = allJadwalSemester[j];
+          if (a.tutorNip.toLowerCase() === b.tutorNip.toLowerCase() && a.hari === b.hari) {
+            if (a.jamMulai < b.jamSelesai && a.jamSelesai > b.jamMulai) {
+              bentrokList.push(`<b>${escapeHtml(a.tutorNama)}</b> bentrok pada <b>${a.hari}</b>: ${a.kelas} (${a.jamMulai}–${a.jamSelesai}) vs ${b.kelas} (${b.jamMulai}–${b.jamSelesai})`);
+            }
+          }
+        }
+      }
+      const boxB = document.getElementById("boxStatusBentrok");
+      boxB.innerHTML = bentrokList.length
+        ? `<div class="alert-bentrok"><b>🚨 DITEMUKAN ${bentrokList.length} BENTROK JADWAL:</b><br>• ${bentrokList.join("<br>• ")}</div>`
+        : `<div class="alert-aman">✅ AMAN — Tidak ada bentrok jadwal mengajar lintas kelas pada semester ini.</div>`;
+
       const map = {};
       allJadwalSemester.forEach(j => {
         if (!map[j.tutorNip]) map[j.tutorNip] = { nama: j.tutorNama, sesi: 0, jam: 0, detail: [] };
         map[j.tutorNip].sesi++;
         map[j.tutorNip].jam += hitungDurasiJam(j.jamMulai, j.jamSelesai);
-        map[j.tutorNip].detail.push(`${j.hari} ${j.jamMulai} (${j.kelas}: ${j.mapel})`);
+        map[j.tutorNip].detail.push(`${j.hari} ${j.jamMulai}–${j.jamSelesai} | ${j.kelas}: <b>${escapeHtml(j.mapel)}</b>`);
       });
-      const rows = Object.values(map);
-      document.getElementById("tbodyBebanTutor").innerHTML = rows.length
-        ? rows.map(r => `<tr><td><b>${escapeHtml(r.nama)}</b></td><td>${r.sesi} Sesi</td><td><b>${r.jam.toFixed(1)} Jam</b></td><td>${r.detail.map(escapeHtml).join("<br>")}</td></tr>`).join("")
-        : '<tr><td colspan="4" style="text-align:center; color:#64748b;">Belum ada jadwal tersimpan pada semester ini.</td></tr>';
+      const arr = Object.values(map);
+      document.getElementById("tbodyRekapTotal").innerHTML = arr.length
+        ? arr.map(r => `<tr><td><b>${escapeHtml(r.nama)}</b></td><td>${r.sesi} Sesi</td><td><b>${r.jam.toFixed(1)} Jam</b></td><td>${r.detail.join("<br>")}</td></tr>`).join("")
+        : '<tr><td colspan="4" style="text-align:center; color:#64748b;">Belum ada data jadwal pada semester ini.</td></tr>';
     }
 
-    function downloadJadwalDoc() {
-      const ta = document.getElementById("filTA").value;
-      const sem = document.getElementById("filSem").value;
-      const jg = document.getElementById("filJenjang").value;
-      const kls = document.getElementById("filKelas").value;
-      const filtered = allJadwalSemester.filter(x => x.jenjang === jg && x.kelas === kls)
-        .sort((a, b) => (URUTAN_HARI[a.hari] || 9) - (URUTAN_HARI[b.hari] || 9) || a.jamMulai.localeCompare(b.jamMulai));
+    // ================= UNDUH .DOC (BISA OLEH TUTOR & WALISANTRI) =================
+    function downloadAktifDoc() {
+      const areaId = (activeTab === "TUTOR") ? "areaCetakTutor" : "areaCetakKelas";
+      const clone = document.getElementById(areaId).cloneNode(true);
+      clone.querySelectorAll(".no-print").forEach(el => el.remove());
 
-      const rowsHtml = filtered.map(r => `<tr><td><b>${escapeHtml(r.hari)}</b></td><td>${escapeHtml(r.jamMulai)} – ${escapeHtml(r.jamSelesai)}</td><td><b>${escapeHtml(r.mapel)}</b></td><td>${escapeHtml(r.tutorNama)}</td><td>${escapeHtml(r.ruang)}</td></tr>`).join("");
+      const ta = document.getElementById("filTA").value.replace("/", "-");
+      const kls = document.getElementById("filKelas").value.replace(/\s+/g, "_");
+      const fname = (activeTab === "TUTOR") ? `Jadwal_Mengajar_Tutor_${ta}.doc` : `Jadwal_Pelajaran_${kls}_${ta}.doc`;
+
       const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>
-        @page Section1 { size: 29.7cm 21cm; mso-page-orientation: landscape; margin: 1cm; }
-        div.Section1 { page: Section1; }
-        body { font-family: Calibri, Arial, sans-serif; font-size: 10pt; }
-        table.j { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        table.j th, table.j td { border: 1px solid #475569; padding: 5px 7px; }
-        table.j th { background: #eef8f4; color: #0a5c48; }
-      </style></head><body><div class="Section1">
-        ${buildKopHtml()}
-        <div style="text-align:center; font-weight:bold; font-size:12pt; color:#0a5c48;">JADWAL PELAJARAN ${escapeHtml(jg.toUpperCase())} — ${escapeHtml(kls.toUpperCase())}</div>
-        <div style="text-align:center; font-size:10pt; margin-bottom:8px;">Tahun Pelajaran ${escapeHtml(ta)} • Semester ${escapeHtml(sem)}</div>
-        <table class="j"><tr><th>Hari</th><th>Waktu</th><th>Mata Pelajaran</th><th>Tutor Pengajar</th><th>Ruang / Ket.</th></tr>${rowsHtml}</table>
-        <table style="width:100%; margin-top:20px; border:0;"><tr>
-          <td style="width:50%; text-align:center; border:0;">Kepala PKBM Pelita Aushaf Indonesia<br><br><br><b>( ${escapeHtml(kopConfig.kepala_pkbm || "................................")} )</b></td>
-          <td style="width:50%; text-align:center; border:0;">Kaur Kurikulum<br><br><br><b>( ${escapeHtml(kopConfig.kurikulum_nama || "................................")} )</b></td>
-        </tr></table>
-      </div></body></html>`;
+        @page { size: A4 portrait; margin: 1.1cm; }
+        body { font-family: Calibri, Arial, sans-serif; font-size: 9pt; color: #1f2937; }
+        table { width: 100%; border-collapse: collapse; }
+        table.tbl-resmi th, table.tbl-resmi td { border: 1px solid #334155; padding: 4px 3px; text-align: center; font-size: 8.5pt; }
+        table.tbl-resmi th { background: #0d7a5f; color: #fff; }
+        table.tbl th, table.tbl td { border: 1px solid #94a3b8; padding: 4px 6px; font-size: 8.5pt; }
+        .row-break td { background: #fef3c7; font-weight: bold; }
+        .row-sholat td { background: #e0f2fe; font-weight: bold; }
+      </style></head><body>${clone.innerHTML}</body></html>`;
 
       const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url; a.download = `Jadwal_${jg}_${kls}_${sem}.doc`;
+      a.href = url; a.download = fname;
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    // Inisialisasi
     isiOpsiKelas();
+    sesuaikanSlotJam();
+    if (userMode === "SISWA" && currentUser) {
+      const jgSel = document.getElementById("filJenjang");
+      for (let o of jgSel.options) {
+        if (String(currentUser.jenjang || "").toLowerCase().includes(o.value.toLowerCase())) { jgSel.value = o.value; break; }
+      }
+      isiOpsiKelas();
+      const kSel = document.getElementById("filKelas");
+      for (let o of kSel.options) {
+        if (String(currentUser.kelas || "").toLowerCase() === o.value.toLowerCase()) { kSel.value = o.value; break; }
+      }
+    }
     muatKopGlobal();
-    muatDaftarTutor();
-    muatJadwal();
+    muatDaftarTutor().then(() => muatJadwal());
   </script>
 </body>
 </html>
