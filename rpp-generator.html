@@ -59,15 +59,45 @@
     .modal-box { background: #fff; width: 100%; max-width: 880px; max-height: 92vh; overflow-y: auto; border-radius: 22px; padding: 22px; position: relative; }
     .modal-close { position: absolute; right: 16px; top: 16px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
 
-    .page-break { page-break-after: always; }
-    .page-break:last-child { page-break-after: auto; }
+    /* PEMISAH HALAMAN ANTAR BAB (DI LAYAR & SAAT PRINT) */
+    .rpm-bab-page {
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .rpm-bab-page:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      page-break-after: auto;
+      break-after: auto;
+    }
+    .pemisah-halaman-screen {
+      margin: 26px 0 6px;
+      border-top: 2.5px dashed #94a3b8;
+      text-align: center;
+      position: relative;
+    }
+    .pemisah-halaman-screen span {
+      position: relative;
+      top: -11px;
+      background: #f1f5f9;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
 
     @media print {
       @page { size: A4 portrait; margin: var(--print-margin); }
       body { background: #fff; }
-      .no-print { display: none !important; }
+      .no-print, .pemisah-halaman-screen { display: none !important; }
       .wrap { max-width: 100%; margin: 0; padding: 0; }
       .panel, .preview-doc { border: 0; box-shadow: none; padding: 0; margin: 0; }
+      .rpm-bab-page { padding-bottom: 0; margin-bottom: 0; page-break-after: always; break-after: page; }
+      .rpm-bab-page:last-child { page-break-after: auto; break-after: auto; }
     }
   </style>
 </head>
@@ -146,10 +176,10 @@
           <div><label>Acuan CP / BSKAP</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
         </div>
 
-        <!-- CADANGAN TEMPEL TEKS DAFTAR ISI (JIKA PDF HASIL SCAN GAMBAR) -->
+        <!-- CADANGAN TEMPEL TEKS DAFTAR ISI -->
         <div id="boxTempelDaftarIsi" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:12px; margin-top:10px;">
           <b style="color:#92400e; font-size:13px;">📋 Ekstrak Cepat dari Teks Daftar Isi (Cadangan jika PDF berupa scan gambar)</b>
-          <textarea id="txtDaftarIsiManual" placeholder="Tempel daftar isi buku di sini, contoh:&#10;Bab 1 Mari Kenali Hewan di Sekitar Kita&#10;Topik A: Ada Hewan Apa Saja?&#10;Bab 2 Ayo, Mengenal Siklus pada Makhluk Hidup"></textarea>
+          <textarea id="txtDaftarIsiManual" placeholder="Tempel daftar isi buku di sini..."></textarea>
           <div style="margin-top:6px; display:flex; gap:8px;">
             <button type="button" onclick="prosesTeksDaftarIsiManual()" class="btn btn-amber" style="padding:6px 12px; font-size:12px;">⚡ Pecah Jadi Daftar Bab Otomatis</button>
             <button type="button" onclick="document.getElementById('boxTempelDaftarIsi').style.display='none'" class="btn btn-white" style="border:1px solid #cbd5e1; padding:6px 10px; font-size:12px;">Tutup</button>
@@ -468,12 +498,10 @@
         const raw = bersihkanJudulBaris(lines[i]);
         if (raw.length < 4 || SKIP_JUDUL_REGEX.test(raw)) continue;
 
-        // Pola Bab / Unit / Tema / Pelajaran
         const mBab = raw.match(/^(?:BAB|Bab|UNIT|Unit|TEMA|Tema|PELAJARAN|Pelajaran)\s+([0-9]+|[IVX]+)\s*[:.\-–]?\s*(.*)$/i);
         if (mBab) {
           const nomor = mBab[1].toUpperCase();
           let judulSisa = (mBab[2] || "").trim();
-          // Jika judul bab terpecah ke baris berikutnya
           if (judulSisa.length < 4 && i + 1 < lines.length) {
             const nextLine = bersihkanJudulBaris(lines[i + 1]);
             if (nextLine.length >= 4 && !/^(?:BAB|Bab|Topik|Subbab|UNIT|TEMA)/i.test(nextLine)) {
@@ -495,7 +523,6 @@
           continue;
         }
 
-        // Pola Topik A / Subbab A / A. ... di bawah Bab aktif
         if (currentBab) {
           const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab)\s+([A-Z0-9]+)\s*[:.\-–]?\s*(.+)$/i);
           if (mTopik) {
@@ -564,7 +591,6 @@
         });
         const pdf = await loadingTask.promise;
 
-        // LAPIS 1: Cek Outline / Bookmark PDF bawaan Buku Kemendikbud
         let ditemukan = [];
         try {
           const outline = await pdf.getOutline();
@@ -588,7 +614,6 @@
           }
         } catch (eOutline) {}
 
-        // LAPIS 2: Scan teks halaman Daftar Isi (Halaman 1 s.d. 25, diperluas jika perlu)
         let totalKarakter = 0;
         if (!ditemukan.length) {
           const batasHal = Math.min(pdf.numPages, 25);
@@ -631,7 +656,7 @@
       if (!lines.length) { alert("Tempel teks daftar isi terlebih dahulu."); return; }
       let parsed = ekstrakBabDariBaris(lines);
       if (!parsed.length) {
-        parsed = lines.map((l, i) => ({
+        parsed = lines.map((l) => ({
           judul: bersihkanJudulBaris(l),
           idePokok: `Memahami konsep inti dan penerapan pada ${bersihkanJudulBaris(l)}.`
         }));
@@ -710,8 +735,12 @@
       const tutor = document.getElementById("pdfTutor").value.trim() || (activeTutor ? activeTutor.nama : "Guru / Tutor");
       const kop = buildKopHtml();
 
-      document.getElementById("previewRppPdf").innerHTML = modulRpmList.map(m => `
-        <div class="page-break">
+      document.getElementById("previewRppPdf").innerHTML = modulRpmList.map((m, idx) => {
+        const isLast = idx === modulRpmList.length - 1;
+        const pageBreakDoc = isLast ? "" : `<br clear="all" style="page-break-before:always; mso-special-character:line-break;" />`;
+        const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Bab Berikutnya Dimulai di Halaman Baru</span></div>`;
+        return `
+        <div class="rpm-bab-page">
           ${kop}
           <div style="text-align:center; font-weight:900; font-size:13pt; color:#0a5c48;">RENCANA PEMBELAJARAN MENDALAM (RPM)</div>
           <div style="text-align:center; font-size:10pt; font-weight:700; margin-bottom:8px;">${esc(mapel.toUpperCase())} • ${esc(kls)} • TA ${esc(ta)} (${esc(sem)})</div>
@@ -760,8 +789,9 @@
               <td style="width:50%; border:0;">${esc(kopConfig.kota_tanggal_cetak || "Sidoarjo")}, ................ 2026<br>Guru / Tutor<br><br><br><b>( ${esc(tutor)} )</b></td>
             </tr>
           </table>
-        </div>
-      `).join("");
+          ${pemisahLayar}
+        </div>${pageBreakDoc}`;
+      }).join("");
     }
 
     // ================= MODIFIKASI / EDIT RPM & LKPD =================
@@ -892,7 +922,9 @@
     }
 
     function downloadDoc(elId, baseName) {
-      const htmlContent = document.getElementById(elId).innerHTML;
+      const clone = document.getElementById(elId).cloneNode(true);
+      clone.querySelectorAll(".no-print, .pemisah-halaman-screen").forEach(el => el.remove());
+      const htmlContent = clone.innerHTML;
       const margin = document.getElementById("kopMarginSel") ? document.getElementById("kopMarginSel").value : "1.2cm";
       const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>@page { size: A4 portrait; margin: ${margin}; } body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; } table.rpp-tbl { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; } table.rpp-tbl td, table.rpp-tbl th { border: 1px solid #64748b; padding: 5px 7px; vertical-align: top; } table.rpp-tbl th { background: #0d7a5f; color: #fff; } .lbl-cell { width: 28%; background: #eef8f4; font-weight: bold; color: #0a5c48; }</style></head><body>${htmlContent}</body></html>`;
       const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
