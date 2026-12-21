@@ -167,6 +167,7 @@
       <a href="index.html" class="btn-nav">← Beranda Website</a>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
         <a href="kaldik.html" id="btnNavKaldik" class="btn-nav" style="display:none;">📅 Kaldik</a>
+        <a href="jadwal-belajar.html" id="btnNavJadwal" class="btn-nav" style="display:none;">🗓️ Jadwal</a>
         <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
         <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
@@ -251,6 +252,18 @@
           </div>
           <div class="card-actions">
             <a href="kaldik.html" id="btnKaldikCard" class="btn-action">Lihat Kalender Akademik →</a>
+          </div>
+        </div>
+
+        <!-- 0C. JADWAL PELAJARAN & PENUGASAN TUTOR -->
+        <div class="tutor-card" id="cardJadwalBelajar" style="border: 2px solid #0284c7; background: #f0f9ff;">
+          <div>
+            <div class="tutor-card-icon" style="background:#e0f2fe; color:#0369a1;">🗓️</div>
+            <h3 style="color:#0369a1;">Jadwal Pelajaran &amp; Mengajar</h3>
+            <p id="descJadwalCard">Lihat jadwal pelajaran per kelas &amp; jadwal mengajar Anda (siap unduh .doc &amp; print A4).</p>
+          </div>
+          <div class="card-actions">
+            <a href="jadwal-belajar.html" id="btnJadwalCard" class="btn-action" style="background:#0284c7;">Lihat Jadwal Mengajar →</a>
           </div>
         </div>
 
@@ -1729,6 +1742,15 @@
       } else {
         document.getElementById("descKaldikCard").textContent = "Lihat jadwal Kalender Akademik 12 bulan & agenda kegiatan PKBM (Mode Lihat Saja).";
         document.getElementById("btnKaldikCard").textContent = "Lihat Kalender Akademik →";
+      }
+      document.getElementById("cardJadwalBelajar").style.display = "flex";
+      document.getElementById("btnNavJadwal").style.display = "inline-flex";
+      if (hak.kaldik) {
+        document.getElementById("descJadwalCard").textContent = "Susun jadwal pelajaran kelas, atur penugasan tutor anti-bentrok, rekap beban jam, & unduh .doc.";
+        document.getElementById("btnJadwalCard").textContent = "Kelola Jadwal & Plotting Tutor →";
+      } else {
+        document.getElementById("descJadwalCard").textContent = "Lihat jadwal pelajaran per kelas & jadwal mengajar pribadi Anda (siap unduh .doc & print).";
+        document.getElementById("btnJadwalCard").textContent = "Lihat Jadwal Mengajar →";
       }
       document.getElementById("cardBukuPenghubung").style.display = hak.paud ? "flex" : "none";
       document.getElementById("cardRaporPaudDaycare").style.display = hak.paud ? "flex" : "none";
