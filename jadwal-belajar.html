@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jadwal Belajar &amp; Plotting Tutor - PKBM Pelita Aushaf Indonesia</title>
+  <link rel="icon" type="image/png" href="logo-pkbm.png" />
+  <style>
+    :root {
+      --green: #0d7a5f;
+      --green-dark: #0a5c48;
+      --green-soft: #eef8f4;
+      --line: #cbd5e1;
+      --text: #1f2937;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Calibri, Arial, Helvetica, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.45; }
+    .topbar { background: #0a5c48; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-white { background: #fff; color: var(--green-dark); }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; padding: 4px 8px; font-size: 11px; border-radius: 6px; }
+
+    .wrap { max-width: 1280px; margin: 16px auto; padding: 0 14px 40px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .tab-btn { background: #fff; border: 2px solid #cbd5e1; color: #334155; padding: 10px 16px; border-radius: 12px; font-weight: 800; font-size: 13.5px; cursor: pointer; }
+    .tab-btn.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+    .panel { background: #fff; border: 1px solid #d6eee5; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(13,122,95,0.06); }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; align-items: end; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-items: end; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width: 860px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--green-dark); margin-bottom: 3px; }
+    input, select { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; }
+
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 10px; }
+    table.tbl th, table.tbl td { border: 1px solid #94a3b8; padding: 7px 8px; vertical-align: top; text-align: left; }
+    table.tbl th { background: #eef8f4; color: var(--green-dark); }
+
+    .badge-ok { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    .badge-warn { background: #fef3c7; color: #92400e; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+
+    body.read-only-mode .admin-only { display: none !important; }
+    @media print {
+      @page { size: A4 landscape; margin: 0.8cm; }
+      body { background: #fff; }
+      .no-print { display: none !important; }
+      .wrap { max-width: 100%; margin: 0; padding: 0; }
+      .panel { border: 0; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar no-print">
+    <div>
+      <h1>🗓️ Aplikasi Jadwal Belajar &amp; Plotting Tutor</h1>
+      <small style="color:#a7f3d0;">Tahap 2 Sistem Akademik PKBM Pelita Aushaf Indonesia • Anti-Bentrok &amp; Siap Cetak .doc</small>
+    </div>
+    <div class="topbar-actions">
+      <a href="portal-tutor.html" id="btnBackPortal" class="btn btn-white">← Portal Tutor</a>
+      <button type="button" onclick="downloadJadwalDoc()" class="btn btn-blue admin-only">📄 Unduh Jadwal (.doc)</button>
+      <button type="button" onclick="window.print()" class="btn btn-dark admin-only">🖨️ Print A4</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div id="readOnlyBanner" style="display:none; background:#eff6ff; border:1.5px solid #bfdbfe; color:#1e40af; border-radius:14px; padding:10px 16px; margin-bottom:14px; font-size:13px; font-weight:700;">
+      👁️ Mode Lihat Saja — Anda dapat melihat Jadwal Pelajaran kelas. Perubahan jadwal &amp; plotting tutor dikhususkan bagi Yayasan, Kepala PKBM, Kaur, dan Akademik.
+    </div>
+
+    <!-- NAVIGASI TAB -->
+    <div class="tabs no-print">
+      <button type="button" class="tab-btn active" id="tabBtnJadwal" onclick="pindahTab('JADWAL')">📅 1. Jadwal Belajar &amp; Plotting Tutor</button>
+      <button type="button" class="tab-btn admin-only" id="tabBtnProfil" onclick="pindahTab('PROFIL')">👨‍🏫 2. Profil Mengajar Tutor (db_tutor)</button>
+      <button type="button" class="tab-btn admin-only" id="tabBtnBeban" onclick="pindahTab('BEBAN')">📊 3. Rekap Beban Jam Tutor / Pekan</button>
+    </div>
+
+    <!-- ================= TAB 1: JADWAL BELAJAR ================= -->
+    <div id="tabJadwal">
+      <div class="panel no-print">
+        <div class="grid-4">
+          <div>
+            <label>Tahun Pelajaran</label>
+            <select id="filTA" onchange="muatJadwal()">
+              <option value="2025/2026">2025/2026</option>
+              <option value="2026/2027" selected>2026/2027</option>
+              <option value="2027/2028">2027/2028</option>
+            </select>
+          </div>
+          <div>
+            <label>Semester</label>
+            <select id="filSem" onchange="muatJadwal()">
+              <option value="Ganjil">Ganjil</option>
+              <option value="Genap">Genap</option>
+            </select>
+          </div>
+          <div>
+            <label>Jenjang</label>
+            <select id="filJenjang" onchange="isiOpsiKelas(); muatJadwal();">
+              <option value="Paket A">Paket A</option>
+              <option value="Paket B">Paket B</option>
+              <option value="Paket C">Paket C</option>
+              <option value="Home Schooling">Home Schooling (HS)</option>
+              <option value="PAUD NF">PAUD NF</option>
+              <option value="Daycare">Daycare</option>
+            </select>
+          </div>
+          <div>
+            <label>Kelas / Kelompok</label>
+            <select id="filKelas" onchange="muatJadwal()"></select>
+          </div>
+        </div>
+
+        <!-- FORM TAMBAH SLOT JADWAL (ADMIN ONLY) -->
+        <div class="admin-only" style="margin-top:14px; padding-top:14px; border-top:1.5px dashed #cbd5e1;">
+          <b style="color:#0a5c48; font-size:13.5px; display:block; margin-bottom:8px;">➕ Tambah Slot Jadwal &amp; Plotting Tutor (Otomatis Cek Bentrok)</b>
+          <div class="grid-4">
+            <div>
+              <label>Hari</label>
+              <select id="inHari">
+                <option value="Senin">Senin</option><option value="Selasa">Selasa</option>
+                <option value="Rabu">Rabu</option><option value="Kamis">Kamis</option>
+                <option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option>
+              </select>
+            </div>
+            <div class="grid-2" style="gap:6px;">
+              <div><label>Jam Mulai</label><input type="time" id="inMulai" value="07:30"></div>
+              <div><label>Jam Selesai</label><input type="time" id="inSelesai" value="08:30"></div>
+            </div>
+            <div>
+              <label>Mata Pelajaran / Mengaji / Tahfidz</label>
+              <input type="text" id="inMapel" list="listMapelSaran" placeholder="Cth: Matematika / Tahfidz">
+              <datalist id="listMapelSaran">
+                <option value="Mengaji (Iqro / Tilawah)">
+                <option value="Tahfidz Al-Qur'an">
+                <option value="Pendidikan Agama Islam & Adab">
+                <option value="Pendidikan Pancasila">
+                <option value="Bahasa Indonesia">
+                <option value="Matematika">
+                <option value="IPAS (Alam & Sosial)">
+                <option value="IPA"><option value="IPS">
+                <option value="Bahasa Inggris"><option value="Bahasa Arab">
+                <option value="Seni Budaya & Prakarya"><option value="PJOK">
+                <option value="Informatika"><option value="Keterampilan Vokasi">
+              </datalist>
+            </div>
+            <div>
+              <label>Tutor Pengajar</label>
+              <select id="inTutor"></select>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <div><label>Ruang / Keterangan (Opsional)</label><input type="text" id="inRuang" placeholder="Cth: Ruang A1 / Sentra Balok / Online"></div>
+            <div style="grid-column: span 2; display:flex; align-items:end;">
+              <button type="button" id="btnTambahJadwal" onclick="simpanSlotJadwal()" class="btn btn-green" style="width:100%; justify-content:center;">💾 Simpan ke Jadwal (Cek Bentrok Otomatis)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AREA CETAK JADWAL -->
+      <div class="panel" id="areaCetakJadwal">
+        <div id="kopJadwalBox"></div>
+        <div style="text-align:center; margin-bottom:10px;">
+          <div style="font-size:15px; font-weight:900; color:#0a5c48;" id="judulJadwal">JADWAL PELAJARAN</div>
+          <div style="font-size:13px; font-weight:700; color:#334155;" id="subJudulJadwal"></div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:100px;">Hari</th>
+                <th style="width:120px;">Waktu</th>
+                <th>Mata Pelajaran</th>
+                <th>Tutor Pengajar</th>
+                <th style="width:130px;">Ruang / Ket.</th>
+                <th class="no-print admin-only" style="width:65px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyJadwal"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 2: PROFIL MENGAJAR TUTOR (db_tutor) ================= -->
+    <div id="tabProfil" style="display:none;">
+      <div class="panel">
+        <h3 style="margin:0 0 6px; color:#0a5c48;">👨‍🏫 Lengkapi Profil Mengajar Tutor (db_tutor)</h3>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Tentukan mata pelajaran apa saja (termasuk Mengaji &amp; Tahfidz) dan kelas mana saja yang siap diampu oleh masing-masing tutor.</p>
+        <div style="overflow-x:auto;">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th style="width:180px;">Nama Tutor &amp; Unit</th>
+                <th>Mata Pelajaran Siap Diampu (pisahkan koma)</th>
+                <th>Kelas Siap Diampu (pisahkan koma)</th>
+                <th style="width:95px;">Simpan</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyProfilTutor"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TAB 3: REKAP BEBAN JAM MENGAJAR TUTOR ================= -->
+    <div id="tabBeban" style="display:none;">
+      <div class="panel">
+        <h3 style="margin:0 0 6px; color:#0a5c48;">📊 Rekap Beban Mengajar Tutor per Pekan</h3>
+        <p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Dihitung otomatis dari seluruh jadwal aktif pada Tahun Pelajaran &amp; Semester terpilih (untuk bahan monitoring Kurikulum &amp; HRD).</p>
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Nama Tutor</th>
+              <th>Jumlah Sesi / Pekan</th>
+              <th>Total Jam / Pekan</th>
+              <th>Daftar Kelas &amp; Mapel yang Diampu</th>
+            </tr>
+          </thead>
+          <tbody id="tbodyBebanTutor"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
+
+    let isAdminJadwal = false;
+    let allTutors = [];
+    let allJadwalSemester = [];
+    let kopConfig = {
+      kop_mode: "LOGO_TEKS", kop_logo_url: "logo-pkbm.png", kop_logo_width: "60",
+      kop_baris1: "YAYASAN PELITA AUSHAF INDONESIA", kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
+      kop_baris3: "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur",
+      kepala_pkbm: "", kurikulum_nama: ""
+    };
+
+    const KELAS_MAP = {
+      "Paket A": ["Kelas 1", "Kelas 2", "Kelas 3", "Kelas 4", "Kelas 5", "Kelas 6"],
+      "Paket B": ["Kelas 7", "Kelas 8", "Kelas 9"],
+      "Paket C": ["Kelas 10", "Kelas 11", "Kelas 12"],
+      "Home Schooling": ["HS Paket A", "HS Paket B", "HS Paket C"],
+      "PAUD NF": ["KP (1-4 Th)", "PG (4-5 Th)", "TK A (5-6 Th)", "TK B (6-7 Th)"],
+      "Daycare": ["Bayi (0-12 Bln)", "KP 1-3", "Daycare PAUD", "Daycare SD Sore"]
+    };
+
+    const URUTAN_HARI = { "Senin": 1, "Selasa": 2, "Rabu": 3, "Kamis": 4, "Jumat": 5, "Sabtu": 6 };
+
+    (function cekAkses() {
+      const rawTutor = localStorage.getItem("tutorAuth") || sessionStorage.getItem("tutorAuth");
+      const rawSiswa = localStorage.getItem("siswaAuth") || sessionStorage.getItem("siswaAuth");
+      if (rawTutor) {
+        try {
+          const u = JSON.parse(rawTutor);
+          const role = String(u.role || "").toLowerCase();
+          const kode = String(u.kodeJabatan || u.kode_jabatan || "").toUpperCase();
+          const nama = String(u.nama || u.username || "").toLowerCase();
+          const kodeOk = ["JBT-001","JBT-002","JBT-003","JBT-008","JBT-010","JBT-011","JBT-013","JBT-014"];
+          const punyaKode = kode.split(",").map(k => k.trim()).some(k => kodeOk.includes(k));
+          const punyaRole = (role === "yayasan" || role.includes("super admin") || nama.includes("jos") || role.includes("kepala pkbm") || role.includes("kaur") || role.includes("wakil kepala") || role.includes("kurikulum") || role.includes("akademik"));
+          isAdminJadwal = punyaKode || punyaRole;
+        } catch (e) {}
+      } else if (rawSiswa) {
+        isAdminJadwal = false;
+        const btn = document.getElementById("btnBackPortal");
+        btn.href = "portal-siswa.html"; btn.textContent = "← Portal Siswa";
+      } else {
+        alert("Silakan login melalui Portal Tutor atau Portal Siswa terlebih dahulu.");
+        window.location.href = "index.html";
+        return;
+      }
+
+      if (!isAdminJadwal) {
+        document.body.classList.add("read-only-mode");
+        document.getElementById("readOnlyBanner").style.display = "block";
+      }
+    })();
+
+    function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+    function pindahTab(tab) {
+      document.getElementById("tabJadwal").style.display = tab === "JADWAL" ? "block" : "none";
+      document.getElementById("tabProfil").style.display = tab === "PROFIL" ? "block" : "none";
+      document.getElementById("tabBeban").style.display = tab === "BEBAN" ? "block" : "none";
+      document.getElementById("tabBtnJadwal").classList.toggle("active", tab === "JADWAL");
+      document.getElementById("tabBtnProfil").classList.toggle("active", tab === "PROFIL");
+      document.getElementById("tabBtnBeban").classList.toggle("active", tab === "BEBAN");
+      if (tab === "BEBAN") renderRekapBeban();
+    }
+
+    function isiOpsiKelas() {
+      const jg = document.getElementById("filJenjang").value;
+      const list = KELAS_MAP[jg] || ["Kelas 1"];
+      document.getElementById("filKelas").innerHTML = list.map(k => `<option value="${k}">${k}</option>`).join("");
+    }
+
+    async function muatKopGlobal() {
+      try {
+        const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
+        const json = await res.json();
+        if (json.success && json.pengaturan) kopConfig = { ...kopConfig, ...json.pengaturan };
+      } catch (e) {}
+      document.getElementById("kopJadwalBox").innerHTML = buildKopHtml();
+    }
+
+    function buildKopHtml() {
+      if (kopConfig.kop_mode === "GAMBAR_UTUH" && kopConfig.kop_gambar_url) {
+        return `<div style="text-align:center; border-bottom:2pt solid #0a5c48; padding-bottom:4px; margin-bottom:8px;"><img src="${kopConfig.kop_gambar_url}" style="width:100%; max-height:28mm; object-fit:contain;" /></div>`;
+      }
+      return `<table style="width:100%; border-collapse:collapse; border-bottom:2pt solid #0a5c48; margin-bottom:8px;">
+        <tr>
+          <td style="width:72px; text-align:center; border:0; padding:2px;"><img src="${kopConfig.kop_logo_url || 'logo-pkbm.png'}" width="58" /></td>
+          <td style="text-align:center; border:0; padding:2px;">
+            <div style="font-size:10pt; font-weight:bold; color:#0d7a5f;">${escapeHtml(kopConfig.kop_baris1)}</div>
+            <div style="font-size:12pt; font-weight:bold; color:#0a5c48;">${escapeHtml(kopConfig.kop_baris2)}</div>
+            <div style="font-size:8.5pt; color:#374151;">${escapeHtml(kopConfig.kop_baris3)}</div>
+          </td>
+        </tr>
+      </table>`;
+    }
+
+    async function muatDaftarTutor() {
+      try {
+        const res = await fetch(`${API_URL}?action=get_all_tutor`);
+        const json = await res.json();
+        allTutors = (json.success && json.data) ? json.data : [];
+        document.getElementById("inTutor").innerHTML = allTutors.map(t =>
+          `<option value="${escapeHtml(t.nip)}" data-nama="${escapeHtml(t.nama)}">${escapeHtml(t.nama)} (${escapeHtml(t.unit || '-')})${t.mapelDiampu ? ' — ' + escapeHtml(t.mapelDiampu) : ''}</option>`
+        ).join("");
+        renderTabelProfilTutor();
+      } catch (e) {}
+    }
+
+    function renderTabelProfilTutor() {
+      const tbody = document.getElementById("tbodyProfilTutor");
+      tbody.innerHTML = allTutors.map((t, idx) => `
+        <tr>
+          <td><b>${escapeHtml(t.nama)}</b><br><small style="color:var(--muted);">${escapeHtml(t.nip)} • ${escapeHtml(t.unit || '-')}</small></td>
+          <td><input type="text" id="mp_${idx}" value="${escapeHtml(t.mapelDiampu || '')}" placeholder="Cth: Matematika, IPA, Tahfidz"></td>
+          <td><input type="text" id="kl_${idx}" value="${escapeHtml(t.kelasDiampu || '')}" placeholder="Cth: Paket A Kls 4-6, Paket B"></td>
+          <td><button type="button" class="btn btn-green" style="padding:6px 10px; font-size:12px;" onclick="simpanProfilTutor(${idx})">💾 Simpan</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function simpanProfilTutor(idx) {
+      const t = allTutors[idx];
+      const mapelDiampu = document.getElementById(`mp_${idx}`).value.trim();
+      const kelasDiampu = document.getElementById(`kl_${idx}`).value.trim();
+      const res = await fetch(API_URL, {
+        method: "POST", headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "simpan_profil_mengajar_tutor", nip: t.nip, mapelDiampu, kelasDiampu })
+      });
+      const json = await res.json();
+      alert(json.success ? "✅ " + json.message : "Gagal: " + json.message);
+      if (json.success) muatDaftarTutor();
+    }
+
+    async function muatJadwal() {
+      const ta = document.getElementById("filTA").value;
+      const sem = document.getElementById("filSem").value;
+      const jg = document.getElementById("filJenjang").value;
+      const kls = document.getElementById("filKelas").value;
+
+      document.getElementById("judulJadwal").textContent = `JADWAL PELAJARAN ${jg.toUpperCase()} — ${kls.toUpperCase()}`;
+      document.getElementById("subJudulJadwal").textContent = `Tahun Pelajaran ${ta} • Semester ${sem}`;
+
+      const tbody = document.getElementById("tbodyJadwal");
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">⏳ Memuat jadwal...</td></tr>';
+
+      try {
+        const res = await fetch(`${API_URL}?action=get_jadwal_pelajaran&tahunAjaran=${encodeURIComponent(ta)}&semester=${encodeURIComponent(sem)}`);
+        const json = await res.json();
+        allJadwalSemester = (json.success && json.data) ? json.data : [];
+
+        const filtered = allJadwalSemester.filter(x => x.jenjang === jg && x.kelas === kls);
+        filtered.sort((a, b) => (URUTAN_HARI[a.hari] || 9) - (URUTAN_HARI[b.hari] || 9) || a.jamMulai.localeCompare(b.jamMulai));
+
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b;">Belum ada jadwal untuk kelas ini.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(r => `
+          <tr>
+            <td><b>${escapeHtml(r.hari)}</b></td>
+            <td style="white-space:nowrap;">${escapeHtml(r.jamMulai)} – ${escapeHtml(r.jamSelesai)}</td>
+            <td><b>${escapeHtml(r.mapel)}</b></td>
+            <td>${escapeHtml(r.tutorNama)}</td>
+            <td>${escapeHtml(r.ruang)}</td>
+            <td class="no-print admin-only" style="text-align:center;"><button type="button" class="btn-red" onclick="hapusSlotJadwal('${r.idJadwal}')">Hapus</button></td>
+          </tr>
+        `).join("");
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:red;">Gagal memuat jadwal.</td></tr>';
+      }
+    }
+
+    async function simpanSlotJadwal() {
+      const selTutor = document.getElementById("inTutor");
+      const opt = selTutor.options[selTutor.selectedIndex];
+      const payload = {
+        action: "simpan_jadwal_pelajaran",
+        tahunAjaran: document.getElementById("filTA").value,
+        semester: document.getElementById("filSem").value,
+        jenjang: document.getElementById("filJenjang").value,
+        kelas: document.getElementById("filKelas").value,
+        hari: document.getElementById("inHari").value,
+        jamMulai: document.getElementById("inMulai").value,
+        jamSelesai: document.getElementById("inSelesai").value,
+        mapel: document.getElementById("inMapel").value.trim(),
+        tutorNip: opt ? opt.value : "",
+        tutorNama: opt ? opt.getAttribute("data-nama") : "",
+        ruang: document.getElementById("inRuang").value.trim() || "-"
+      };
+      if (!payload.mapel) { alert("Isi nama Mata Pelajaran terlebih dahulu."); return; }
+
+      const btn = document.getElementById("btnTambahJadwal");
+      btn.disabled = true; btn.textContent = "⏳ Memeriksa bentrok & menyimpan...";
+      try {
+        const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
+        const json = await res.json();
+        alert((json.success ? "✅ " : "⚠️ ") + json.message);
+        if (json.success) { document.getElementById("inMapel").value = ""; muatJadwal(); }
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Simpan ke Jadwal (Cek Bentrok Otomatis)";
+      }
+    }
+
+    async function hapusSlotJadwal(idJadwal) {
+      if (!confirm("Hapus slot jadwal ini?")) return;
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "hapus_jadwal_pelajaran", idJadwal }) });
+      const json = await res.json();
+      if (json.success) muatJadwal();
+    }
+
+    function hitungDurasiJam(mulai, selesai) {
+      const [h1, m1] = String(mulai || "00:00").split(":").map(Number);
+      const [h2, m2] = String(selesai || "00:00").split(":").map(Number);
+      return Math.max(0, ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60);
+    }
+
+    function renderRekapBeban() {
+      const map = {};
+      allJadwalSemester.forEach(j => {
+        if (!map[j.tutorNip]) map[j.tutorNip] = { nama: j.tutorNama, sesi: 0, jam: 0, detail: [] };
+        map[j.tutorNip].sesi++;
+        map[j.tutorNip].jam += hitungDurasiJam(j.jamMulai, j.jamSelesai);
+        map[j.tutorNip].detail.push(`${j.hari} ${j.jamMulai} (${j.kelas}: ${j.mapel})`);
+      });
+      const rows = Object.values(map);
+      document.getElementById("tbodyBebanTutor").innerHTML = rows.length
+        ? rows.map(r => `<tr><td><b>${escapeHtml(r.nama)}</b></td><td>${r.sesi} Sesi</td><td><b>${r.jam.toFixed(1)} Jam</b></td><td>${r.detail.map(escapeHtml).join("<br>")}</td></tr>`).join("")
+        : '<tr><td colspan="4" style="text-align:center; color:#64748b;">Belum ada jadwal tersimpan pada semester ini.</td></tr>';
+    }
+
+    function downloadJadwalDoc() {
+      const ta = document.getElementById("filTA").value;
+      const sem = document.getElementById("filSem").value;
+      const jg = document.getElementById("filJenjang").value;
+      const kls = document.getElementById("filKelas").value;
+      const filtered = allJadwalSemester.filter(x => x.jenjang === jg && x.kelas === kls)
+        .sort((a, b) => (URUTAN_HARI[a.hari] || 9) - (URUTAN_HARI[b.hari] || 9) || a.jamMulai.localeCompare(b.jamMulai));
+
+      const rowsHtml = filtered.map(r => `<tr><td><b>${escapeHtml(r.hari)}</b></td><td>${escapeHtml(r.jamMulai)} – ${escapeHtml(r.jamSelesai)}</td><td><b>${escapeHtml(r.mapel)}</b></td><td>${escapeHtml(r.tutorNama)}</td><td>${escapeHtml(r.ruang)}</td></tr>`).join("");
+      const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>
+        @page Section1 { size: 29.7cm 21cm; mso-page-orientation: landscape; margin: 1cm; }
+        div.Section1 { page: Section1; }
+        body { font-family: Calibri, Arial, sans-serif; font-size: 10pt; }
+        table.j { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        table.j th, table.j td { border: 1px solid #475569; padding: 5px 7px; }
+        table.j th { background: #eef8f4; color: #0a5c48; }
+      </style></head><body><div class="Section1">
+        ${buildKopHtml()}
+        <div style="text-align:center; font-weight:bold; font-size:12pt; color:#0a5c48;">JADWAL PELAJARAN ${escapeHtml(jg.toUpperCase())} — ${escapeHtml(kls.toUpperCase())}</div>
+        <div style="text-align:center; font-size:10pt; margin-bottom:8px;">Tahun Pelajaran ${escapeHtml(ta)} • Semester ${escapeHtml(sem)}</div>
+        <table class="j"><tr><th>Hari</th><th>Waktu</th><th>Mata Pelajaran</th><th>Tutor Pengajar</th><th>Ruang / Ket.</th></tr>${rowsHtml}</table>
+        <table style="width:100%; margin-top:20px; border:0;"><tr>
+          <td style="width:50%; text-align:center; border:0;">Kepala PKBM Pelita Aushaf Indonesia<br><br><br><b>( ${escapeHtml(kopConfig.kepala_pkbm || "................................")} )</b></td>
+          <td style="width:50%; text-align:center; border:0;">Kaur Kurikulum<br><br><br><b>( ${escapeHtml(kopConfig.kurikulum_nama || "................................")} )</b></td>
+        </tr></table>
+      </div></body></html>`;
+
+      const blob = new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = `Jadwal_${jg}_${kls}_${sem}.doc`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    isiOpsiKelas();
+    muatKopGlobal();
+    muatDaftarTutor();
+    muatJadwal();
+  </script>
+</body>
+</html>
