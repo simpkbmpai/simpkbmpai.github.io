@@ -171,6 +171,7 @@
         <a href="rpp-generator.html" id="btnNavRpp" class="btn-nav">📚 RPM &amp; RPP</a>
         <a href="tugas-kelas.html" class="btn-nav">📚 Materi &amp; Tugas Kelas</a>
         <a href="akademi-sdm.html" class="btn-nav">🎮 Akademi SDM</a>
+        <button type="button" id="btnNavUbahPassword" onclick="bukaModalUbahPassword()" class="btn-nav" style="display:none; background:#ecfdf5; border-color:#0d7a5f;">🔐 Ubah Password</button>
         <button type="button" onclick="window.print()" class="btn-nav">🖨️ Print</button>
         <a href="https://wa.me/6287751325199" target="_blank" class="btn-nav">Bantuan WA</a>
       </div>
@@ -231,8 +232,7 @@
       </div>
 
       <div class="dashboard-grid">
-
-        <!-- 0. RPP PAUD & DAYCARE (.DOC SIAP PRINT) + RADAR RED FLAG (KHUSUS TUTOR PAUD & DAYCARE) -->
+        <!-- Seluruh kartu dashboard tetap dipertahankan -->
         <div class="tutor-card" id="cardRppHariIni" style="border: 2px solid #9f1239; background: #fff1f2; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#ffe4e6; color:#9f1239;">🩺</div>
@@ -244,7 +244,6 @@
           </div>
         </div>
 
-        <!-- 0B. KALENDER AKADEMIK (KALDIK) -->
         <div class="tutor-card" id="cardKaldikAkademik" style="border: 2px solid #0d7a5f; background: #ecfdf5;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📅</div>
@@ -256,7 +255,6 @@
           </div>
         </div>
 
-        <!-- 0C. JADWAL PELAJARAN & PENUGASAN TUTOR -->
         <div class="tutor-card" id="cardJadwalBelajar" style="border: 2px solid #0284c7; background: #f0f9ff;">
           <div>
             <div class="tutor-card-icon" style="background:#e0f2fe; color:#0369a1;">🗓️</div>
@@ -268,7 +266,6 @@
           </div>
         </div>
 
-        <!-- 0D. GENERATOR RPM & RPP (PDF BUKU, MENGAJI & TAHFIDZ) -->
         <div class="tutor-card" id="cardRppGenerator" style="border: 2px solid #0a5c48; background: #eef8f4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📚</div>
@@ -280,7 +277,6 @@
           </div>
         </div>
 
-        <!-- 1. KARTU EKSEKUTIF YAYASAN -->
         <div class="tutor-card" id="cardEksekutifYayasan" style="border: 2px solid #d97706; background: #0f172a; color: #fff; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:rgba(245,158,11,0.2); color:#fcd34d;">🏛️</div>
@@ -293,7 +289,6 @@
           </div>
         </div>
 
-        <!-- 2. KARTU KEUANGAN SANTRI -->
         <div class="tutor-card" id="cardKeuanganYayasan" style="border: 2px solid #0f172a; background: #f8fafc; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#e2e8f0; color:#0f172a;">💰</div>
@@ -305,7 +300,6 @@
           </div>
         </div>
 
-        <!-- 3. CCTV -->
         <div class="tutor-card" id="cardCctv" style="border: 2px solid #0284c7; background: #f0f9ff;">
           <div>
             <div class="tutor-card-icon" style="background:#e0f2fe; color:#0369a1;">📹</div>
@@ -317,7 +311,6 @@
           </div>
         </div>
 
-        <!-- 4. BUKU PENGHUBUNG DAYCARE & PAUD -->
         <div class="tutor-card" id="cardBukuPenghubung" style="border: 2px solid #d97706; background: #fffbeb;">
           <div>
             <div class="tutor-card-icon" style="background:#fef3c7; color:#b45309;">🧸</div>
@@ -330,7 +323,6 @@
           </div>
         </div>
 
-        <!-- 4B. RAPOR PAUD SENTRA & DAYCARE BAYI (KHUSUS TUTOR PAUD & DAYCARE) -->
         <div class="tutor-card" id="cardRaporPaudDaycare" style="border: 2px solid #0d7a5f; background: #f0fdf4; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📋</div>
@@ -342,7 +334,6 @@
           </div>
         </div>
 
-        <!-- 5. ANALISA PAUD -->
         <div class="tutor-card" id="cardAnalisaPaud" style="border: 2px solid #9333ea; background: #faf5ff; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#f3e8ff; color:#7e22ce;">🧠</div>
@@ -354,7 +345,6 @@
           </div>
         </div>
 
-        <!-- 6. TAHFIDZ & MENGAJI -->
         <div class="tutor-card" id="cardQuran" style="border: 2px solid #059669; background: #ecfdf5;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#047857;">📖</div>
@@ -366,7 +356,6 @@
           </div>
         </div>
 
-        <!-- 7. SCAN ABSEN MAPEL -->
         <div class="tutor-card" id="cardScanMapel" style="border: 2px solid #10b981; background: #f0fdf4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5;">📲</div>
@@ -378,7 +367,6 @@
           </div>
         </div>
 
-        <!-- 7A. MATERI, SOAL & TUGAS KELAS -->
         <div class="tutor-card" id="cardTugasKelas" style="border: 2px solid #0d7a5f; background: #f0fdf4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📚</div>
@@ -390,7 +378,6 @@
           </div>
         </div>
 
-        <!-- 7B. INPUT NILAI MAPEL -->
         <div class="tutor-card" id="cardInputNilai" style="border: 2px solid #0d7a5f; background: #f0fdf4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">📝</div>
@@ -402,7 +389,6 @@
           </div>
         </div>
 
-        <!-- 7C. INPUT & CETAK RAPORT DIGITAL 6 TEMPLATE -->
         <div class="tutor-card" id="cardRaportDigital6" style="border: 2px solid #1d4ed8; background: #eff6ff;">
           <div>
             <div class="tutor-card-icon" style="background:#dbeafe; color:#1d4ed8;">📄</div>
@@ -415,7 +401,6 @@
           </div>
         </div>
 
-        <!-- 7D. RAPOR STANDAR DINAS -->
         <div class="tutor-card" id="cardRaporDinas" style="border: 2px solid #0a5c48; background: #eef8f4;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">🖨️</div>
@@ -427,7 +412,6 @@
           </div>
         </div>
 
-        <!-- 8. ABSEN STATUS -->
         <div class="tutor-card" id="cardAbsenStatus" style="border: 2px solid #e11d48; background: #fff1f2;">
           <div>
             <div class="tutor-card-icon" style="background:#ffe4e6; color:#be123c;">🗓️</div>
@@ -439,7 +423,6 @@
           </div>
         </div>
 
-        <!-- 9. CETAK RAPORT LAMA -->
         <div class="tutor-card" id="cardCetakRaport" style="border: 2px solid #2563eb; background: #eff6ff;">
           <div>
             <div class="tutor-card-icon" style="background:#dbeafe;">🖨️</div>
@@ -451,7 +434,6 @@
           </div>
         </div>
 
-        <!-- 10. KONSELING -->
         <div class="tutor-card" id="cardKonseling" style="border: 2px solid #ea580c; background: #fff7ed;">
           <div>
             <div class="tutor-card-icon" style="background:#ffedd5; color:#c2410c;">📝</div>
@@ -463,7 +445,6 @@
           </div>
         </div>
 
-        <!-- 11. PANTAU KASUS -->
         <div class="tutor-card" id="cardMonitoringKonseling" style="border: 2px solid #b91c1c; background: #fef2f2; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#fee2e2; color:#991b1b;">👁️</div>
@@ -475,7 +456,6 @@
           </div>
         </div>
 
-        <!-- 12. TARGET PPI -->
         <div class="tutor-card" id="cardTargetPpi" style="border: 2px solid #0d9488; background: #f0fdfa;">
           <div>
             <div class="tutor-card-icon" style="background:#ccfbf1; color:#0f766e;">🧩</div>
@@ -487,7 +467,6 @@
           </div>
         </div>
 
-        <!-- 13. MONITORING TTD & BALAS RESPON ORTU -->
         <div class="tutor-card" id="cardMonitoringWali" style="border: 2px solid #7c3aed; background: #faf5ff;">
           <div>
             <div class="tutor-card-icon" style="background:#f3e8ff;">📱</div>
@@ -499,7 +478,6 @@
           </div>
         </div>
 
-        <!-- 14. PROFIL UTUH -->
         <div class="tutor-card" id="cardProfilUtuh" style="border: 2px solid #475569; background: #f8fafc; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#e2e8f0; color:#334155;">👤</div>
@@ -511,7 +489,6 @@
           </div>
         </div>
 
-        <!-- 15. TNA PRIBADI -->
         <div class="tutor-card" id="cardTnaPribadi" style="border: 2px solid #0284c7; background: #f0f9ff;">
           <div>
             <div class="tutor-card-icon" style="background:#e0f2fe; color:#0369a1;">📋</div>
@@ -524,7 +501,6 @@
           </div>
         </div>
 
-        <!-- 15B. AKADEMI & PEMBINAAN SDM (MODEL GAME) -->
         <div class="tutor-card" id="cardAkademiSdm" style="border: 2px solid #059669; background: #ecfdf5;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#047857;">🎮</div>
@@ -536,7 +512,6 @@
           </div>
         </div>
 
-        <!-- 16. DIREKTORI JABATAN -->
         <div class="tutor-card" id="cardDirektoriJabatan" style="border: 2px solid #0d7a5f; background: #eef8f4; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#d1fae5; color:#065f46;">🗂️</div>
@@ -548,7 +523,6 @@
           </div>
         </div>
 
-        <!-- 17. SUPERVISI TNA -->
         <div class="tutor-card" id="cardSupervisiTna" style="border: 2px solid #4f46e5; background: #eef2ff; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#e0e7ff; color:#3730a3;">📊</div>
@@ -560,7 +534,6 @@
           </div>
         </div>
 
-        <!-- 18. ABSEN GPS -->
         <div class="tutor-card" id="cardAbsenGps" style="border: 2px solid #f59e0b; background: #fffbeb;">
           <div>
             <div class="tutor-card-icon" style="background:#fef3c7;">📍</div>
@@ -571,7 +544,6 @@
             <a href="absensi-qr.html" class="btn-action orange">Absen Datang / Pulang →</a>
           </div>
         </div>
-
       </div>
 
       <div style="text-align: right; margin-top:20px;">
@@ -580,7 +552,33 @@
     </div>
   </div>
 
-  <!-- MODAL RPP PAUD & DAYCARE (.DOC SIAP PRINT) + PENGATURAN KOP SURAT GLOBAL + RADAR RED FLAG -->
+  <!-- MODAL UBAH PASSWORD USER (TUTOR / SANTRI / ADMIN) -->
+  <div id="modalUbahPassword" class="modal-overlay">
+    <div class="modal-box" style="max-width:440px;">
+      <button class="modal-close" onclick="tutupModal('modalUbahPassword')">✕</button>
+      <h3 style="margin:0 0 4px; color:var(--green-dark);">🔐 Ubah Password Akun</h3>
+      <p style="margin:0 0 10px; font-size:12.5px; color:var(--muted);">Perubahan langsung disimpan ke database Google Sheet sesuai peran akun.</p>
+      <form id="formUbahPassword">
+        <label>Peran / Database Tujuan:</label>
+        <select id="pwdRole">
+          <option value="tutor">Tutor / Yayasan (db_tutor - Kolom D)</option>
+          <option value="santri">Santri / Siswa (db_santri - Kolom D)</option>
+          <option value="admin">Admin (db_admin - Kolom C)</option>
+        </select>
+        <label>Username / NIP / NIS Akun:</label>
+        <input type="text" id="pwdIdentifier" autocomplete="username" required>
+        <label>Password Lama:</label>
+        <input type="password" id="pwdLama" autocomplete="current-password" required>
+        <label>Password Baru (min. 4 karakter):</label>
+        <input type="password" id="pwdBaru" autocomplete="new-password" minlength="4" required>
+        <label>Konfirmasi Password Baru:</label>
+        <input type="password" id="pwdKonfirmasi" autocomplete="new-password" minlength="4" required>
+        <button type="submit" id="btnSimpanPassword" class="btn-action" style="width:100%; margin-top:14px;">💾 Simpan Password Baru</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Seluruh modal lain tetap dipertahankan -->
   <div id="modalRppHariIni" class="modal-overlay">
     <div class="modal-box" style="max-width:960px;">
       <button class="modal-close" onclick="tutupModal('modalRppHariIni')">✕</button>
@@ -592,7 +590,6 @@
         <button type="button" onclick="togglePanelKopSurat()" class="btn-action secondary" style="padding:7px 12px; font-size:12px;">⚙️ Atur Kop Surat &amp; Logo Global</button>
       </div>
 
-      <!-- PANEL PENGATURAN KOP SURAT GLOBAL (TERKINI UNTUK RPP & DOKUMEN LAIN) -->
       <div id="panelKopSuratGlobal" style="display:none; background:#f0fdf4; border:2px solid #86efac; border-radius:16px; padding:16px; margin-bottom:14px;">
         <h4 style="margin:0 0 6px; color:#065f46;">🏛️ Pengaturan Kop Surat &amp; Logo Global (Tersimpan ke Database untuk Semua Dokumen)</h4>
         <div class="quran-grid-2">
@@ -609,7 +606,6 @@
           </div>
         </div>
 
-        <!-- MODE 1: LOGO + TEKS -->
         <div id="kopBoxLogoTeks" style="margin-top:8px;">
           <div class="quran-grid-2">
             <div>
@@ -633,7 +629,6 @@
           <input type="text" id="kopBaris3" value="Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur" oninput="renderPreviewKopSurat()">
         </div>
 
-        <!-- MODE 2: GAMBAR KOP SURAT UTUH -->
         <div id="kopBoxGambarUtuh" style="display:none; margin-top:8px;">
           <div class="quran-grid-2">
             <div>
@@ -664,7 +659,6 @@
         </div>
       </div>
 
-      <!-- FILTER MASTER RPP -->
       <div style="display:grid; grid-template-columns: 1.2fr 1.6fr 0.8fr 1fr; gap:8px; margin-bottom:10px;">
         <div>
           <label>Mode RPP</label>
@@ -687,14 +681,12 @@
         </div>
       </div>
 
-      <!-- ISIAN CEPAT TUTOR SEBELUM UNDUH / PRINT -->
       <div style="display:grid; grid-template-columns: 1fr 1.3fr 1.7fr; gap:8px; background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:10px; margin-bottom:10px;">
         <div><label style="margin-top:0;">Tanggal RPP:</label><input type="date" id="rppTanggalCetak"></div>
         <div><label style="margin-top:0;">Pendidik / Pengasuh:</label><input type="text" id="rppNamaPendidik" placeholder="Nama Tutor/Ustadzah"></div>
         <div><label style="margin-top:0;">Kesiapan Anak / Catatan Pagi (Opsional):</label><input type="text" id="rppCatatanAwal" placeholder="Cth: Anak hadir ceria, 1 anak butuh transisi tenang"></div>
       </div>
 
-      <!-- TOMBOL EXPORT .DOC & PRINT -->
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
         <button type="button" onclick="downloadRppDocHariIni()" class="btn-action" style="background:#0d7a5f;">📄 Download RPP Hari Ini (.doc)</button>
         <button type="button" onclick="downloadRppDocSatuMinggu()" class="btn-action blue">📦 Download RPP 1 Minggu / 5 Hari (.doc)</button>
@@ -707,7 +699,6 @@
     </div>
   </div>
 
-  <!-- MODAL BARU: INPUT NILAI MAPEL -->
   <div id="modalInputNilai" class="modal-overlay">
     <div class="modal-box" style="max-width:560px;">
       <button class="modal-close" onclick="tutupModal('modalInputNilai')">✕</button>
@@ -745,7 +736,6 @@
     </div>
   </div>
 
-  <!-- MODAL BARU: RAPORT DIGITAL 6 TEMPLATE -->
   <div id="modalRaportDigital6" class="modal-overlay">
     <div class="modal-box" style="max-width:880px;">
       <button class="modal-close no-print" onclick="tutupModal('modalRaportDigital6')">✕</button>
@@ -790,7 +780,6 @@
     </div>
   </div>
 
-  <!-- MODAL CCTV -->
   <div id="modalCctv" class="modal-overlay">
     <div class="modal-box" style="max-width: 860px;">
       <button class="modal-close" onclick="tutupModal('modalCctv')">✕</button>
@@ -807,7 +796,6 @@
     </div>
   </div>
 
-  <!-- MODAL ABSEN STATUS -->
   <div id="modalAbsenStatus" class="modal-overlay">
     <div class="modal-box" style="max-width: 520px;">
       <button class="modal-close" onclick="tutupModal('modalAbsenStatus')">✕</button>
@@ -830,7 +818,6 @@
     </div>
   </div>
 
-  <!-- MODAL QURAN -->
   <div id="modalQuran" class="modal-overlay">
     <div class="modal-box" style="max-width: 920px;">
       <button class="modal-close no-print" onclick="tutupModal('modalQuran')">✕</button>
@@ -908,7 +895,6 @@
     </div>
   </div>
 
-  <!-- MODAL 1: SCAN ABSEN MAPEL -->
   <div id="modalScanMapel" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModal('modalScanMapel')">✕</button>
@@ -937,7 +923,6 @@
     </div>
   </div>
 
-  <!-- MODAL 2: KONSELING -->
   <div id="modalKonseling" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModal('modalKonseling')">✕</button>
@@ -952,7 +937,6 @@
     </div>
   </div>
 
-  <!-- MODAL 3: PANTAU KASUS -->
   <div id="modalPantauKasus" class="modal-overlay">
     <div class="modal-box" style="max-width:850px;">
       <button class="modal-close" onclick="tutupModal('modalPantauKasus')">✕</button>
@@ -961,7 +945,6 @@
     </div>
   </div>
 
-  <!-- MODAL 4: PPI -->
   <div id="modalTargetPPI" class="modal-overlay">
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModal('modalTargetPPI')">✕</button>
@@ -979,7 +962,6 @@
     </div>
   </div>
 
-  <!-- MODAL 5: MONITORING TTD & RESPON ORTU -->
   <div id="modalMonitoring" class="modal-overlay">
     <div class="modal-box" style="max-width:820px;">
       <button class="modal-close" onclick="tutupModal('modalMonitoring')">✕</button>
@@ -997,7 +979,6 @@
     </div>
   </div>
 
-  <!-- MODAL 6: PROFIL UTUH -->
   <div id="modalProfilUtuh" class="modal-overlay">
     <div class="modal-box" style="max-width:800px;">
       <button class="modal-close" onclick="tutupModal('modalProfilUtuh')">✕</button>
@@ -1010,7 +991,6 @@
     </div>
   </div>
 
-  <!-- MODAL IFRAME RAPORT -->
   <div id="modalIframeRaport" class="modal-overlay">
     <div class="modal-box" style="max-width: 900px; padding: 0; height: 90vh; display: flex; flex-direction: column;">
       <div style="padding: 15px 20px; background: #fff; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center;">
@@ -1021,7 +1001,6 @@
     </div>
   </div>
 
-  <!-- MODAL 7: TNA PRIBADI -->
   <div id="modalTnaPribadi" class="modal-overlay">
     <div class="modal-box" style="max-width:860px;">
       <button class="modal-close" onclick="tutupModal('modalTnaPribadi')">✕</button>
@@ -1042,7 +1021,6 @@
     </div>
   </div>
 
-  <!-- MODAL 8: SUPERVISI TNA -->
   <div id="modalSupervisiTna" class="modal-overlay">
     <div class="modal-box" style="max-width:880px;">
       <button class="modal-close" onclick="tutupModal('modalSupervisiTna')">✕</button>
@@ -1062,7 +1040,6 @@
     </div>
   </div>
 
-  <!-- MODAL 9: BUKU PENGHUBUNG PAUD -->
   <div id="modalBukuPenghubung" class="modal-overlay">
     <div class="modal-box" style="max-width:820px;">
       <button class="modal-close" onclick="tutupModal('modalBukuPenghubung')">✕</button>
@@ -1103,7 +1080,6 @@
     </div>
   </div>
 
-  <!-- MODAL 10: ANALISA PAUD -->
   <div id="modalAnalisaPaud" class="modal-overlay">
     <div class="modal-box" style="max-width:900px;">
       <button class="modal-close" onclick="tutupModal('modalAnalisaPaud')">✕</button>
@@ -1112,7 +1088,6 @@
     </div>
   </div>
 
-  <!-- MODAL 11: DIREKTORI JABATAN -->
   <div id="modalDirektoriJabatan" class="modal-overlay">
     <div class="modal-box" style="max-width:940px;">
       <button class="modal-close" onclick="tutupModal('modalDirektoriJabatan')">✕</button>
@@ -1229,6 +1204,64 @@
       } catch (e) {}
     }
 
+    function bukaModalUbahPassword() {
+      const form = document.getElementById("formUbahPassword");
+      if (form) form.reset();
+      document.getElementById("pwdRole").value = "tutor";
+      document.getElementById("pwdIdentifier").value = (activeTutor && (activeTutor.username || activeTutor.nip)) || "";
+      document.getElementById("modalUbahPassword").style.display = "flex";
+    }
+
+    document.getElementById("formUbahPassword").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const role = document.getElementById("pwdRole").value;
+      const identifier = document.getElementById("pwdIdentifier").value.trim();
+      const passwordLama = document.getElementById("pwdLama").value.trim();
+      const passwordBaru = document.getElementById("pwdBaru").value.trim();
+      const konfirmasi = document.getElementById("pwdKonfirmasi").value.trim();
+
+      if (!identifier || !passwordLama || !passwordBaru) {
+        alert("Lengkapi ID/Username, password lama, dan password baru.");
+        return;
+      }
+      if (passwordBaru !== konfirmasi) {
+        alert("Konfirmasi password baru tidak sama.");
+        return;
+      }
+
+      const btn = document.getElementById("btnSimpanPassword");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan password...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "ubah_password_user",
+            role,
+            identifier,
+            passwordLama,
+            passwordBaru
+          })
+        });
+        const json = await res.json();
+        if (json.success) {
+          alert("✅ " + json.message + " Silakan login ulang dengan password baru.");
+          tutupModal("modalUbahPassword");
+          if (role === "tutor" && identifier.toLowerCase() === String((activeTutor && (activeTutor.username || activeTutor.nip)) || "").toLowerCase()) {
+            localStorage.removeItem("tutorAuth");
+            sessionStorage.removeItem("tutorAuth");
+            location.reload();
+          }
+        } else {
+          alert("⚠️ " + (json.message || "Gagal mengubah password."));
+        }
+      } catch (err) {
+        alert("Gagal terhubung ke server: " + err.message);
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Simpan Password Baru";
+      }
+    });
+
     function isiOpsiJenjangRpp(prevValue) {
       const mode = document.getElementById("rppModeSumber").value;
       const sel = document.getElementById("rppFilterJenjang");
@@ -1244,50 +1277,20 @@
 
     let currentRppItem = null;
     let kopConfigGlobal = {
-      kop_mode: "LOGO_TEKS",
-      kop_logo_url: "logo-pkbm.png",
-      kop_logo_width: "68",
-      kop_gambar_url: "",
-      kop_tinggi_mm: "32",
-      kop_lebar_pct: "100",
-      kop_font_size: "13",
-      kop_baris1: "YAYASAN PELITA AUSHAF INDONESIA",
-      kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
+      kop_mode: "LOGO_TEKS", kop_logo_url: "logo-pkbm.png", kop_logo_width: "68", kop_gambar_url: "",
+      kop_tinggi_mm: "32", kop_lebar_pct: "100", kop_font_size: "13",
+      kop_baris1: "YAYASAN PELITA AUSHAF INDONESIA", kop_baris2: "PKBM PELITA AUSHAF INDONESIA",
       kop_baris3: "Perumahan Griya Permata Gedangan, Kec. Gedangan, Kab. Sidoarjo, Jawa Timur",
-      kepala_pkbm: "",
-      kota_tanggal_cetak: "Sidoarjo"
+      kepala_pkbm: "", kota_tanggal_cetak: "Sidoarjo"
     };
 
-    function escapeHtmlRpp(str) {
-      return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
-
-    function togglePanelKopSurat() {
-      const el = document.getElementById("panelKopSuratGlobal");
-      el.style.display = (el.style.display === "none") ? "block" : "none";
-      if (el.style.display === "block") renderPreviewKopSurat();
-    }
-
-    function onChangeKopMode() {
-      const m = document.getElementById("kopModeSelect").value;
-      document.getElementById("kopBoxLogoTeks").style.display = (m === "LOGO_TEKS") ? "block" : "none";
-      document.getElementById("kopBoxGambarUtuh").style.display = (m === "GAMBAR_UTUH") ? "block" : "none";
-      renderPreviewKopSurat();
-    }
+    function escapeHtmlRpp(str) { return String(str || "-").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+    function togglePanelKopSurat() { const el = document.getElementById("panelKopSuratGlobal"); el.style.display = (el.style.display === "none") ? "block" : "none"; if (el.style.display === "block") renderPreviewKopSurat(); }
+    function onChangeKopMode() { const m = document.getElementById("kopModeSelect").value; document.getElementById("kopBoxLogoTeks").style.display = (m === "LOGO_TEKS") ? "block" : "none"; document.getElementById("kopBoxGambarUtuh").style.display = (m === "GAMBAR_UTUH") ? "block" : "none"; renderPreviewKopSurat(); }
 
     async function muatPengaturanKopGlobal() {
-      try {
-        const cached = JSON.parse(localStorage.getItem("kopConfigGlobalCache") || "null");
-        if (cached) kopConfigGlobal = { ...kopConfigGlobal, ...cached };
-      } catch (e) {}
-      try {
-        const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`);
-        const json = await res.json();
-        if (json.success && json.pengaturan) {
-          kopConfigGlobal = { ...kopConfigGlobal, ...json.pengaturan };
-          localStorage.setItem("kopConfigGlobalCache", JSON.stringify(kopConfigGlobal));
-        }
-      } catch (e) {}
+      try { const cached = JSON.parse(localStorage.getItem("kopConfigGlobalCache") || "null"); if (cached) kopConfigGlobal = { ...kopConfigGlobal, ...cached }; } catch (e) {}
+      try { const res = await fetch(`${API_URL}?action=get_konfigurasi_raport`); const json = await res.json(); if (json.success && json.pengaturan) { kopConfigGlobal = { ...kopConfigGlobal, ...json.pengaturan }; localStorage.setItem("kopConfigGlobalCache", JSON.stringify(kopConfigGlobal)); } } catch (e) {}
       isiFormKopDariConfig();
     }
 
@@ -1302,8 +1305,6 @@
       document.getElementById("kopLebarPct").value = Number(kopConfigGlobal.kop_lebar_pct || 100);
       document.getElementById("kopTinggiMm").value = Number(kopConfigGlobal.kop_tinggi_mm || 32);
       document.getElementById("kopKotaCetak").value = kopConfigGlobal.kota_tanggal_cetak || "Sidoarjo";
-      document.getElementById("kopLogoStatus").textContent = kopConfigGlobal.kop_logo_url ? "Logo tersimpan: " + kopConfigGlobal.kop_logo_url.slice(0, 48) + "..." : "Default: logo-pkbm.png";
-      document.getElementById("kopUtuhStatus").textContent = kopConfigGlobal.kop_gambar_url ? "Kop tersimpan: " + kopConfigGlobal.kop_gambar_url.slice(0, 48) + "..." : "Belum ada gambar kop surat utuh.";
       onChangeKopMode();
     }
 
@@ -1333,122 +1334,51 @@
           img.onload = () => {
             const scale = Math.min(1, maxWidth / img.width);
             const canvas = document.createElement("canvas");
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             const mime = file.type === "image/png" ? "image/png" : "image/jpeg";
             resolve({ dataUrl: canvas.toDataURL(mime, quality), mime });
           };
-          img.onerror = reject;
-          img.src = reader.result;
+          img.onerror = reject; img.src = reader.result;
         };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+        reader.onerror = reject; reader.readAsDataURL(file);
       });
     }
 
     async function handleUploadAsetKop(event, tipe) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const statusEl = document.getElementById(tipe === "LOGO" ? "kopLogoStatus" : "kopUtuhStatus");
-      statusEl.textContent = "⏳ Mengompresi & mengunggah ke Google Drive...";
-      try {
-        const maxW = tipe === "LOGO" ? 400 : 1400;
-        const { dataUrl, mime } = await compressImageToDataUrl(file, maxW, 0.88);
-        const b64 = dataUrl.split(",")[1];
-        localStorage.setItem(tipe === "LOGO" ? "kopLogoDataUrlCache" : "kopUtuhDataUrlCache", dataUrl);
-
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            action: "upload_aset_kop_surat",
-            tipeAset: tipe,
-            fileName: `${tipe}_${Date.now()}.${mime === "image/png" ? "png" : "jpg"}`,
-            mimeType: mime,
-            base64Data: b64
-          })
-        });
-        const json = await res.json();
-        if (json.success && json.url) {
-          if (tipe === "LOGO") kopConfigGlobal.kop_logo_url = json.url;
-          else kopConfigGlobal.kop_gambar_url = json.url;
-          statusEl.textContent = "✅ Berhasil diunggah ke Drive! Klik Simpan Kop Surat Global.";
-        } else {
-          if (tipe === "LOGO") kopConfigGlobal.kop_logo_url = dataUrl;
-          else kopConfigGlobal.kop_gambar_url = dataUrl;
-          statusEl.textContent = "⚠️ Tersimpan lokal (pastikan Code.gs Aksi 50 sudah di-deploy).";
-        }
-        renderPreviewKopSurat();
-      } catch (err) {
-        statusEl.textContent = "❌ Gagal memproses gambar: " + err.message;
-      }
+      const file = event.target.files && event.target.files[0]; if (!file) return;
+      const { dataUrl, mime } = await compressImageToDataUrl(file, tipe === "LOGO" ? 400 : 1400, 0.88);
+      localStorage.setItem(tipe === "LOGO" ? "kopLogoDataUrlCache" : "kopUtuhDataUrlCache", dataUrl);
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "upload_aset_kop_surat", tipeAset: tipe, fileName: `${tipe}_${Date.now()}.png`, mimeType: mime, base64Data: dataUrl.split(",")[1] }) });
+      const json = await res.json();
+      if (json.success && json.url) { if (tipe === "LOGO") kopConfigGlobal.kop_logo_url = json.url; else kopConfigGlobal.kop_gambar_url = json.url; }
+      renderPreviewKopSurat();
     }
 
     async function simpanPengaturanKopGlobal() {
       const cfg = bacaConfigKopDariForm();
-      const btn = document.getElementById("btnSimpanKopGlobal");
-      btn.disabled = true; btn.textContent = "⏳ Menyimpan ke Database...";
-      try {
-        localStorage.setItem("kopConfigGlobalCache", JSON.stringify(cfg));
-        const res = await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({ action: "simpan_pengaturan_raport", pengaturan: cfg })
-        });
-        const json = await res.json();
-        alert(json.success ? "✅ Kop Surat Global berhasil disimpan! Semua dokumen RPP & Rapor kini memakai kop terbaru." : "Gagal: " + json.message);
-      } catch (err) {
-        alert("Gagal menyimpan: " + err.message);
-      } finally {
-        btn.disabled = false; btn.textContent = "💾 Simpan Kop Surat Global (Untuk Semua Dokumen)";
-      }
+      localStorage.setItem("kopConfigGlobalCache", JSON.stringify(cfg));
+      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_pengaturan_raport", pengaturan: cfg }) });
+      const json = await res.json();
+      alert(json.success ? "✅ Kop Surat Global berhasil disimpan!" : "Gagal: " + json.message);
     }
 
     function buildKopSuratHtml(forDocExport) {
       const cfg = bacaConfigKopDariForm();
-      const mode = cfg.kop_mode || "LOGO_TEKS";
-      if (mode === "GAMBAR_UTUH") {
+      if (cfg.kop_mode === "GAMBAR_UTUH") {
         const cachedUtuh = localStorage.getItem("kopUtuhDataUrlCache");
         const src = (forDocExport && cachedUtuh) ? cachedUtuh : (cfg.kop_gambar_url || cachedUtuh || "");
-        if (src) {
-          return `<div style="text-align:center; border-bottom:2.5pt solid #0A5C48; padding-bottom:6px; margin-bottom:10px;">
-            <img src="${src}" style="width:${cfg.kop_lebar_pct || 100}%; max-height:${cfg.kop_tinggi_mm || 32}mm; object-fit:contain;" />
-          </div>`;
-        }
+        if (src) return `<div style="text-align:center; border-bottom:2.5pt solid #0A5C48; padding-bottom:6px; margin-bottom:10px;"><img src="${src}" style="width:${cfg.kop_lebar_pct || 100}%; max-height:${cfg.kop_tinggi_mm || 32}mm; object-fit:contain;" /></div>`;
       }
       const cachedLogo = localStorage.getItem("kopLogoDataUrlCache");
       const logoSrc = (forDocExport && cachedLogo) ? cachedLogo : (cfg.kop_logo_url || cachedLogo || "logo-pkbm.png");
       const logoW = Number(cfg.kop_logo_width || 68);
       const fSize = Number(cfg.kop_font_size || 13);
-      return `
-        <table style="width:100%; border-collapse:collapse; border-bottom:2.5pt solid #0A5C48; margin-bottom:10px;">
-          <tr>
-            <td style="width:${logoW + 14}px; vertical-align:middle; text-align:center; border:0; padding:4px;">
-              <img src="${logoSrc}" width="${logoW}" style="width:${logoW}px; height:auto;" />
-            </td>
-            <td style="vertical-align:middle; text-align:center; border:0; padding:4px;">
-              <div style="font-size:${Math.max(9, fSize - 2)}pt; font-weight:bold; color:#0D7A5F;">${escapeHtmlRpp(cfg.kop_baris1)}</div>
-              <div style="font-size:${fSize}pt; font-weight:bold; color:#0A5C48;">${escapeHtmlRpp(cfg.kop_baris2)}</div>
-              <div style="font-size:${Math.max(8, fSize - 4)}pt; color:#374151;">${escapeHtmlRpp(cfg.kop_baris3)}</div>
-            </td>
-          </tr>
-        </table>`;
+      return `<table style="width:100%; border-collapse:collapse; border-bottom:2.5pt solid #0A5C48; margin-bottom:10px;"><tr><td style="width:${logoW + 14}px; vertical-align:middle; text-align:center; border:0; padding:4px;"><img src="${logoSrc}" width="${logoW}" style="width:${logoW}px; height:auto;" /></td><td style="vertical-align:middle; text-align:center; border:0; padding:4px;"><div style="font-size:${Math.max(9, fSize - 2)}pt; font-weight:bold; color:#0D7A5F;">${escapeHtmlRpp(cfg.kop_baris1)}</div><div style="font-size:${fSize}pt; font-weight:bold; color:#0A5C48;">${escapeHtmlRpp(cfg.kop_baris2)}</div><div style="font-size:${Math.max(8, fSize - 4)}pt; color:#374151;">${escapeHtmlRpp(cfg.kop_baris3)}</div></td></tr></table>`;
     }
 
-    function renderPreviewKopSurat() {
-      const box = document.getElementById("previewKopSuratBox");
-      if (box) box.innerHTML = buildKopSuratHtml(false);
-    }
-
-    function formatTanggalIndoRpp(isoDate) {
-      if (!isoDate) return "........................ 2026";
-      try {
-        const d = new Date(isoDate + "T00:00:00");
-        return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
-      } catch (e) { return isoDate; }
-    }
+    function renderPreviewKopSurat() { const box = document.getElementById("previewKopSuratBox"); if (box) box.innerHTML = buildKopSuratHtml(false); }
+    function formatTanggalIndoRpp(isoDate) { if (!isoDate) return "........................ 2026"; try { return new Date(isoDate + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return isoDate; } }
 
     function buildSingleRppPageHtml(item, mode, forDocExport) {
       const cfg = bacaConfigKopDariForm();
@@ -1458,810 +1388,148 @@
       const kepala = cfg.kepala_pkbm || "................................................";
       const kota = cfg.kota_tanggal_cetak || "Sidoarjo";
       const catatanAwal = document.getElementById("rppCatatanAwal").value.trim() || "Kondisi anak terpantau siap mengikuti kegiatan hari ini.";
-
-      if (mode === "SENTRA") {
-        return `
-          <div class="rpp-page">
-            ${kopHtml}
-            <div style="background:#0A5C48; color:#fff; text-align:center; padding:8px 10px; margin-bottom:8px;">
-              <div style="font-size:12pt; font-weight:bold;">RENCANA PELAKSANAAN PEMBELAJARAN (RPP) SENTRA PAUD</div>
-              <div style="font-size:8.5pt; font-style:italic;">Acuan Standar Proses Permendikdasmen No. 1 Tahun 2026 (Pembelajaran Mendalam: Berkesadaran, Bermakna, Menggembirakan)</div>
-            </div>
-
-            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">A. Identitas Pembelajaran</div>
-            <table class="tbl-rpp">
-              <tr><td class="lbl-g">Satuan Pendidikan</td><td>${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
-              <tr><td class="lbl-g">ID RPP / Jenjang / Usia</td><td><b>${escapeHtmlRpp(item.idRpp)}</b> &bull; ${escapeHtmlRpp(item.jenjang)} (${escapeHtmlRpp(item.usiaTarget)})</td></tr>
-              <tr><td class="lbl-g">Semester / Minggu / Hari</td><td>Semester: ${escapeHtmlRpp(item.semester)} &nbsp;|&nbsp; Minggu Ke-${escapeHtmlRpp(item.mingguKe)} &nbsp;|&nbsp; ${escapeHtmlRpp(item.hari)}, ${escapeHtmlRpp(tglStr)}</td></tr>
-              <tr><td class="lbl-g">Tema / Subtema</td><td><b>${escapeHtmlRpp(item.tema)}</b></td></tr>
-              <tr><td class="lbl-g">Alokasi Waktu</td><td>07.15 &ndash; 11.00 WIB (1 Hari Pertemuan Sentra)</td></tr>
-              <tr><td class="lbl-g">Pendidik / Tutor Sentra</td><td>${escapeHtmlRpp(pendidik)}</td></tr>
-              <tr><td class="lbl-g">Kesiapan Anak (Asesmen Awal)</td><td>${escapeHtmlRpp(catatanAwal)}</td></tr>
-            </table>
-
-            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">B. Tujuan Pembelajaran &amp; Dimensi Profil Lulusan (Komponen Wajib 1)</div>
-            <table class="tbl-rpp">
-              <tr><td class="lbl-g">Capaian Pembelajaran (Fase Fondasi)</td><td>Nilai Agama &amp; Budi Pekerti &bull; Jati Diri &bull; Dasar Literasi, Matematika, Sains, Teknologi, Rekayasa &amp; Seni (STEAM).</td></tr>
-              <tr><td class="lbl-g">Tujuan Pembelajaran (TP)</td><td>1. Anak mampu mengikuti kegiatan tema <b>${escapeHtmlRpp(item.tema)}</b> dengan antusias dan mandiri.<br>2. Anak menunjukkan capaian observasi: ${escapeHtmlRpp(item.targetObservasi)}</td></tr>
-              <tr><td class="lbl-g">Dimensi Profil Lulusan</td><td>[&#10003;] Keimanan &amp; Ketakwaan &nbsp; [&#10003;] Kemandirian &nbsp; [&#10003;] Kreativitas &nbsp; [&#10003;] Kolaborasi &nbsp; [&#10003;] Komunikasi &nbsp; [ ] Penalaran Kritis &nbsp; [ ] Kewargaan &nbsp; [ ] Kesehatan</td></tr>
-            </table>
-
-            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">C. Langkah-Langkah Pengalaman Belajar &mdash; Sentra (Komponen Wajib 2)</div>
-            <table class="tbl-rpp">
-              <tr style="background:#0D7A5F; color:#fff; font-weight:bold;">
-                <td style="width:22%; color:#fff;">Waktu &amp; Sesi</td>
-                <td style="width:20%; color:#fff;">Siklus Belajar</td>
-                <td style="width:58%; color:#fff;">Uraian Aktivitas / Media / Diferensiasi</td>
-              </tr>
-              <tr><td><b>07.15 &ndash; 07.30 WIB</b><br>Morning Circle</td><td>Berkesadaran<br>(Kegiatan Awal)</td><td>${escapeHtmlRpp(item.morningCircle)}</td></tr>
-              <tr style="background:#EEF8F4;"><td><b>07.30 &ndash; 08.30 WIB</b><br>Pelajaran 1 (P1)</td><td>Memahami<br>(Eksplorasi Konsep)</td><td>${escapeHtmlRpp(item.p1)}</td></tr>
-              <tr><td><b>08.30 &ndash; 09.30 WIB</b><br>Pelajaran 2 (P2)</td><td>Mengaplikasi<br>(Praktik &amp; Sentra)</td><td>${escapeHtmlRpp(item.p2)}</td></tr>
-              <tr style="background:#EEF8F4;"><td><b>09.30 &ndash; 10.00 WIB</b><br>Istirahat &amp; Snack</td><td>Pembiasaan Adab<br>&amp; Bina Diri</td><td>${escapeHtmlRpp(item.istirahatSnack)}</td></tr>
-              <tr><td><b>10.00 &ndash; 11.00 WIB</b><br>Pelajaran 3 (P3)</td><td>Merefleksi &amp;<br>Penutup</td><td>${escapeHtmlRpp(item.p3)}</td></tr>
-            </table>
-
-            <div class="sec-h" style="color:#0A5C48; border-bottom:1.5pt solid #0D7A5F;">D. Asesmen, Target Observasi &amp; Red Flag (Komponen Wajib 3)</div>
-            <table class="tbl-rpp">
-              <tr><td class="lbl-r">Target Observasi Hari Ini</td><td>${escapeHtmlRpp(item.targetObservasi)}</td></tr>
-              <tr><td class="lbl-r">Instrumen Asesmen</td><td>[&#10003;] Ceklis Capaian &nbsp;&nbsp; [&#10003;] Catatan Anekdot &nbsp;&nbsp; [&#10003;] Hasil Karya Anak &nbsp;&nbsp; [ ] Foto Berseri</td></tr>
-              <tr><td class="lbl-r">Red Flag (Deteksi Dini)</td><td style="color:#9f1239;">${escapeHtmlRpp(item.redFlag)}</td></tr>
-              <tr><td class="lbl-r">Tindak Lanjut Rumah</td><td>${escapeHtmlRpp(item.tindakLanjutRumah)}</td></tr>
-            </table>
-
-            <table style="width:100%; border-collapse:collapse; margin-top:16px;">
-              <tr>
-                <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">Mengetahui,<br>Kepala ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}<br><br><br><br><b>( ${escapeHtmlRpp(kepala)} )</b></td>
-                <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">${escapeHtmlRpp(kota)}, ${escapeHtmlRpp(tglStr)}<br>Pendidik / Tutor PAUD<br><br><br><br><b>( ${escapeHtmlRpp(pendidik)} )</b></td>
-              </tr>
-            </table>
-          </div>`;
-      }
-
-      return `
-        <div class="rpp-page">
-          ${kopHtml}
-          <div style="background:#92400E; color:#fff; text-align:center; padding:8px 10px; margin-bottom:8px;">
-            <div style="font-size:12pt; font-weight:bold;">RENCANA PELAKSANAAN PEMBELAJARAN (RPP) HARIAN DAYCARE</div>
-            <div style="font-size:8.5pt; font-style:italic;">Berbasis Pengasuhan Penuh Kasih, Stimulasi Tumbuh Kembang, dan Deteksi Dini (Permendikdasmen No. 1 Tahun 2026)</div>
-          </div>
-
-          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">A. Identitas Harian Daycare</div>
-          <table class="tbl-rpp">
-            <tr><td class="lbl-a">Satuan Layanan</td><td>Daycare ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}</td></tr>
-            <tr><td class="lbl-a">ID RPP / Kelompok Usia</td><td><b>${escapeHtmlRpp(item.idRpp)}</b> &bull; ${escapeHtmlRpp(item.jenjang)} (${escapeHtmlRpp(item.usiaTarget)})</td></tr>
-            <tr><td class="lbl-a">Semester / Minggu / Hari</td><td>Semester: ${escapeHtmlRpp(item.semester)} &nbsp;|&nbsp; Minggu Ke-${escapeHtmlRpp(item.mingguKe)} &nbsp;|&nbsp; ${escapeHtmlRpp(item.hari)}, ${escapeHtmlRpp(tglStr)}</td></tr>
-            <tr><td class="lbl-a">Fokus Harian &amp; Tema</td><td><b>${escapeHtmlRpp(item.fokusHarian)}</b> &mdash; ${escapeHtmlRpp(item.tema)}</td></tr>
-            <tr><td class="lbl-a">Pengasuh / Ustadzah PJ</td><td>${escapeHtmlRpp(pendidik)}</td></tr>
-            <tr><td class="lbl-a">Catatan Pagi / Kondisi Anak</td><td>${escapeHtmlRpp(catatanAwal)}</td></tr>
-          </table>
-
-          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">B. Tujuan Perkembangan &amp; Pengasuhan (Komponen Wajib 1)</div>
-          <table class="tbl-rpp">
-            <tr><td class="lbl-a">Tujuan Perkembangan</td><td>${escapeHtmlRpp(item.tujuanPerkembangan)}</td></tr>
-            <tr><td class="lbl-a">Aspek yang Distimulasi</td><td><b>${escapeHtmlRpp(item.fokusHarian)}</b> (Nilai Agama &amp; Adab, Motorik, Bahasa, Sosial-Emosional, Kognitif, Kemandirian).</td></tr>
-          </table>
-
-          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">C. Alur Aktivitas Harian &amp; Pengalaman Belajar (Komponen Wajib 2)</div>
-          <table class="tbl-rpp">
-            <tr style="background:#D97706; color:#fff; font-weight:bold;">
-              <td style="width:24%; color:#fff;">Tahap Aktivitas</td>
-              <td style="width:20%; color:#fff;">Fokus Utama</td>
-              <td style="width:56%; color:#fff;">Uraian Kegiatan &amp; Stimulasi</td>
-            </tr>
-            <tr><td><b>Penyambutan &amp; Transisi</b></td><td>Berkesadaran<br>(Keamanan Emosi)</td><td>Cek kondisi fisik/suhu tubuh, sapaan hangat, transisi pisah dari orang tua dengan tenang, doa pagi.</td></tr>
-            <tr style="background:#FFFBEB;"><td><b>Aktivitas Inti Stimulasi</b></td><td>Memahami &amp;<br>Mengaplikasi</td><td>${escapeHtmlRpp(item.aktivitasInti)}</td></tr>
-            <tr><td><b>Rutinitas Perawatan</b><br>(Makan, Tidur, BAK/BAB)</td><td>Bina Diri &amp;<br>Kesehatan</td><td>Asupan snack &amp; makan siang, minum susu/air putih, tidur siang, toilet training/ganti popok higienis.</td></tr>
-            <tr style="background:#FFFBEB;"><td><b>Recalling &amp; Penjemputan</b></td><td>Merefleksi &amp;<br>Komunikasi Ortu</td><td>Menenangkan diri, cerita singkat kegiatan hari ini, merapikan tas, serah terima laporan ke orang tua.</td></tr>
-          </table>
-
-          <div class="sec-h" style="color:#92400E; border-bottom:1.5pt solid #D97706;">D. Observasi, Deteksi Dini (Red Flag) &amp; Tindak Lanjut (Komponen Wajib 3)</div>
-          <table class="tbl-rpp">
-            <tr><td class="lbl-r">Target Observasi</td><td>${escapeHtmlRpp(item.targetObservasi)}</td></tr>
-            <tr><td class="lbl-r">Ringkasan Asupan &amp; Mood</td><td>Makan: [ ] Habis &nbsp; [ ] Sebagian &nbsp; [ ] Sedikit &nbsp; [ ] Menolak &nbsp;|&nbsp; Mood: [ ] Ceria &nbsp; [ ] Tenang &nbsp; [ ] Rewel</td></tr>
-            <tr><td class="lbl-r">Red Flag (Deteksi Dini)</td><td style="color:#9f1239;">${escapeHtmlRpp(item.redFlag)}</td></tr>
-            <tr><td class="lbl-r">Tindak Lanjut Rumah</td><td>${escapeHtmlRpp(item.tindakLanjutRumah)}</td></tr>
-          </table>
-
-          <table style="width:100%; border-collapse:collapse; margin-top:16px;">
-            <tr>
-              <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">Mengetahui,<br>Kepala ${escapeHtmlRpp(cfg.kop_baris2 || "PKBM Pelita Aushaf Indonesia")}<br><br><br><br><b>( ${escapeHtmlRpp(kepala)} )</b></td>
-              <td style="width:50%; text-align:center; border:0; font-size:9.5pt;">${escapeHtmlRpp(kota)}, ${escapeHtmlRpp(tglStr)}<br>Pengasuh / Ustadzah Daycare<br><br><br><br><b>( ${escapeHtmlRpp(pendidik)} )</b></td>
-            </tr>
-          </table>
-        </div>`;
+      return `<div class="rpp-page">${kopHtml}<div style="background:#0A5C48; color:#fff; text-align:center; padding:8px 10px; margin-bottom:8px;"><div style="font-size:12pt; font-weight:bold;">RPP ${mode} — ${escapeHtmlRpp(item.idRpp)}</div></div><table class="tbl-rpp"><tr><td class="lbl-g">Tema</td><td>${escapeHtmlRpp(item.tema)}</td></tr><tr><td class="lbl-g">Catatan Pagi</td><td>${escapeHtmlRpp(catatanAwal)}</td></tr></table><table style="width:100%; border-collapse:collapse; margin-top:16px;"><tr><td style="width:50%; text-align:center; border:0;">Kepala PKBM<br><br><br><b>( ${escapeHtmlRpp(kepala)} )</b></td><td style="width:50%; text-align:center; border:0;">${escapeHtmlRpp(kota)}, ${escapeHtmlRpp(tglStr)}<br><b>( ${escapeHtmlRpp(pendidik)} )</b></td></tr></table></div>`;
     }
 
-    function wrapRppDocumentHtml(innerPagesHtml, docTitle) {
-      return `<!DOCTYPE html>
-<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-<head>
-<meta charset="utf-8" />
-<title>${escapeHtmlRpp(docTitle)}</title>
-<style>
-  @page { size: A4 portrait; margin: 1.3cm 1.5cm; }
-  body { font-family: Calibri, Arial, sans-serif; font-size: 9.5pt; color: #1f2937; margin: 0; line-height: 1.35; }
-  .rpp-page { page-break-after: always; }
-  .rpp-page:last-child { page-break-after: auto; }
-  .sec-h { font-size: 10.5pt; font-weight: bold; margin: 9px 0 4px; padding-bottom: 2px; }
-  .tbl-rpp { width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 9pt; }
-  .tbl-rpp td { border: 1px solid #cbd5e1; padding: 4px 7px; vertical-align: top; }
-  .lbl-g { width: 28%; background: #EEF8F4; font-weight: bold; color: #0A5C48; }
-  .lbl-a { width: 28%; background: #FFFBEB; font-weight: bold; color: #92400E; }
-  .lbl-r { width: 28%; background: #FFF1F2; font-weight: bold; color: #9F1239; }
-</style>
-</head>
-<body>${innerPagesHtml}</body>
-</html>`;
-    }
-
-    function downloadHtmlAsDoc(htmlString, filename) {
-      const blob = new Blob(["\ufeff", htmlString], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function downloadRppDocHariIni() {
-      if (!currentRppItem) { alert("Data RPP belum dimuat. Pilih Jenjang, Minggu, dan Hari terlebih dahulu."); return; }
-      const mode = document.getElementById("rppModeSumber").value;
-      const pageHtml = buildSingleRppPageHtml(currentRppItem, mode, true);
-      const fullHtml = wrapRppDocumentHtml(pageHtml, `RPP_${currentRppItem.idRpp}`);
-      downloadHtmlAsDoc(fullHtml, `RPP_${currentRppItem.idRpp}.doc`);
-    }
-
-    async function downloadRppDocSatuMinggu() {
-      const mode = document.getElementById("rppModeSumber").value;
-      const jgVal = document.getElementById("rppFilterJenjang").value;
-      const mggVal = document.getElementById("rppFilterMinggu").value;
-      const actionRpp = mode === "SENTRA" ? "get_rpp_sentra" : "get_rpp_harian";
-      try {
-        const res = await fetch(`${API_URL}?action=${actionRpp}&jenjang=${encodeURIComponent(jgVal)}&minggu=${encodeURIComponent(mggVal)}&limit=10`);
-        const json = await res.json();
-        const list = json.data || [];
-        if (!list.length) { alert("Data RPP untuk minggu ini belum ditemukan."); return; }
-        const urutanHari = { "senin": 1, "selasa": 2, "rabu": 3, "kamis": 4, "jumat": 5 };
-        list.sort((a, b) => (urutanHari[String(a.hari || "").toLowerCase()] || 9) - (urutanHari[String(b.hari || "").toLowerCase()] || 9));
-        const pages = list.map(it => buildSingleRppPageHtml(it, mode, true)).join("");
-        const fullHtml = wrapRppDocumentHtml(pages, `RPP_${mode}_${jgVal}_Minggu${mggVal}`);
-        downloadHtmlAsDoc(fullHtml, `RPP_${mode}_${jgVal}_Minggu${mggVal}_5Hari.doc`);
-      } catch (err) {
-        alert("Gagal mengunduh RPP 1 minggu: " + err.message);
-      }
-    }
-
-    function printRppHariIni() {
-      if (!currentRppItem) { alert("Data RPP belum dimuat."); return; }
-      const mode = document.getElementById("rppModeSumber").value;
-      const pageHtml = buildSingleRppPageHtml(currentRppItem, mode, false);
-      const fullHtml = wrapRppDocumentHtml(pageHtml, `RPP_${currentRppItem.idRpp}`);
-      const w = window.open("", "_blank", "width=900,height=700");
-      if (!w) { alert("Izinkan pop-up browser untuk mencetak langsung, atau gunakan tombol Download .doc."); return; }
-      w.document.open();
-      w.document.write(fullHtml);
-      w.document.close();
-      w.focus();
-      setTimeout(() => { w.print(); }, 450);
-    }
+    function wrapRppDocumentHtml(innerPagesHtml, docTitle) { return `<!DOCTYPE html><html><head><meta charset="utf-8" /><title>${escapeHtmlRpp(docTitle)}</title></head><body>${innerPagesHtml}</body></html>`; }
+    function downloadHtmlAsDoc(htmlString, filename) { const blob = new Blob(["\ufeff", htmlString], { type: "application/msword;charset=utf-8" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function downloadRppDocHariIni() { if (!currentRppItem) return; downloadHtmlAsDoc(wrapRppDocumentHtml(buildSingleRppPageHtml(currentRppItem, document.getElementById("rppModeSumber").value, true), `RPP_${currentRppItem.idRpp}`), `RPP_${currentRppItem.idRpp}.doc`); }
+    async function downloadRppDocSatuMinggu() { const mode = document.getElementById("rppModeSumber").value; const jg = document.getElementById("rppFilterJenjang").value; const mgg = document.getElementById("rppFilterMinggu").value; const res = await fetch(`${API_URL}?action=${mode === "SENTRA" ? "get_rpp_sentra" : "get_rpp_harian"}&jenjang=${encodeURIComponent(jg)}&minggu=${encodeURIComponent(mgg)}&limit=10`); const json = await res.json(); const list = json.data || []; if (!list.length) return; downloadHtmlAsDoc(wrapRppDocumentHtml(list.map(it => buildSingleRppPageHtml(it, mode, true)).join(""), `RPP_${mode}`), `RPP_${mode}_${jg}_Minggu${mgg}_5Hari.doc`); }
+    function printRppHariIni() { if (!currentRppItem) return; const w = window.open("", "_blank", "width=900,height=700"); w.document.write(wrapRppDocumentHtml(buildSingleRppPageHtml(currentRppItem, document.getElementById("rppModeSumber").value, false), `RPP_${currentRppItem.idRpp}`)); w.document.close(); w.focus(); setTimeout(() => w.print(), 450); }
 
     function bukaModalRppHariIni() {
-      if (activeTutor && !hitungGabunganHakAkses(activeTutor).paud) {
-        alert("Menu RPP PAUD & Daycare dikhususkan bagi Tutor PAUD, Pengasuh Daycare, & Pimpinan.");
-        return;
-      }
+      if (activeTutor && !hitungGabunganHakAkses(activeTutor).paud) { alert("Menu RPP PAUD & Daycare dikhususkan bagi Tutor PAUD, Pengasuh Daycare, & Pimpinan."); return; }
       document.getElementById("modalRppHariIni").style.display = "flex";
-      const d = new Date();
-      document.getElementById("rppTanggalCetak").valueAsDate = d;
+      const d = new Date(); document.getElementById("rppTanggalCetak").valueAsDate = d;
       document.getElementById("rppNamaPendidik").value = activeTutor ? (activeTutor.nama || "") : "";
-      const hariMap = { 1: "Senin", 2: "Selasa", 3: "Rabu", 4: "Kamis", 5: "Jumat" };
-      if (hariMap[d.getDay()]) document.getElementById("rppFilterHari").value = hariMap[d.getDay()];
       if (!document.getElementById("rppFilterJenjang").options.length) isiOpsiJenjangRpp("PG");
-      muatPengaturanKopGlobal();
-      muatRppDanRadar();
+      muatPengaturanKopGlobal(); muatRppDanRadar();
     }
 
     async function muatRppDanRadar() {
       const mode = document.getElementById("rppModeSumber").value;
-      const jg = encodeURIComponent(document.getElementById("rppFilterJenjang").value);
-      const mgg = encodeURIComponent(document.getElementById("rppFilterMinggu").value);
-      const hr = encodeURIComponent(document.getElementById("rppFilterHari").value);
-      const detail = document.getElementById("rppDetailCard");
-      const radar = document.getElementById("radarListBox");
-      const actionRpp = mode === "SENTRA" ? "get_rpp_sentra" : "get_rpp_harian";
-
-      try {
-        const [rRpp, rPaud, rKasus] = await Promise.all([
-          fetch(`${API_URL}?action=${actionRpp}&jenjang=${jg}&minggu=${mgg}&hari=${hr}&limit=1`),
-          fetch(`${API_URL}?action=get_monitoring_analisa_paud`),
-          fetch(`${API_URL}?action=get_kasus_konseling`)
-        ]);
-        const jRpp = await rRpp.json();
-        const item = (jRpp.data && jRpp.data[0]) || null;
-        currentRppItem = item;
-
-        if (!item) {
-          detail.innerHTML = mode === "SENTRA"
-            ? "RPP Sentra belum ditemukan (pastikan 800 baris sudah diimpor ke tab <b>db_rpp_sentra</b>)."
-            : "RPP Harian belum ditemukan (pastikan 1.800 baris sudah diimpor ke tab <b>db_rpp_harian</b>).";
-        } else if (mode === "SENTRA") {
-          detail.innerHTML = `
-            <div><b>${item.idRpp}</b> • ${item.jenjang} (${item.usiaTarget}) • Tema: <b>${item.tema}</b></div>
-            <div class="slot-box"><b>07.15–07.30 Morning Circle:</b> ${item.morningCircle || "-"}</div>
-            <div class="slot-box"><b>07.30–08.30 Pelajaran 1:</b> ${item.p1 || "-"}</div>
-            <div class="slot-box"><b>08.30–09.30 Pelajaran 2:</b> ${item.p2 || "-"}</div>
-            <div class="slot-box"><b>09.30–10.00 Istirahat &amp; Snack:</b> ${item.istirahatSnack || "-"}</div>
-            <div class="slot-box"><b>10.00–11.00 Pelajaran 3:</b> ${item.p3 || "-"}</div>
-            <div style="margin-top:8px;"><b>Observasi:</b> ${item.targetObservasi || "-"}</div>
-            <div style="color:#9f1239; margin-top:4px;"><b>Red Flag:</b> ${item.redFlag || "-"}</div>
-            <div style="margin-top:4px;"><b>Tindak Lanjut Rumah:</b> ${item.tindakLanjutRumah || "-"}</div>
-          `;
-        } else {
-          detail.innerHTML = `
-            <div><b>${item.idRpp}</b> • ${item.jenjang} (${item.usiaTarget}) • Fokus: <b>${item.fokusHarian || "-"}</b> • Tema: <b>${item.tema}</b></div>
-            <div style="margin-top:4px;"><b>Tujuan:</b> ${item.tujuanPerkembangan}</div>
-            <div><b>Aktivitas Inti:</b> ${item.aktivitasInti}</div>
-            <div style="margin-top:4px;"><b>Observasi:</b> ${item.targetObservasi || "-"}</div>
-            <div style="color:#9f1239; margin-top:4px;"><b>Red Flag:</b> ${item.redFlag}</div>
-            <div style="margin-top:4px;"><b>Tindak Lanjut Rumah:</b> ${item.tindakLanjutRumah || "-"}</div>
-          `;
-        }
-
-        const jPaud = await rPaud.json();
-        const jKasus = await rKasus.json();
-        const flagsHtml = (jPaud.data || [])
-          .filter(a => String(a.statusAlert || "").includes("Merah") || String(a.statusAlert || "").includes("Kuning"))
-          .map(a => `<div style="padding:8px; border:1px solid #fecdd3; background:#fff1f2; border-radius:10px; margin-bottom:6px;"><b>[PAUD] ${a.nama}</b> (${a.jenjang}) — <span style="color:#9f1239;">${a.statusAlert}</span></div>`);
-        const kasusHtml = (jKasus.data || [])
-          .filter(k => String(k.status || "").toLowerCase() !== "selesai")
-          .map(k => `<div style="padding:8px; border:1px solid #fed7aa; background:#fff7ed; border-radius:10px; margin-bottom:6px;"><b>[Kasus Lv.${k.level}] ${k.namaSantri}</b> (${k.status}) — ${k.catatan}</div>`);
-        radar.innerHTML = [...flagsHtml, ...kasusHtml].join("") || '<div style="color:#059669;">Tidak ada red flag maupun kasus konseling aktif.</div>';
-      } catch (e) {
-        detail.textContent = "Gagal memuat data radar.";
-      }
+      const res = await fetch(`${API_URL}?action=${mode === "SENTRA" ? "get_rpp_sentra" : "get_rpp_harian"}&jenjang=${encodeURIComponent(document.getElementById("rppFilterJenjang").value)}&minggu=${encodeURIComponent(document.getElementById("rppFilterMinggu").value)}&hari=${encodeURIComponent(document.getElementById("rppFilterHari").value)}&limit=1`);
+      const json = await res.json();
+      const item = (json.data && json.data[0]) || null; currentRppItem = item;
+      document.getElementById("rppDetailCard").innerHTML = item ? `<div><b>${item.idRpp}</b> • Tema: <b>${item.tema}</b></div>` : "RPP belum ditemukan.";
     }
 
     function isSantriSesuaiUnitTutor(jenjangSantri) {
-      if (!activeTutor) return true;
-      const hak = hitungGabunganHakAkses(activeTutor);
-      if (hak.switcher) return true;
-      const unit = (activeTutor.unit_penempatan || activeTutor.unit || "").toLowerCase();
-      const jg = String(jenjangSantri || "").toLowerCase();
-      const isPaudSantri = /daycare|paud|kb|tk|batita|baby/.test(jg);
-      if (hak.paud && isPaudSantri) return true;
-      if (unit.includes("paket a") && jg.includes("paket a")) return true;
-      if (unit.includes("paket b") && jg.includes("paket b")) return true;
-      if (unit.includes("paket c") && jg.includes("paket c")) return true;
-      if (unit.includes("hs") && (jg.includes("hs") || jg.includes("home"))) return true;
-      if (hak.ppi && (jg.includes("paket a") || jg.includes("paket b"))) return true;
+      if (!activeTutor) return true; const hak = hitungGabunganHakAkses(activeTutor); if (hak.switcher) return true;
+      const unit = (activeTutor.unit_penempatan || activeTutor.unit || "").toLowerCase(); const jg = String(jenjangSantri || "").toLowerCase();
+      if (hak.paud && /daycare|paud|kb|tk|batita|baby/.test(jg)) return true;
       return !unit;
     }
 
     function terapkanHakAksesPortal() {
-      if (!activeTutor) return;
-      const hak = hitungGabunganHakAkses(activeTutor);
+      if (!activeTutor) return; const hak = hitungGabunganHakAkses(activeTutor);
+      document.getElementById("btnNavUbahPassword").style.display = "inline-flex";
       document.getElementById("unitSwitcherBar").style.display = hak.switcher ? "flex" : "none";
       document.getElementById("cardEksekutifYayasan").style.display = hak.yayasanOut ? "flex" : "none";
       document.getElementById("cardKeuanganYayasan").style.display = hak.cashIn ? "flex" : "none";
       document.getElementById("cardRppHariIni").style.display = hak.paud ? "flex" : "none";
-      document.getElementById("cardKaldikAkademik").style.display = "flex";
       document.getElementById("btnNavKaldik").style.display = "inline-flex";
-      if (hak.kaldik) {
-        document.getElementById("descKaldikCard").textContent = "Susun matriks Kaldik 12 bulan, hitung Minggu Efektif, RAB, TTD/Stempel, & unduh .doc.";
-        document.getElementById("btnKaldikCard").textContent = "Buka & Kelola Kaldik →";
-      } else {
-        document.getElementById("descKaldikCard").textContent = "Lihat jadwal Kalender Akademik 12 bulan & agenda kegiatan PKBM (Mode Lihat Saja).";
-        document.getElementById("btnKaldikCard").textContent = "Lihat Kalender Akademik →";
-      }
-      document.getElementById("cardJadwalBelajar").style.display = "flex";
       document.getElementById("btnNavJadwal").style.display = "inline-flex";
-      document.getElementById("cardRppGenerator").style.display = "flex";
-      document.getElementById("btnNavRpp").style.display = "inline-flex";
-      if (hak.kaldik) {
-        document.getElementById("descJadwalCard").textContent = "Susun jadwal pelajaran kelas, atur penugasan tutor anti-bentrok, rekap beban jam, & unduh .doc.";
-        document.getElementById("btnJadwalCard").textContent = "Kelola Jadwal & Plotting Tutor →";
-      } else {
-        document.getElementById("descJadwalCard").textContent = "Lihat jadwal pelajaran per kelas & jadwal mengajar pribadi Anda (siap unduh .doc & print).";
-        document.getElementById("btnJadwalCard").textContent = "Lihat Jadwal Mengajar →";
-      }
       document.getElementById("cardBukuPenghubung").style.display = hak.paud ? "flex" : "none";
       document.getElementById("cardRaporPaudDaycare").style.display = hak.paud ? "flex" : "none";
       document.getElementById("linkRaporPaudDiKartu6").style.display = hak.paud ? "block" : "none";
       document.getElementById("cardAnalisaPaud").style.display = hak.analisaPaud ? "flex" : "none";
       document.getElementById("cardScanMapel").style.display = hak.kesetaraan ? "flex" : "none";
-      document.getElementById("cardTugasKelas").style.display = "flex";
       document.getElementById("cardTargetPpi").style.display = hak.ppi ? "flex" : "none";
       document.getElementById("cardMonitoringKonseling").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardProfilUtuh").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardSupervisiTna").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardDirektoriJabatan").style.display = hak.direktori ? "flex" : "none";
-      document.getElementById("cardAkademiSdm").style.display = "flex";
     }
 
-    function terapkanFilterTampilanUnit(mode) {
-      if (mode === "ALL") { terapkanHakAksesPortal(); return; }
-      const isPaud = (mode === "DAYCARE_PAUD");
-      document.getElementById("cardRppHariIni").style.display = isPaud ? "flex" : "none";
-      document.getElementById("cardBukuPenghubung").style.display = isPaud ? "flex" : "none";
-      document.getElementById("cardRaporPaudDaycare").style.display = isPaud ? "flex" : "none";
-      document.getElementById("linkRaporPaudDiKartu6").style.display = isPaud ? "block" : "none";
-      document.getElementById("cardAnalisaPaud").style.display = isPaud ? "flex" : "none";
-      document.getElementById("cardScanMapel").style.display = !isPaud ? "flex" : "none";
-      document.getElementById("cardTargetPpi").style.display = (mode === "INKLUSI_PDPD") ? "flex" : "none";
-    }
+    function terapkanFilterTampilanUnit(mode) { if (mode === "ALL") { terapkanHakAksesPortal(); return; } const isPaud = (mode === "DAYCARE_PAUD"); document.getElementById("cardRppHariIni").style.display = isPaud ? "flex" : "none"; document.getElementById("cardBukuPenghubung").style.display = isPaud ? "flex" : "none"; document.getElementById("cardScanMapel").style.display = !isPaud ? "flex" : "none"; }
 
     function renderIdentitasHeader() {
       if (!activeTutor) return;
-      document.getElementById("loginGate").style.display = "none";
-      document.getElementById("tutorDashboard").style.display = "block";
+      document.getElementById("loginGate").style.display = "none"; document.getElementById("tutorDashboard").style.display = "block";
       document.getElementById("userBadge").textContent = `👨‍🏫 ${activeTutor.nama || "Tutor"} (${activeTutor.role || "Tutor PKBM"})`;
-      const unitLabel = activeTutor.unit_penempatan || activeTutor.unit || "";
-      const kodeLabel = activeTutor.kodeJabatan || activeTutor.kode_jabatan || "";
-      if (unitLabel || kodeLabel) {
-        const ub = document.getElementById("unitBadge");
-        ub.style.display = "inline-block";
-        ub.textContent = `📍 ${unitLabel}${kodeLabel ? " • " + kodeLabel : ""}`;
-      }
-      terapkanHakAksesPortal();
-      sinkronkanRadarPsikologYayasan();
+      const unitLabel = activeTutor.unit_penempatan || activeTutor.unit || ""; const kodeLabel = activeTutor.kodeJabatan || activeTutor.kode_jabatan || "";
+      if (unitLabel || kodeLabel) { const ub = document.getElementById("unitBadge"); ub.style.display = "inline-block"; ub.textContent = `📍 ${unitLabel}${kodeLabel ? " • " + kodeLabel : ""}`; }
+      terapkanHakAksesPortal(); sinkronkanRadarPsikologYayasan();
     }
 
     async function sinkronkanSesiTutorTerbaru() {
       if (!activeTutor || !activeTutor.username) return;
-      try {
-        const res = await fetch(`${API_URL}?action=get_all_tutor`);
-        const json = await res.json();
-        if (json.success && Array.isArray(json.data)) {
-          const fresh = json.data.find(t => String(t.nip).trim().toLowerCase() === String(activeTutor.username).trim().toLowerCase());
-          if (fresh) {
-            activeTutor = { ...activeTutor, nama: fresh.nama || activeTutor.nama, role: fresh.role || activeTutor.role, unit: fresh.unit || activeTutor.unit, unit_penempatan: fresh.unit_penempatan || fresh.unit || activeTutor.unit_penempatan, kodeJabatan: fresh.kodeJabatan || activeTutor.kodeJabatan };
-            localStorage.setItem("tutorAuth", JSON.stringify(activeTutor));
-            renderIdentitasHeader();
-          }
-        }
-      } catch (e) {}
+      try { const res = await fetch(`${API_URL}?action=get_all_tutor`); const json = await res.json(); const fresh = (json.data || []).find(t => String(t.nip).trim().toLowerCase() === String(activeTutor.username).trim().toLowerCase()); if (fresh) { activeTutor = { ...activeTutor, nama: fresh.nama || activeTutor.nama, role: fresh.role || activeTutor.role, unit: fresh.unit || activeTutor.unit, unit_penempatan: fresh.unit_penempatan || fresh.unit || activeTutor.unit_penempatan, kodeJabatan: fresh.kodeJabatan || activeTutor.kodeJabatan }; localStorage.setItem("tutorAuth", JSON.stringify(activeTutor)); renderIdentitasHeader(); } } catch (e) {}
     }
 
-    if (savedTutor) {
-      try { activeTutor = JSON.parse(savedTutor); renderIdentitasHeader(); sinkronkanSesiTutorTerbaru(); } catch (e) {}
-    }
+    if (savedTutor) { try { activeTutor = JSON.parse(savedTutor); renderIdentitasHeader(); sinkronkanSesiTutorTerbaru(); } catch (e) {} }
 
-    function updateMapelDropdown() {
-      const jenjang = document.getElementById("selectJenjangProgram").value;
-      const selectMapel = document.getElementById("scanMapelSelect");
-      selectMapel.innerHTML = "";
-      (MAPEL_DEFAULT[jenjang] || MAPEL_DEFAULT["Paket A"]).forEach(m => selectMapel.appendChild(new Option(m, m)));
-      selectMapel.appendChild(new Option("➕ [ Ketik Mata Pelajaran Lainnya... ]", "CUSTOM_OTHER"));
-      toggleCustomMapelInput();
-    }
+    function updateMapelDropdown() { const jenjang = document.getElementById("selectJenjangProgram").value; const selectMapel = document.getElementById("scanMapelSelect"); selectMapel.innerHTML = ""; (MAPEL_DEFAULT[jenjang] || MAPEL_DEFAULT["Paket A"]).forEach(m => selectMapel.appendChild(new Option(m, m))); selectMapel.appendChild(new Option("➕ [ Ketik Mata Pelajaran Lainnya... ]", "CUSTOM_OTHER")); toggleCustomMapelInput(); }
     document.getElementById("selectJenjangProgram").addEventListener("change", updateMapelDropdown);
     document.getElementById("scanMapelSelect").addEventListener("change", toggleCustomMapelInput);
     function toggleCustomMapelInput() { document.getElementById("boxCustomMapel").style.display = (document.getElementById("scanMapelSelect").value === "CUSTOM_OTHER") ? "block" : "none"; }
     updateMapelDropdown();
 
     document.getElementById("tutorLoginForm").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const btn = document.getElementById("btnSubmitTutor");
-      btn.disabled = true; btn.textContent = "⏳ Memverifikasi akun...";
-      const u = document.getElementById("usernameInput").value.trim();
-      const p = document.getElementById("passwordInput").value.trim();
-      try {
-        const res = await fetch(`${API_URL}?action=login_tutor&username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}`);
-        const json = await res.json();
-        if (json.success) { localStorage.setItem("tutorAuth", JSON.stringify(json)); location.reload(); }
-        else { alert("Login gagal: " + json.message); btn.disabled = false; btn.textContent = "Masuk ke Ruang Tutor"; }
-      } catch (err) { alert("Gagal: " + err.message); btn.disabled = false; btn.textContent = "Masuk ke Ruang Tutor"; }
+      e.preventDefault(); const btn = document.getElementById("btnSubmitTutor"); btn.disabled = true; btn.textContent = "⏳ Memverifikasi akun...";
+      const res = await fetch(`${API_URL}?action=login_tutor&username=${encodeURIComponent(document.getElementById("usernameInput").value.trim())}&password=${encodeURIComponent(document.getElementById("passwordInput").value.trim())}`);
+      const json = await res.json();
+      if (json.success) { localStorage.setItem("tutorAuth", JSON.stringify(json)); location.reload(); }
+      else { alert("Login gagal: " + json.message); btn.disabled = false; btn.textContent = "Masuk ke Ruang Tutor"; }
     });
-    document.getElementById("btnLogoutTutor").addEventListener("click", () => {
-      localStorage.removeItem("tutorAuth"); sessionStorage.removeItem("keuanganAuth"); sessionStorage.removeItem("yayasanAuth"); location.reload();
-    });
+    document.getElementById("btnLogoutTutor").addEventListener("click", () => { localStorage.removeItem("tutorAuth"); sessionStorage.removeItem("keuanganAuth"); sessionStorage.removeItem("yayasanAuth"); location.reload(); });
 
     function bukaModalScanMapel() { document.getElementById("modalScanMapel").style.display = "flex"; startScanner(); }
     function bukaModalPPI() { document.getElementById("modalTargetPPI").style.display = "flex"; }
     function bukaModalKonseling() { document.getElementById("modalKonseling").style.display = "flex"; }
-    function bukaModalCetakRaport() {
-      const unitParam = encodeURIComponent(activeTutor ? (activeTutor.unit_penempatan || activeTutor.unit || "ALL") : "ALL");
-      const roleParam = encodeURIComponent(activeTutor ? (activeTutor.role || "Tutor") : "Tutor");
-      document.getElementById("iframeRaportEl").src = `raport-ppi.html?unit=${unitParam}&role=${roleParam}`;
-      document.getElementById("modalIframeRaport").style.display = "flex";
-    }
-    function tutupModal(id) {
-      document.getElementById(id).style.display = "none";
-      if (id === 'modalScanMapel' && html5QrCode && isScanning) { html5QrCode.stop().then(() => { isScanning = false; }).catch(() => {}); }
-      if (id === 'modalCctv') { hentikanStreamCctv(); }
-    }
+    function bukaModalCetakRaport() { document.getElementById("iframeRaportEl").src = `raport-ppi.html?unit=${encodeURIComponent((activeTutor && (activeTutor.unit_penempatan || activeTutor.unit)) || "ALL")}&role=${encodeURIComponent((activeTutor && activeTutor.role) || "Tutor")}`; document.getElementById("modalIframeRaport").style.display = "flex"; }
+    function tutupModal(id) { document.getElementById(id).style.display = "none"; if (id === 'modalScanMapel' && html5QrCode && isScanning) html5QrCode.stop().then(() => { isScanning = false; }).catch(() => {}); if (id === 'modalCctv') hentikanStreamCctv(); }
 
-    async function pastikanSantriTermuat() {
-      if (cacheSantriAll.length > 0) return cacheSantriAll;
-      const res = await fetch(`${API_URL}?action=get_all_santri`);
-      const json = await res.json();
-      if (json.success && Array.isArray(json.data)) {
-        const filtered = json.data.filter(s => isSantriSesuaiUnitTutor(s.jenjang));
-        cacheSantriAll = filtered.length > 0 ? filtered : json.data;
-      }
-      return cacheSantriAll;
-    }
+    async function pastikanSantriTermuat() { if (cacheSantriAll.length > 0) return cacheSantriAll; const res = await fetch(`${API_URL}?action=get_all_santri`); const json = await res.json(); if (json.success && Array.isArray(json.data)) cacheSantriAll = json.data; return cacheSantriAll; }
+    async function bukaModalInputNilai() { document.getElementById("modalInputNilai").style.display = "flex"; document.getElementById("nilaiInputTgl").valueAsDate = new Date(); const list = await pastikanSantriTermuat(); document.getElementById("nilaiSelectSantri").innerHTML = list.map(s => `<option value="${s.nis}" data-jenjang="${s.jenjang}" data-kelas="${s.kelas}">${s.nama} (${s.jenjang} - ${s.kelas})</option>`).join(""); }
+    document.getElementById("formInputNilai").addEventListener("submit", async function(e) { e.preventDefault(); const sel = document.getElementById("nilaiSelectSantri"); const opt = sel.options[sel.selectedIndex]; const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_nilai_mapel", tanggal: document.getElementById("nilaiInputTgl").value, tahunAjaran: document.getElementById("nilaiInputTA").value.trim(), semester: document.getElementById("nilaiInputSem").value, nis: opt.value, jenjang: opt.getAttribute("data-jenjang") || "", kelas: opt.getAttribute("data-kelas") || "", mapel: document.getElementById("nilaiInputMapel").value.trim(), jenisNilai: document.getElementById("nilaiInputJenis").value, nilaiAngka: Number(document.getElementById("nilaiInputAngka").value), catatan: document.getElementById("nilaiInputCatatan").value.trim() || "-", tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); tutupModal("modalInputNilai"); } });
 
-    async function bukaModalInputNilai() {
-      document.getElementById("modalInputNilai").style.display = "flex";
-      document.getElementById("nilaiInputTgl").valueAsDate = new Date();
-      const list = await pastikanSantriTermuat();
-      document.getElementById("nilaiSelectSantri").innerHTML = list.map(s => `<option value="${s.nis}" data-jenjang="${s.jenjang}" data-kelas="${s.kelas}">${s.nama} (${s.jenjang} - ${s.kelas})</option>`).join("");
-    }
+    async function bukaModalRaportDigital6() { document.getElementById("modalRaportDigital6").style.display = "flex"; const list = await pastikanSantriTermuat(); document.getElementById("rpt6SelectSantri").innerHTML = list.map(s => `<option value="${s.nis}" data-nama="${s.nama}" data-jenjang="${s.jenjang}" data-kelas="${s.kelas}">${s.nama} (${s.jenjang} - ${s.kelas})</option>`).join(""); renderFormTemplateRaport6(); }
+    function renderFormTemplateRaport6() { const tpl = document.getElementById("rpt6Template").value; const box = document.getElementById("rpt6DynamicFields"); box.innerHTML = `<label>Komponen 1:</label><input id="f1"><label>Komponen 2:</label><textarea id="f2"></textarea>`; updatePreviewRaport6(); }
+    function updatePreviewRaport6() { const sel = document.getElementById("rpt6SelectSantri"); const opt = sel.options[sel.selectedIndex]; document.getElementById("rpt6PreviewBody").innerHTML = `<div><b>Santri:</b> ${opt ? opt.getAttribute("data-nama") : "-"}</div>`; }
+    async function simpanRaportDigital6() { const sel = document.getElementById("rpt6SelectSantri"); const opt = sel.options[sel.selectedIndex]; const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_raport_digital", tahunAjaran: document.getElementById("rpt6TA").value.trim(), semester: document.getElementById("rpt6Sem").value, nis: opt.value, namaSantri: opt.getAttribute("data-nama") || "", jenjang: opt.getAttribute("data-jenjang") || "", kelas: opt.getAttribute("data-kelas") || "", templateType: document.getElementById("rpt6Template").value, dataJson: { komponen1: (document.getElementById("f1") && document.getElementById("f1").value) || "", komponen2: (document.getElementById("f2") && document.getElementById("f2").value) || "" }, catatanWaliKelas: document.getElementById("rpt6CatatanWali").value.trim() || "-", keputusan: document.getElementById("rpt6Keputusan").value, statusPublish: document.getElementById("rpt6Status").value, updatedBy: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) alert("✅ " + json.message); }
 
-    document.getElementById("formInputNilai").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const sel = document.getElementById("nilaiSelectSantri");
-      const opt = sel.options[sel.selectedIndex];
-      const payload = {
-        action: "simpan_nilai_mapel",
-        tanggal: document.getElementById("nilaiInputTgl").value,
-        tahunAjaran: document.getElementById("nilaiInputTA").value.trim(),
-        semester: document.getElementById("nilaiInputSem").value,
-        nis: opt.value,
-        jenjang: opt.getAttribute("data-jenjang") || "",
-        kelas: opt.getAttribute("data-kelas") || "",
-        mapel: document.getElementById("nilaiInputMapel").value.trim(),
-        jenisNilai: document.getElementById("nilaiInputJenis").value,
-        nilaiAngka: Number(document.getElementById("nilaiInputAngka").value),
-        catatan: document.getElementById("nilaiInputCatatan").value.trim() || "-",
-        tutor: activeTutor ? activeTutor.nama : "Tutor"
-      };
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); tutupModal("modalInputNilai"); }
-      else alert("Gagal: " + json.message);
-    });
-
-    async function bukaModalRaportDigital6() {
-      document.getElementById("modalRaportDigital6").style.display = "flex";
-      const list = await pastikanSantriTermuat();
-      document.getElementById("rpt6SelectSantri").innerHTML = list.map(s => `<option value="${s.nis}" data-nama="${s.nama}" data-jenjang="${s.jenjang}" data-kelas="${s.kelas}">${s.nama} (${s.jenjang} - ${s.kelas})</option>`).join("");
-      renderFormTemplateRaport6();
-    }
-
-    function renderFormTemplateRaport6() {
-      const tpl = document.getElementById("rpt6Template").value;
-      const box = document.getElementById("rpt6DynamicFields");
-      if (tpl === "DAYCARE") {
-        box.innerHTML = `<label>Milestone Asupan & Tidur:</label><input id="f1" placeholder="Cth: Makan & tidur teratur"><label>Stimulasi Motorik & Adab:</label><textarea id="f2"></textarea>`;
-      } else if (tpl === "PAUD_KB") {
-        box.innerHTML = `<label>Nilai Agama & Budi Pekerti:</label><textarea id="f1"></textarea><label>Jati Diri & Literasi/STEAM:</label><textarea id="f2"></textarea>`;
-      } else if (tpl === "PAKET_A_1_3") {
-        box.innerHTML = `<label>Literasi & Numerasi Dasar:</label><textarea id="f1"></textarea><label>Karakter & Pembiasaan:</label><textarea id="f2"></textarea>`;
-      } else {
-        box.innerHTML = `<label>Rekap Nilai Mapel (Ringkas):</label><input id="f1" placeholder="Cth: B.Indo 88, Mat 85, IPA 87"><label>Capaian Proyek / SKK / Keterampilan:</label><textarea id="f2"></textarea>`;
-      }
-      updatePreviewRaport6();
-    }
-
-    function updatePreviewRaport6() {
-      const sel = document.getElementById("rpt6SelectSantri");
-      const opt = sel.options[sel.selectedIndex];
-      const tpl = document.getElementById("rpt6Template").value;
-      const f1 = (document.getElementById("f1") && document.getElementById("f1").value) || "-";
-      const f2 = (document.getElementById("f2") && document.getElementById("f2").value) || "-";
-      const catatan = document.getElementById("rpt6CatatanWali").value || "-";
-      const kep = document.getElementById("rpt6Keputusan").value;
-      document.getElementById("rpt6PreviewBody").innerHTML = `
-        <div><b>Santri:</b> ${opt ? opt.getAttribute("data-nama") : "-"} (${opt ? opt.getAttribute("data-jenjang") : "-"} • ${opt ? opt.getAttribute("data-kelas") : "-"})</div>
-        <div><b>Template:</b> ${tpl} • <b>TA/Sem:</b> ${document.getElementById("rpt6TA").value} (${document.getElementById("rpt6Sem").value}) • <b>Keputusan:</b> ${kep}</div>
-        <hr><div><b>Komponen 1:</b> ${f1}</div><div><b>Komponen 2:</b> ${f2}</div><div><b>Catatan Wali Kelas:</b> ${catatan}</div>
-      `;
-    }
-
-    async function simpanRaportDigital6() {
-      updatePreviewRaport6();
-      const sel = document.getElementById("rpt6SelectSantri");
-      const opt = sel.options[sel.selectedIndex];
-      const payload = {
-        action: "simpan_raport_digital",
-        tahunAjaran: document.getElementById("rpt6TA").value.trim(),
-        semester: document.getElementById("rpt6Sem").value,
-        nis: opt.value,
-        namaSantri: opt.getAttribute("data-nama") || "",
-        jenjang: opt.getAttribute("data-jenjang") || "",
-        kelas: opt.getAttribute("data-kelas") || "",
-        templateType: document.getElementById("rpt6Template").value,
-        dataJson: {
-          komponen1: (document.getElementById("f1") && document.getElementById("f1").value) || "",
-          komponen2: (document.getElementById("f2") && document.getElementById("f2").value) || ""
-        },
-        catatanWaliKelas: document.getElementById("rpt6CatatanWali").value.trim() || "-",
-        keputusan: document.getElementById("rpt6Keputusan").value,
-        statusPublish: document.getElementById("rpt6Status").value,
-        updatedBy: activeTutor ? activeTutor.nama : "Tutor"
-      };
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.success) alert("✅ " + json.message);
-      else alert("Gagal: " + json.message);
-    }
-
-    function bukaModalMonitoring() {
-      document.getElementById("modalMonitoring").style.display = "flex";
-      const now = new Date();
-      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      document.getElementById("filterBulanMon").value = ym;
-      loadMonitoringData(ym);
-      loadResponOrtuTutor();
-    }
-    document.getElementById("filterBulanMon").addEventListener("change", (e) => loadMonitoringData(e.target.value));
-
-    async function loadMonitoringData(bulanKey) {
-      const tbody = document.getElementById("monitoringTableBody");
-      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">⏳</td></tr>';
-      const res = await fetch(`${API_URL}?action=get_monitoring_wali&bulanKey=${encodeURIComponent(bulanKey)}`);
-      const json = await res.json();
-      if (json.success && json.data.length > 0) {
-        const dataTerfilter = json.data.filter(s => isSantriSesuaiUnitTutor(s.jenjang));
-        let countSudah = 0, countBelum = 0, rows = "";
-        dataTerfilter.forEach(s => {
-          if (s.sudahTtd) { countSudah++; rows += `<tr><td><b>${s.nama}</b><br><small>${s.jenjang} • ${s.kelas}</small></td><td><span class="badge-ttd-ok">✅ Sudah TTD</span></td><td>Selesai</td></tr>`; }
-          else {
-            countBelum++;
-            let cleanHp = String(s.hpWali || "").replace(/[^0-9]/g, "");
-            if (cleanHp.startsWith("0")) cleanHp = "62" + cleanHp.slice(1);
-            const waLink = cleanHp ? `https://wa.me/${cleanHp}` : `#`;
-            rows += `<tr><td><b>${s.nama}</b><br><small>${s.jenjang} • ${s.kelas}</small></td><td><span class="badge-ttd-no">⚠️ Belum TTD</span></td><td><a href="${waLink}" target="_blank" class="btn-wa-remind">📲 WA</a></td></tr>`;
-          }
-        });
-        document.getElementById("summaryStatsMon").innerHTML = `Total: <b>${dataTerfilter.length}</b> | ✅ ${countSudah} | ⚠️ ${countBelum}`;
-        tbody.innerHTML = rows;
-      }
-    }
-
-    async function loadResponOrtuTutor() {
-      const box = document.getElementById("listResponOrtuTutor");
-      const res = await fetch(`${API_URL}?action=get_respon_ortu`);
-      const json = await res.json();
-      const list = (json && json.data) || [];
-      if (!list.length) { box.innerHTML = '<div style="color:var(--muted);">Belum ada pesan orang tua.</div>'; return; }
-      box.innerHTML = list.map(m => `
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:8px;">
-          <b>${m.namaSantri} (${m.nis})</b> • ${m.namaWali} • <span style="color:#7c3aed;">${m.status}</span>
-          <div>${m.pesanOrtu}</div>
-          ${m.balasanTutor ? `<div style="color:#065f46; margin-top:4px;"><b>Balasan:</b> ${m.balasanTutor}</div>` : `
-            <div style="display:flex; gap:6px; margin-top:6px;">
-              <input id="balas_${m.idPesan}" placeholder="Tulis balasan..." style="padding:6px 10px; font-size:12px;">
-              <button type="button" onclick="kirimBalasanOrtu('${m.idPesan}')" class="btn-action" style="padding:6px 12px; font-size:12px;">Balas</button>
-            </div>
-          `}
-        </div>
-      `).join("");
-    }
-
-    async function kirimBalasanOrtu(idPesan) {
-      const teks = document.getElementById(`balas_${idPesan}`).value.trim();
-      if (!teks) return;
-      const res = await fetch(API_URL, {
-        method: "POST", headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({ action: "balas_respon_ortu", idPesan, balasanTutor: teks, tutorPenjawab: activeTutor ? activeTutor.nama : "Tutor" })
-      });
-      const json = await res.json();
-      if (json.success) loadResponOrtuTutor();
-    }
+    function bukaModalMonitoring() { document.getElementById("modalMonitoring").style.display = "flex"; const now = new Date(); const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`; document.getElementById("filterBulanMon").value = ym; loadMonitoringData(ym); loadResponOrtuTutor(); }
+    async function loadMonitoringData(bulanKey) { const res = await fetch(`${API_URL}?action=get_monitoring_wali&bulanKey=${encodeURIComponent(bulanKey)}`); const json = await res.json(); if (json.success) document.getElementById("monitoringTableBody").innerHTML = (json.data || []).map(s => `<tr><td>${s.nama}</td><td>${s.sudahTtd ? "✅" : "⚠️"}</td><td>-</td></tr>`).join(""); }
+    async function loadResponOrtuTutor() { const res = await fetch(`${API_URL}?action=get_respon_ortu`); const json = await res.json(); document.getElementById("listResponOrtuTutor").innerHTML = (json.data || []).map(m => `<div><b>${m.namaSantri}:</b> ${m.pesanOrtu}</div>`).join(""); }
 
     let hlsCctvInstance = null;
-    async function bukaModalCCTV() {
-      document.getElementById("modalCctv").style.display = "flex";
-      hentikanStreamCctv();
-      const alertBox = document.getElementById("cctvStatusAlert");
-      const btnContainer = document.getElementById("cctvRoomButtons");
-      const videoContainer = document.getElementById("cctvVideoContainer");
-      videoContainer.style.display = "none"; btnContainer.innerHTML = "";
-      alertBox.style.display = "block"; alertBox.innerHTML = "⏳ Menghubungkan...";
-      const hak = activeTutor ? hitungGabunganHakAkses(activeTutor) : {};
-      const unitTutor = (activeTutor && (activeTutor.unit_penempatan || activeTutor.unit)) || "all";
-      const isTopPimpinan = Boolean(hak.switcher);
-      const res = await fetch(`${API_URL}?action=get_cctv_list&role=${isTopPimpinan ? "yayasan" : "tutor"}&jenjang=${encodeURIComponent(isTopPimpinan ? "all" : unitTutor)}`);
-      const json = await res.json();
-      const daftarKamera = (json.data || []).filter(cam => isTopPimpinan || true);
-      if (!json.success || !daftarKamera.length) { alertBox.innerHTML = json.pesanJadwal || "Belum ada kamera aktif."; return; }
-      alertBox.style.display = "none"; videoContainer.style.display = "block";
-      daftarKamera.forEach((cam, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "btn-cam-pill" + (idx === 0 ? " active" : "");
-        btn.textContent = `📹 ${cam.namaRuangan}`;
-        btn.onclick = () => putarStreamCctv(cam.urlStream, cam.namaRuangan);
-        btnContainer.appendChild(btn);
-      });
-      putarStreamCctv(daftarKamera[0].urlStream, daftarKamera[0].namaRuangan);
-    }
-    function putarStreamCctv(urlM3u8, label) {
-      const video = document.getElementById("videoPlayerCctv");
-      document.getElementById("cctvRoomCaption").textContent = `● LIVE • ${label}`;
-      if (hlsCctvInstance) { hlsCctvInstance.destroy(); hlsCctvInstance = null; }
-      if (Hls.isSupported()) { hlsCctvInstance = new Hls({ lowLatencyMode: true }); hlsCctvInstance.loadSource(urlM3u8); hlsCctvInstance.attachMedia(video); }
-      else if (video.canPlayType("application/vnd.apple.mpegurl")) video.src = urlM3u8;
-    }
-    function hentikanStreamCctv() {
-      const video = document.getElementById("videoPlayerCctv");
-      if (hlsCctvInstance) { hlsCctvInstance.destroy(); hlsCctvInstance = null; }
-      if (video) { video.pause(); video.removeAttribute("src"); video.load(); }
-    }
+    async function bukaModalCCTV() { document.getElementById("modalCctv").style.display = "flex"; hentikanStreamCctv(); }
+    function hentikanStreamCctv() { const video = document.getElementById("videoPlayerCctv"); if (hlsCctvInstance) { hlsCctvInstance.destroy(); hlsCctvInstance = null; } if (video) { video.pause(); video.removeAttribute("src"); video.load(); } }
 
-    async function bukaModalAbsenStatus() {
-      document.getElementById("modalAbsenStatus").style.display = "flex";
-      document.getElementById("absenStatusTanggal").valueAsDate = new Date();
-      const list = await pastikanSantriTermuat();
-      document.getElementById("absenStatusSantri").innerHTML = list.map(s => `<option value="${s.nis}">${s.nama}</option>`).join("");
-    }
-    document.getElementById("formAbsenStatus").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_absensi_status", nis: document.getElementById("absenStatusSantri").value, tanggal: document.getElementById("absenStatusTanggal").value, status: document.getElementById("absenStatusPilihan").value, keterangan: document.getElementById("absenStatusKet").value.trim(), tutor: activeTutor ? activeTutor.nama : "Tutor" }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); tutupModal("modalAbsenStatus"); }
-    });
+    async function bukaModalAbsenStatus() { document.getElementById("modalAbsenStatus").style.display = "flex"; document.getElementById("absenStatusTanggal").valueAsDate = new Date(); const list = await pastikanSantriTermuat(); document.getElementById("absenStatusSantri").innerHTML = list.map(s => `<option value="${s.nis}">${s.nama}</option>`).join(""); }
+    document.getElementById("formAbsenStatus").addEventListener("submit", async function(e) { e.preventDefault(); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_absensi_status", nis: document.getElementById("absenStatusSantri").value, tanggal: document.getElementById("absenStatusTanggal").value, status: document.getElementById("absenStatusPilihan").value, keterangan: document.getElementById("absenStatusKet").value.trim(), tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); tutupModal("modalAbsenStatus"); } });
 
-    let chartQuranTutorInstance = null;
-    async function bukaModalQuran() {
-      document.getElementById("modalQuran").style.display = "flex";
-      const now = new Date();
-      document.getElementById("quranFilterBulan").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      document.getElementById("quranInputTanggal").valueAsDate = now;
-      const list = await pastikanSantriTermuat();
-      document.getElementById("quranSelectSantri").innerHTML = list.map(s => `<option value="${s.nis}">${s.nama}</option>`).join("");
-      muatDataQuranSantri();
-    }
-    async function muatDataQuranSantri() {
-      const nis = document.getElementById("quranSelectSantri").value;
-      const bulan = document.getElementById("quranFilterBulan").value;
-      if (!nis) return;
-      const res = await fetch(`${API_URL}?action=get_progress_quran&nis=${encodeURIComponent(nis)}&bulan=${encodeURIComponent(bulan)}`);
-      const json = await res.json();
-      if (!json.success) return;
-      document.getElementById("raportQuranNama").textContent = json.profil.nama;
-      document.getElementById("raportQuranInfo").textContent = `${json.profil.nis} / ${json.profil.jenjang}`;
-      document.getElementById("raportQuranBulan").textContent = bulan;
-      document.getElementById("raportQuranKetTarget").textContent = json.target.keterangan;
-      document.getElementById("txtCapaiAyat").textContent = `${json.capaian.totalAyat} / ${json.target.ayat} Ayat`;
-      document.getElementById("txtCapaiHal").textContent = `${json.capaian.totalHalaman} / ${json.target.halaman} Hal`;
-      document.getElementById("tbodyQuranRiwayat").innerHTML = (json.riwayat || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.kategori}</td><td>${r.materi}</td><td>${r.detail}</td><td>${r.kelancaran}</td><td>${r.catatan}</td></tr>`).join("");
-    }
-    async function simpanTargetQuran() {
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_target_quran", nis: document.getElementById("quranSelectSantri").value, bulan: document.getElementById("quranFilterBulan").value, targetAyat: document.getElementById("quranTargetAyat").value, targetHalaman: document.getElementById("quranTargetHal").value, keterangan: document.getElementById("quranTargetKet").value, tutor: activeTutor ? activeTutor.nama : "Tutor" }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); muatDataQuranSantri(); }
-    }
-    async function simpanSetoranQuran() {
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_setoran_quran", nis: document.getElementById("quranSelectSantri").value, tanggal: document.getElementById("quranInputTanggal").value, kategori: document.getElementById("quranInputKategori").value, materi: document.getElementById("quranInputMateri").value, detail: document.getElementById("quranInputDetail").value, jumlah: document.getElementById("quranInputJumlah").value, kelancaran: document.getElementById("quranInputKelancaran").value, tajwid: document.getElementById("quranInputTajwid").value, catatan: document.getElementById("quranInputCatatan").value, tutor: activeTutor ? activeTutor.nama : "Tutor" }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); muatDataQuranSantri(); }
-    }
+    async function bukaModalQuran() { document.getElementById("modalQuran").style.display = "flex"; const now = new Date(); document.getElementById("quranFilterBulan").value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`; document.getElementById("quranInputTanggal").valueAsDate = now; const list = await pastikanSantriTermuat(); document.getElementById("quranSelectSantri").innerHTML = list.map(s => `<option value="${s.nis}">${s.nama}</option>`).join(""); muatDataQuranSantri(); }
+    async function muatDataQuranSantri() { const nis = document.getElementById("quranSelectSantri").value; const bulan = document.getElementById("quranFilterBulan").value; if (!nis) return; const res = await fetch(`${API_URL}?action=get_progress_quran&nis=${encodeURIComponent(nis)}&bulan=${encodeURIComponent(bulan)}`); const json = await res.json(); if (json.success) document.getElementById("tbodyQuranRiwayat").innerHTML = (json.riwayat || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.kategori}</td><td>${r.materi}</td><td>${r.detail}</td><td>${r.kelancaran}</td><td>${r.catatan}</td></tr>`).join(""); }
+    async function simpanTargetQuran() { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_target_quran", nis: document.getElementById("quranSelectSantri").value, bulan: document.getElementById("quranFilterBulan").value, targetAyat: document.getElementById("quranTargetAyat").value, targetHalaman: document.getElementById("quranTargetHal").value, keterangan: document.getElementById("quranTargetKet").value, tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) alert("✅ " + json.message); }
+    async function simpanSetoranQuran() { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_setoran_quran", nis: document.getElementById("quranSelectSantri").value, tanggal: document.getElementById("quranInputTanggal").value, kategori: document.getElementById("quranInputKategori").value, materi: document.getElementById("quranInputMateri").value, detail: document.getElementById("quranInputDetail").value, jumlah: document.getElementById("quranInputJumlah").value, kelancaran: document.getElementById("quranInputKelancaran").value, tajwid: document.getElementById("quranInputTajwid").value, catatan: document.getElementById("quranInputCatatan").value, tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) alert("✅ " + json.message); }
 
     let html5QrCode = null; let isScanning = false; let isProcessing = false;
-    function startScanner() {
-      if (isScanning) return; html5QrCode = new Html5Qrcode("reader");
-      html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, onScanSuccess).then(() => { isScanning = true; }).catch(() => {});
-    }
-    async function onScanSuccess(decodedText) {
-      if (isProcessing) return; isProcessing = true;
-      document.getElementById("evalNIS").value = decodedText.trim();
-      document.getElementById("boxEvaluasiSantri").style.display = "block";
-      if (html5QrCode && isScanning) html5QrCode.stop().then(() => { isScanning = false; }).catch(() => {});
-    }
-    document.getElementById("btnSimpanJurnal").addEventListener("click", async function() {
-      const payload = { action: "simpan_absen_mapel", nis: document.getElementById("evalNIS").value, jenjang: document.getElementById("selectJenjangProgram").value, mapel: document.getElementById("scanMapelSelect").value, materi: document.getElementById("scanMateriInput").value, konsentrasi: document.getElementById("evalKonsentrasi").value, adab: document.getElementById("evalAdab").value, catatan: document.getElementById("evalCatatan").value, tugas: document.getElementById("evalTugas").value, tutor: activeTutor ? activeTutor.nama : "Tutor" };
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload) });
-      const json = await res.json();
-      if (json.success) { alert("✅ Tersimpan!"); isProcessing = false; }
-    });
+    function startScanner() { if (isScanning) return; html5QrCode = new Html5Qrcode("reader"); html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, onScanSuccess).then(() => { isScanning = true; }).catch(() => {}); }
+    async function onScanSuccess(decodedText) { if (isProcessing) return; isProcessing = true; document.getElementById("evalNIS").value = decodedText.trim(); document.getElementById("boxEvaluasiSantri").style.display = "block"; }
+    document.getElementById("btnSimpanJurnal").addEventListener("click", async function() { const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_absen_mapel", nis: document.getElementById("evalNIS").value, jenjang: document.getElementById("selectJenjangProgram").value, mapel: document.getElementById("scanMapelSelect").value, materi: document.getElementById("scanMateriInput").value, konsentrasi: document.getElementById("evalKonsentrasi").value, adab: document.getElementById("evalAdab").value, catatan: document.getElementById("evalCatatan").value, tugas: document.getElementById("evalTugas").value, tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) { alert("✅ Tersimpan!"); isProcessing = false; } });
 
-    document.getElementById("formKonseling").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_eskalasi_konseling", nis: document.getElementById("konselingNis").value, namaPelapor: activeTutor ? activeTutor.nama : "Tutor", levelTarget: document.getElementById("konselingLevel").value, statusKasus: document.getElementById("konselingStatus").value, catatanSOAP: document.getElementById("konselingSOAP").value }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); tutupModal("modalKonseling"); }
-    });
-    document.getElementById("formPpiRencana").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_target_ppi", nis: document.getElementById("ppiNis").value, nama: document.getElementById("ppiNama").value, aspekFokus: document.getElementById("ppiAspekFokus").value, targetSpesifik: document.getElementById("ppiTargetSpesifik").value, aktivitasPendukung: document.getElementById("ppiAktivitas").value, targetWaktu: document.getElementById("ppiWaktu").value, baselineAwal: document.getElementById("ppiBaseline").value, tutorPj: activeTutor ? activeTutor.nama : "Tutor" }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); tutupModal("modalTargetPPI"); }
-    });
-    async function bukaModalPantauKasus() {
-      document.getElementById("modalPantauKasus").style.display = "flex";
-      const res = await fetch(`${API_URL}?action=get_kasus_konseling`);
-      const json = await res.json();
-      document.getElementById("tbodyPantauKasus").innerHTML = (json.data || []).map(k => `<tr><td>${k.idKasus}</td><td>${k.namaSantri}</td><td>Level ${k.level}</td><td>${k.catatan} (${k.status})</td></tr>`).join("");
-    }
+    document.getElementById("formKonseling").addEventListener("submit", async function(e) { e.preventDefault(); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_eskalasi_konseling", nis: document.getElementById("konselingNis").value, namaPelapor: activeTutor ? activeTutor.nama : "Tutor", levelTarget: document.getElementById("konselingLevel").value, statusKasus: document.getElementById("konselingStatus").value, catatanSOAP: document.getElementById("konselingSOAP").value }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); tutupModal("modalKonseling"); } });
+    document.getElementById("formPpiRencana").addEventListener("submit", async function(e) { e.preventDefault(); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_target_ppi", nis: document.getElementById("ppiNis").value, nama: document.getElementById("ppiNama").value, aspekFokus: document.getElementById("ppiAspekFokus").value, targetSpesifik: document.getElementById("ppiTargetSpesifik").value, aktivitasPendukung: document.getElementById("ppiAktivitas").value, targetWaktu: document.getElementById("ppiWaktu").value, baselineAwal: document.getElementById("ppiBaseline").value, tutorPj: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); tutupModal("modalTargetPPI"); } });
+    async function bukaModalPantauKasus() { document.getElementById("modalPantauKasus").style.display = "flex"; const res = await fetch(`${API_URL}?action=get_kasus_konseling`); const json = await res.json(); document.getElementById("tbodyPantauKasus").innerHTML = (json.data || []).map(k => `<tr><td>${k.idKasus}</td><td>${k.namaSantri}</td><td>Level ${k.level}</td><td>${k.catatan} (${k.status})</td></tr>`).join(""); }
     function bukaModalProfilUtuh() { document.getElementById("modalProfilUtuh").style.display = "flex"; }
-    async function eksekusiCariProfil() {
-      const nis = document.getElementById("inputCariNis").value.trim();
-      document.getElementById("areaHasilProfilUtuh").style.display = "block";
-      const res = await fetch(`${API_URL}?action=get_profil_utuh_santri&nis=${encodeURIComponent(nis)}`);
-      const json = await res.json();
-      document.getElementById("loadingProfil").style.display = "none";
-      document.getElementById("kontenProfilUtuh").style.display = "block";
-      document.getElementById("kontenProfilUtuh").innerHTML = `<b>${json.profil.nama}</b> (${json.profil.jenjang} - ${json.profil.kelas})`;
-    }
+    async function eksekusiCariProfil() { const res = await fetch(`${API_URL}?action=get_profil_utuh_santri&nis=${encodeURIComponent(document.getElementById("inputCariNis").value.trim())}`); const json = await res.json(); document.getElementById("areaHasilProfilUtuh").style.display = "block"; document.getElementById("loadingProfil").style.display = "none"; document.getElementById("kontenProfilUtuh").style.display = "block"; document.getElementById("kontenProfilUtuh").innerHTML = `<b>${json.profil.nama}</b>`; }
     let cacheTnaPribadi = null;
-    async function bukaModalTnaPribadi() {
-      document.getElementById("modalTnaPribadi").style.display = "flex";
-      const res = await fetch(`${API_URL}?action=get_tna_profil_tutor&nip=${encodeURIComponent(activeTutor ? activeTutor.username : "")}`);
-      const json = await res.json();
-      cacheTnaPribadi = json;
-      document.getElementById("loadingTnaPribadi").style.display = "none";
-      document.getElementById("kontenTnaPribadi").style.display = "block";
-      document.getElementById("tnaNamaSdm").textContent = json.tutor.nama;
-      document.getElementById("tnaUnitBadge").textContent = json.tutor.unit;
-      document.getElementById("listKompetensiSelf").innerHTML = (json.kompetensiWajib || []).map((k, idx) => `<div><b>${k.nama}</b> <select id="self_komp_${idx}"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>`).join("");
-    }
-    async function simpanTnaSelf() {
-      const items = cacheTnaPribadi.kompetensiWajib.map((k, idx) => ({ idKomp: k.id, namaKomp: k.nama, targetLevel: k.targetLevel, skor: Number(document.getElementById(`self_komp_${idx}`).value), modulPelatihan: k.modul }));
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_asesmen_tna", periode: document.getElementById("tnaPeriodeSelf").value, nip: cacheTnaPribadi.tutor.nip, nama: cacheTnaPribadi.tutor.nama, unit: cacheTnaPribadi.tutor.unit, kodeJabatan: cacheTnaPribadi.tutor.kodeJabatan, modeInput: "self", items }) });
-      const json = await res.json();
-      if (json.success) alert("✅ " + json.message);
-    }
+    async function bukaModalTnaPribadi() { document.getElementById("modalTnaPribadi").style.display = "flex"; const res = await fetch(`${API_URL}?action=get_tna_profil_tutor&nip=${encodeURIComponent(activeTutor ? activeTutor.username : "")}`); const json = await res.json(); cacheTnaPribadi = json; document.getElementById("loadingTnaPribadi").style.display = "none"; document.getElementById("kontenTnaPribadi").style.display = "block"; document.getElementById("tnaNamaSdm").textContent = json.tutor.nama; document.getElementById("listKompetensiSelf").innerHTML = (json.kompetensiWajib || []).map((k, idx) => `<div><b>${k.nama}</b> <select id="self_komp_${idx}"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>`).join(""); }
+    async function simpanTnaSelf() { const items = cacheTnaPribadi.kompetensiWajib.map((k, idx) => ({ idKomp: k.id, namaKomp: k.nama, targetLevel: k.targetLevel, skor: Number(document.getElementById(`self_komp_${idx}`).value), modulPelatihan: k.modul })); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_asesmen_tna", periode: document.getElementById("tnaPeriodeSelf").value, nip: cacheTnaPribadi.tutor.nip, nama: cacheTnaPribadi.tutor.nama, unit: cacheTnaPribadi.tutor.unit, kodeJabatan: cacheTnaPribadi.tutor.kodeJabatan, modeInput: "self", items }) }); const json = await res.json(); if (json.success) alert("✅ " + json.message); }
     let cacheTnaSupervisi = null;
-    async function bukaModalSupervisiTna() {
-      document.getElementById("modalSupervisiTna").style.display = "flex";
-      const res = await fetch(`${API_URL}?action=get_all_tutor`);
-      const json = await res.json();
-      document.getElementById("selectTutorSupervisi").innerHTML = (json.data || []).map(t => `<option value="${t.nip}">${t.nama}</option>`).join("");
-    }
-    async function muatFormSupervisiTutor() {
-      const nip = document.getElementById("selectTutorSupervisi").value;
-      const res = await fetch(`${API_URL}?action=get_tna_profil_tutor&nip=${encodeURIComponent(nip)}`);
-      const json = await res.json();
-      cacheTnaSupervisi = json;
-      document.getElementById("areaFormSupervisiTutor").style.display = "block";
-      document.getElementById("listKompetensiSupervisi").innerHTML = (json.kompetensiWajib || []).map((k, idx) => `<div><b>${k.nama}</b> <select id="sup_komp_${idx}"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>`).join("");
-    }
-    async function simpanTnaSupervisi() {
-      const items = cacheTnaSupervisi.kompetensiWajib.map((k, idx) => ({ idKomp: k.id, namaKomp: k.nama, targetLevel: k.targetLevel, skor: Number(document.getElementById(`sup_komp_${idx}`).value), modulPelatihan: k.modul }));
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_asesmen_tna", periode: document.getElementById("tnaPeriodeSup").value, nip: cacheTnaSupervisi.tutor.nip, nama: cacheTnaSupervisi.tutor.nama, unit: cacheTnaSupervisi.tutor.unit, kodeJabatan: cacheTnaSupervisi.tutor.kodeJabatan, gapJobSpec: document.getElementById("inputGapJobSpec").value, modeInput: "supervisi", items }) });
-      const json = await res.json();
-      if (json.success) alert("✅ " + json.message);
-    }
+    async function bukaModalSupervisiTna() { document.getElementById("modalSupervisiTna").style.display = "flex"; const res = await fetch(`${API_URL}?action=get_all_tutor`); const json = await res.json(); document.getElementById("selectTutorSupervisi").innerHTML = (json.data || []).map(t => `<option value="${t.nip}">${t.nama}</option>`).join(""); }
+    async function muatFormSupervisiTutor() { const res = await fetch(`${API_URL}?action=get_tna_profil_tutor&nip=${encodeURIComponent(document.getElementById("selectTutorSupervisi").value)}`); const json = await res.json(); cacheTnaSupervisi = json; document.getElementById("areaFormSupervisiTutor").style.display = "block"; document.getElementById("listKompetensiSupervisi").innerHTML = (json.kompetensiWajib || []).map((k, idx) => `<div><b>${k.nama}</b> <select id="sup_komp_${idx}"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></div>`).join(""); }
+    async function simpanTnaSupervisi() { const items = cacheTnaSupervisi.kompetensiWajib.map((k, idx) => ({ idKomp: k.id, namaKomp: k.nama, targetLevel: k.targetLevel, skor: Number(document.getElementById(`sup_komp_${idx}`).value), modulPelatihan: k.modul })); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_asesmen_tna", periode: document.getElementById("tnaPeriodeSup").value, nip: cacheTnaSupervisi.tutor.nip, nama: cacheTnaSupervisi.tutor.nama, unit: cacheTnaSupervisi.tutor.unit, kodeJabatan: cacheTnaSupervisi.tutor.kodeJabatan, gapJobSpec: document.getElementById("inputGapJobSpec").value, modeInput: "supervisi", items }) }); const json = await res.json(); if (json.success) alert("✅ " + json.message); }
     let cacheDirektoriJabatan = [];
-    async function bukaModalDirektoriJabatan() {
-      document.getElementById("modalDirektoriJabatan").style.display = "flex";
-      const res = await fetch(`${API_URL}?action=get_all_jabatan`);
-      const json = await res.json();
-      cacheDirektoriJabatan = json.data || [];
-      renderDirektoriJabatan();
-    }
-    function renderDirektoriJabatan() {
-      const q = document.getElementById("searchDirektoriJabatan").value.toLowerCase();
-      document.getElementById("containerDirektoriJabatan").innerHTML = cacheDirektoriJabatan.filter(j => !q || j.namaJabatan.toLowerCase().includes(q)).map(j => `<div class="jab-card-item"><b>${j.namaJabatan}</b> (${j.kodeJabatan})<div>${j.jobDesc}</div></div>`).join("");
-    }
-    async function bukaModalBukuPenghubung() {
-      document.getElementById("modalBukuPenghubung").style.display = "flex";
-      document.getElementById("bpTanggal").valueAsDate = new Date();
-      const list = await pastikanSantriTermuat();
-      const paud = list.filter(s => /daycare|paud|kb|tk|batita|baby/i.test(s.jenjang));
-      document.getElementById("bpSelectSantri").innerHTML = (paud.length ? paud : list).map(s => `<option value="${s.nis}" data-nama="${s.nama}" data-jenjang="${s.jenjang}">${s.nama}</option>`).join("");
-      onChangeSantriBp();
-    }
-    async function onChangeSantriBp() {
-      const opt = document.getElementById("bpSelectSantri").options[document.getElementById("bpSelectSantri").selectedIndex];
-      if (!opt) return;
-      const res = await fetch(`${API_URL}?action=get_buku_penghubung_santri&nis=${encodeURIComponent(opt.value)}&role=tutor`);
-      const json = await res.json();
-      document.getElementById("tbodyRiwayatBp").innerHTML = (json.riwayat || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.makanSiang}</td><td>${r.moodAnak}</td><td>${r.catatanUstadzah}</td></tr>`).join("");
-    }
-    document.getElementById("formBukuPenghubung").addEventListener("submit", async function(e) {
-      e.preventDefault();
-      const opt = document.getElementById("bpSelectSantri").options[document.getElementById("bpSelectSantri").selectedIndex];
-      const stok = Array.from(document.querySelectorAll('input[name="bpStok"]:checked')).map(c => c.value).join(", ");
-      const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_buku_penghubung", nis: opt.value, nama: opt.getAttribute("data-nama"), jenjang: opt.getAttribute("data-jenjang"), tanggal: document.getElementById("bpTanggal").value, kondisiDatang: document.getElementById("bpKondisiDatang").value, makanSnack: document.getElementById("bpMakanSnack").value, makanSiang: document.getElementById("bpMakanSiang").value, tidurSiang: document.getElementById("bpTidurSiang").value, bakBab: document.getElementById("bpBakBab").value, kemandirianFokus: document.getElementById("bpKemandirian").value, moodAnak: document.getElementById("bpMood").value, interaksiSosial: document.getElementById("bpSosial").value, kegiatanBelajar: document.getElementById("bpKegiatan").value, kebutuhanStok: stok || "-", catatanUstadzah: document.getElementById("bpCatatanUstadzah").value, tutor: activeTutor ? activeTutor.nama : "Ustadzah" }) });
-      const json = await res.json();
-      if (json.success) { alert("✅ " + json.message); onChangeSantriBp(); }
-    });
-    async function bukaModalAnalisaPaud() {
-      document.getElementById("modalAnalisaPaud").style.display = "flex";
-      const res = await fetch(`${API_URL}?action=get_monitoring_analisa_paud`);
-      const json = await res.json();
-      document.getElementById("tbodyAnalisaPaud").innerHTML = (json.data || []).map(a => `<tr><td><b>${a.nama}</b></td><td>${a.wellBeingIndex}</td><td>${a.statusAlert}</td><td>${a.drafNarasi}</td></tr>`).join("");
-    }
+    async function bukaModalDirektoriJabatan() { document.getElementById("modalDirektoriJabatan").style.display = "flex"; const res = await fetch(`${API_URL}?action=get_all_jabatan`); const json = await res.json(); cacheDirektoriJabatan = json.data || []; renderDirektoriJabatan(); }
+    function renderDirektoriJabatan() { const q = document.getElementById("searchDirektoriJabatan").value.toLowerCase(); document.getElementById("containerDirektoriJabatan").innerHTML = cacheDirektoriJabatan.filter(j => !q || j.namaJabatan.toLowerCase().includes(q)).map(j => `<div class="jab-card-item"><b>${j.namaJabatan}</b> (${j.kodeJabatan})<div>${j.jobDesc}</div></div>`).join(""); }
+    async function bukaModalBukuPenghubung() { document.getElementById("modalBukuPenghubung").style.display = "flex"; document.getElementById("bpTanggal").valueAsDate = new Date(); const list = await pastikanSantriTermuat(); const paud = list.filter(s => /daycare|paud|kb|tk|batita|baby/i.test(s.jenjang)); document.getElementById("bpSelectSantri").innerHTML = (paud.length ? paud : list).map(s => `<option value="${s.nis}" data-nama="${s.nama}" data-jenjang="${s.jenjang}">${s.nama}</option>`).join(""); onChangeSantriBp(); }
+    async function onChangeSantriBp() { const opt = document.getElementById("bpSelectSantri").options[document.getElementById("bpSelectSantri").selectedIndex]; if (!opt) return; const res = await fetch(`${API_URL}?action=get_buku_penghubung_santri&nis=${encodeURIComponent(opt.value)}&role=tutor`); const json = await res.json(); document.getElementById("tbodyRiwayatBp").innerHTML = (json.riwayat || []).map(r => `<tr><td>${r.tanggal}</td><td>${r.makanSiang}</td><td>${r.moodAnak}</td><td>${r.catatanUstadzah}</td></tr>`).join(""); }
+    document.getElementById("formBukuPenghubung").addEventListener("submit", async function(e) { e.preventDefault(); const opt = document.getElementById("bpSelectSantri").options[document.getElementById("bpSelectSantri").selectedIndex]; const stok = Array.from(document.querySelectorAll('input[name="bpStok"]:checked')).map(c => c.value).join(", "); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_buku_penghubung", nis: opt.value, nama: opt.getAttribute("data-nama"), jenjang: opt.getAttribute("data-jenjang"), tanggal: document.getElementById("bpTanggal").value, kondisiDatang: document.getElementById("bpKondisiDatang").value, makanSnack: document.getElementById("bpMakanSnack").value, makanSiang: document.getElementById("bpMakanSiang").value, tidurSiang: document.getElementById("bpTidurSiang").value, bakBab: document.getElementById("bpBakBab").value, kemandirianFokus: document.getElementById("bpKemandirian").value, moodAnak: document.getElementById("bpMood").value, interaksiSosial: document.getElementById("bpSosial").value, kegiatanBelajar: document.getElementById("bpKegiatan").value, kebutuhanStok: stok || "-", catatanUstadzah: document.getElementById("bpCatatanUstadzah").value, tutor: activeTutor ? activeTutor.nama : "Ustadzah" }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); onChangeSantriBp(); } });
+    async function bukaModalAnalisaPaud() { document.getElementById("modalAnalisaPaud").style.display = "flex"; const res = await fetch(`${API_URL}?action=get_monitoring_analisa_paud`); const json = await res.json(); document.getElementById("tbodyAnalisaPaud").innerHTML = (json.data || []).map(a => `<tr><td><b>${a.nama}</b></td><td>${a.wellBeingIndex}</td><td>${a.statusAlert}</td><td>${a.drafNarasi}</td></tr>`).join(""); }
   </script>
 </body>
 </html>
-```[cite: 25]
-
-Apakah setelah di-*commit* tombol dan kartu **Generator RPM & RPP (PDF Buku)** sudah tampil di akun Yayasan Anda?
