@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Backup DB Bulanan &amp; Brankas Kode.gs - PKBM Pelita Aushaf</title>
+  <link rel="icon" type="image/png" href="logo-pkbm.png" />
+  <style>
+    :root {
+      --green: #0d7a5f;
+      --green-dark: #0a5c48;
+      --green-soft: #eef8f4;
+      --line: #cbd5e1;
+      --text: #1f2937;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Calibri, Arial, Helvetica, sans-serif; background: #f1f5f9; color: var(--text); line-height: 1.45; }
+    .topbar { background: #0a5c48; color: #fff; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .topbar h1 { margin: 0; font-size: 18px; }
+    .topbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 0; border-radius: 10px; padding: 8px 14px; font-weight: 800; font-size: 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: opacity .15s; }
+    .btn:hover { opacity: .9; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-white { background: #fff; color: var(--green-dark); }
+    .btn-green { background: #10b981; color: #fff; }
+    .btn-blue { background: #2563eb; color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-amber { background: #d97706; color: #fff; }
+    .btn-purple { background: #7c3aed; color: #fff; }
+    .btn-red { background: #dc2626; color: #fff; padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-sm { padding: 5px 9px; font-size: 11.5px; border-radius: 7px; }
+
+    .wrap { max-width: 1180px; margin: 16px auto; padding: 0 14px 40px; }
+    .panel { background: #fff; border: 1px solid #d6eee5; border-radius: 16px; padding: 18px; margin-bottom: 14px; box-shadow: 0 4px 16px rgba(13,122,95,0.06); }
+    .panel h3 { margin: 0 0 10px; color: var(--green-dark); font-size: 16px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width: 860px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+    .stat-card { background: var(--green-soft); border: 1.5px solid #a7f3d0; border-radius: 12px; padding: 12px; }
+    .stat-card .k { font-size: 11.5px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .3px; }
+    .stat-card .v { font-size: 18px; font-weight: 900; color: var(--green-dark); margin-top: 3px; word-break: break-word; }
+
+    label { display: block; font-size: 12px; font-weight: 800; color: var(--green-dark); margin: 6px 0 3px; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-size: 13px; background: #fff; font-family: inherit; }
+    textarea.code-area { min-height: 170px; font-family: Consolas, "Courier New", monospace; font-size: 12px; line-height: 1.4; resize: vertical; background: #0f172a; color: #e2e8f0; border-color: #334155; }
+
+    .info-pill { background: #ecfdf5; border: 1.5px solid #86efac; color: #065f46; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin: 10px 0; }
+    .warn-pill { background: #fffbeb; border: 1.5px solid #fcd34d; color: #92400e; border-radius: 12px; padding: 10px 14px; font-size: 12.8px; margin: 10px 0; }
+    .err-pill { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin: 10px 0; }
+
+    .tbl-wrap { overflow-x: auto; }
+    table.log-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 8px; }
+    table.log-tbl th, table.log-tbl td { border: 1px solid #cbd5e1; padding: 7px 8px; text-align: left; vertical-align: top; }
+    table.log-tbl th { background: var(--green); color: #fff; white-space: nowrap; }
+    table.log-tbl tr:nth-child(even) td { background: #f8fafc; }
+
+    .badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .b-ok { background: #d1fae5; color: #065f46; }
+    .b-warn { background: #fef3c7; color: #92400e; }
+    .b-gs { background: #ede9fe; color: #5b21b6; }
+    .b-db { background: #dbeafe; color: #1e40af; }
+
+    .lock-box { max-width: 480px; margin: 40px auto; text-align: center; }
+    .sop-list { margin: 6px 0 0; padding-left: 20px; font-size: 13px; }
+    .sop-list li { margin-bottom: 5px; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(15,23,42,0.68); z-index: 999; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: #fff; width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; border-radius: 20px; padding: 20px; position: relative; }
+    .modal-close { position: absolute; right: 14px; top: 14px; background: #fee2e2; color: #b91c1c; border: 0; width: 32px; height: 32px; border-radius: 50%; font-weight: 900; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div>
+      <h1>🛡️ Backup DB Bulanan &amp; Brankas Kode.gs</h1>
+      <small style="color:#a7f3d0;">PKBM Pelita Aushaf Indonesia • Snapshot DB_AKADEMIK_AUSHAF (GSheet / .ODS LibreOffice / .JSON) &amp; Arsip Backend Apps Script</small>
+    </div>
+    <div class="topbar-actions">
+      <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
+      <a href="rpp-generator.html" class="btn btn-white">📚 Generator RPM</a>
+      <a href="kaldik.html" class="btn btn-white">📅 Kaldik</a>
+      <button type="button" id="btnKunciUlang" onclick="keluarSesiBackup()" class="btn btn-red" style="display:none;">🔒 Kunci Sesi</button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ================= PANEL LOGIN PIN ================= -->
+    <div id="panelLock" class="panel lock-box">
+      <div style="font-size:38px; margin-bottom:6px;">🔐</div>
+      <h3 style="margin-bottom:6px;">Akses Khusus Super Admin / Yayasan</h3>
+      <p style="font-size:13px; color:var(--muted); margin-top:0;">
+        Halaman ini dilindungi <b>BACKUP_ADMIN_PIN</b> yang disimpan di Properti skrip Apps Script (tidak pernah ditanam di HTML publik) agar data santri &amp; file <code>Kode.gs</code> tetap aman.
+      </p>
+      <label style="text-align:left;" for="inPinAdmin">PIN Admin Backup</label>
+      <input type="password" id="inPinAdmin" placeholder="Masukkan BACKUP_ADMIN_PIN" onkeydown="if(event.key==='Enter') masukPanelBackup()">
+      <div id="msgLock" class="err-pill" style="display:none; text-align:left;"></div>
+      <button type="button" id="btnMasukBackup" onclick="masukPanelBackup()" class="btn btn-green" style="width:100%; justify-content:center; margin-top:12px;">🔓 Buka Panel Backup &amp; Arsip</button>
+      <div class="warn-pill" style="text-align:left; margin-top:14px; font-size:12px;">
+        <b>Pertama kali memakai halaman ini?</b><br>
+        Atur properti <code>BACKUP_ADMIN_PIN</code> (min. 6 karakter) di <i>Apps Script → Setelan Proyek → Properti skrip</i>, lalu simpan &amp; <i>Deploy Versi Baru</i>.
+      </div>
+    </div>
+
+    <!-- ================= KONTEN UTAMA SETELAH UNLOCK ================= -->
+    <div id="panelUtama" style="display:none;">
+
+      <!-- STATUS RINGKAS -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h3 style="margin:0;">1️⃣ Status Database &amp; Jadwal Backup Bulanan</h3>
+          <button type="button" onclick="muatStatusBackup()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:6px 12px; font-size:12px;">🔄 Segarkan Status</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-card">
+            <div class="k">Database Aktif</div>
+            <div class="v" id="stDbName">-</div>
+            <small id="stTotalSheets" style="color:var(--muted);">-</small>
+          </div>
+          <div class="stat-card">
+            <div class="k">Backup Otomatis Bulanan</div>
+            <div class="v" id="stTrigger">-</div>
+            <small style="color:var(--muted);">Jadwal: Tgl 1, 01.00–02.00 WIB</small>
+          </div>
+          <div class="stat-card">
+            <div class="k">Snapshot DB (GSheet)</div>
+            <div class="v" id="stTotalDb">0</div>
+            <small><a id="lnkFolderDb" href="#" target="_blank" rel="noopener" style="color:var(--green-dark); font-weight:700;">Buka Folder Drive ↗</a></small>
+          </div>
+          <div class="stat-card">
+            <div class="k">Arsip Kode.gs</div>
+            <div class="v" id="stTotalKode">0</div>
+            <small><a id="lnkFolderKode" href="#" target="_blank" rel="noopener" style="color:#5b21b6; font-weight:700;">Buka Brankas Kode ↗</a></small>
+          </div>
+        </div>
+
+        <div id="bannerStatus" class="info-pill" style="display:none;"></div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label for="inCatatanBackup">Catatan / Label Backup DB (opsional)</label>
+            <input type="text" id="inCatatanBackup" placeholder="Misal: Tutup Bulan Desember 2026 / Sebelum Update Raport">
+          </div>
+          <div>
+            <label>Akses Cepat Folder Sub-Backup Drive</label>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <a id="lnkSubGsheet" href="#" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="border:1.5px solid #cbd5e1;">📗 GSheet</a>
+              <a id="lnkSubOds" href="#" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="border:1.5px solid #cbd5e1;">📊 .ODS (LibreOffice)</a>
+              <a id="lnkSubJson" href="#" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="border:1.5px solid #cbd5e1;">🧩 .JSON</a>
+              <a id="lnkSubKode" href="#" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="border:1.5px solid #c4b5fd; color:#5b21b6;">🔐 Kode.gs</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" id="btnBackupNow" onclick="jalankanBackupSekarang()" class="btn btn-green">⚡ Backup DB Sekarang (Sheet + .ODS + .JSON)</button>
+          <button type="button" id="btnUnduhJson" onclick="unduhSnapshotJsonOffline()" class="btn btn-blue">💾 Unduh .JSON ke Laptop / Flashdisk</button>
+          <button type="button" id="btnAktifTrigger" onclick="ubahTriggerBulanan(true)" class="btn btn-purple">📅 Aktifkan Otomatis Bulanan (Tgl 1)</button>
+          <button type="button" id="btnMatiTrigger" onclick="ubahTriggerBulanan(false)" class="btn btn-amber">⏹️ Matikan Trigger Otomatis</button>
+        </div>
+        <small id="stWaktuServer" style="display:block; color:var(--muted); margin-top:8px;"></small>
+      </div>
+
+      <!-- BRANKAS BACKUP KODE.GS -->
+      <div class="panel">
+        <h3>2️⃣ Brankas Cadangan Backend (<code>Kode.gs</code>)</h3>
+        <div class="warn-pill" style="margin-top:0;">
+          <b>Mengapa penting?</b> Karena Apps Script tidak dapat membaca teks <code>Kode.gs</code>-nya sendiri secara otomatis tanpa izin Apps Script API khusus, setiap kali Anda selesai memperbarui <code>Kode.gs</code>, unggah atau tempel salinannya di sini. File akan diarsipkan ke folder <b>04_ARSIP_KODE_GS</b> di Drive pribadi (bukan repo GitHub publik <code>simpkbmpai.github.io</code>!).
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="inLabelKode">Label Versi Kode.gs</label>
+            <input type="text" id="inLabelKode" placeholder="Misal: v65_RPP_Kombinasi_EZVIZ_Backup">
+          </div>
+          <div>
+            <label for="inFileKode">Unggah File <code>.gs</code> / <code>.js</code> / <code>.txt</code> (otomatis masuk kotak bawah)</label>
+            <input type="file" id="inFileKode" accept=".gs,.js,.txt" onchange="bacaFileKodeLokal(event)">
+          </div>
+        </div>
+
+        <label for="inIsiKode">Isi Lengkap <code>Kode.gs</code></label>
+        <textarea id="inIsiKode" class="code-area" placeholder="Tempel (Ctrl+V) seluruh isi Kode.gs di sini, atau pilih file di atas..."></textarea>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+          <button type="button" id="btnSimpanKode" onclick="simpanArsipKodeGs()" class="btn btn-purple">🔐 Simpan Arsip Kode.gs ke Drive</button>
+          <button type="button" onclick="unduhKodeLokalDariBox()" class="btn btn-dark">⬇️ Unduh Salinan Lokal (.gs)</button>
+          <button type="button" onclick="document.getElementById('inIsiKode').value=''" class="btn btn-white" style="border:1.5px solid #cbd5e1;">Bersihkan Kotak</button>
+        </div>
+        <small id="statusKodeGs" style="display:block; color:var(--muted); margin-top:6px;">Tips tambahan: simpan juga salinan <code>Kode.gs</code> di <b>repository GitHub Private</b> agar setiap revisi punya histori otomatis.</small>
+      </div>
+
+      <!-- DAFTAR ARSIP KODE.GS -->
+      <div class="panel">
+        <h3>3️⃣ Daftar Arsip <code>Kode.gs</code> Tersimpan di Drive</h3>
+        <div class="tbl-wrap">
+          <table class="log-tbl">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama File Arsip</th>
+                <th>Tanggal Simpan (WIB)</th>
+                <th>Ukuran</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyArsipKode">
+              <tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada data.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RIWAYAT LOG BACKUP -->
+      <div class="panel">
+        <h3>4️⃣ Riwayat Backup DB &amp; Arsip (<code>log_backup</code>)</h3>
+        <div class="tbl-wrap">
+          <table class="log-tbl">
+            <thead>
+              <tr>
+                <th>Waktu (WIB)</th>
+                <th>Jenis</th>
+                <th>Format</th>
+                <th>Catatan</th>
+                <th>Nama File</th>
+                <th>Ukuran</th>
+                <th>Status</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyLogBackup">
+              <tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada log backup.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SOP PEMULIHAN DARURAT -->
+      <div class="panel">
+        <h3>5️⃣ SOP Pemulihan Darurat Jika File DB Akademik Rusak / Hilang</h3>
+        <ol class="sop-list">
+          <li><b>Data sheet terhapus/berantakan (file masih ada):</b> Buka <code>DB_AKADEMIK_AUSHAF</code> → klik <b>File → Histori versi → Lihat histori versi</b> lalu pulihkan ke menit/hari sebelum rusak. Atau ambil data tab tertentu dari snapshot <code>01_SNAPSHOT_GSHEET</code> / file <code>.ods</code> di LibreOffice Calc.</li>
+          <li><b>File DB rusak parah / terhapus (beserta bound script):</b> Buka file snapshot terbaru di folder <b>01_SNAPSHOT_GSHEET</b> (biasanya proyek Apps Script di dalamnya ikut tersalin), lalu <i>Terapkan sebagai Web App</i> dan perbarui baris <code>API_URL</code> di file HTML GitHub.</li>
+          <li><b>Ingin bangun ulang bersih dari nol:</b> Buat Google Sheet baru → buka <b>Ekstensi → Apps Script</b> → unduh arsip <code>Kode.gs</code> terbaru dari panel di atas (atau dari laptop/GitHub Private) → tempel ke <code>Kode.gs</code> → isi kembali <i>Properti skrip</i> (API key, EZVIZ, <code>BACKUP_ADMIN_PIN</code>) → <i>Terapkan Web App</i>.</li>
+          <li><b>Pencegahan jangka panjang terbaik:</b> Pisahkan <code>Kode.gs</code> ke <b>Standalone Apps Script</b> (di <code>script.google.com</code>) dan hubungkan lewat properti <code>DB_SPREADSHEET_ID</code>. Dengan cara ini, walaupun file <code>DB_AKADEMIK_AUSHAF</code> suatu saat rusak/terhapus, <b><code>Kode.gs</code> dan URL Web App tetap hidup</b>.</li>
+          <li><b>Keamanan data santri:</b> Jangan unggah backup DB (<code>.json</code> / <code>.ods</code>) maupun <code>Kode.gs</code> berisi kunci API ke repositori GitHub <b>publik</b> (<code>simpkbmpai.github.io</code>), karena data santri dan kredensial bisa diakses publik.</li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL LIHAT & SALIN ARSIP KODE.GS -->
+  <div id="modalLihatKode" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="tutupModalKode()">✕</button>
+      <h3 id="judulModalKode" style="margin:0 0 8px; color:var(--green-dark);">Arsip Kode.gs</h3>
+      <textarea id="isiModalKode" class="code-area" style="min-height:360px;" readonly></textarea>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px; flex-wrap:wrap;">
+        <button type="button" onclick="salinIsiModalKode()" class="btn btn-green">📋 Salin Semua</button>
+        <button type="button" onclick="unduhIsiModalKode()" class="btn btn-blue">⬇️ Unduh (.gs)</button>
+        <button type="button" onclick="tutupModalKode()" class="btn btn-white" style="border:1.5px solid #cbd5e1;">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
+    const PIN_SESSION_KEY = "pkbmBackupPinSession";
+
+    let pinAktif = "";
+    let namaFileKodeAsli = "Kode.gs";
+    let modalKodeFileName = "Kode_gs_backup.gs";
+
+    function esc(s) {
+      return String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function tampilkanBanner(teks, tipe) {
+      const el = document.getElementById("bannerStatus");
+      el.className = tipe === "err" ? "err-pill" : (tipe === "warn" ? "warn-pill" : "info-pill");
+      el.style.display = "block";
+      el.innerHTML = esc(teks).replace(/\n/g, "<br>");
+    }
+
+    async function callBackupApi(action, payloadExtra) {
+      const body = Object.assign({ action: action, pin: pinAktif }, payloadExtra || {});
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(body)
+      });
+      return await res.json();
+    }
+
+    async function masukPanelBackup() {
+      const input = document.getElementById("inPinAdmin").value.trim();
+      const msgEl = document.getElementById("msgLock");
+      const btn = document.getElementById("btnMasukBackup");
+      msgEl.style.display = "none";
+
+      if (!input) {
+        msgEl.textContent = "Masukkan PIN Admin Backup terlebih dahulu.";
+        msgEl.style.display = "block";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Memverifikasi PIN...";
+      pinAktif = input;
+
+      try {
+        const json = await callBackupApi("backup_cek_status");
+        if (!json.success) {
+          pinAktif = "";
+          msgEl.textContent = json.message || "PIN tidak valid atau Aksi 65 belum di-deploy.";
+          msgEl.style.display = "block";
+          return;
+        }
+        try { sessionStorage.setItem(PIN_SESSION_KEY, pinAktif); } catch (e) {}
+        document.getElementById("panelLock").style.display = "none";
+        document.getElementById("panelUtama").style.display = "block";
+        document.getElementById("btnKunciUlang").style.display = "inline-flex";
+        renderStatusBackup(json.data);
+      } catch (err) {
+        pinAktif = "";
+        msgEl.textContent = "Gagal menghubungi server Apps Script: " + err.message;
+        msgEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔓 Buka Panel Backup & Arsip";
+      }
+    }
+
+    function keluarSesiBackup() {
+      pinAktif = "";
+      try { sessionStorage.removeItem(PIN_SESSION_KEY); } catch (e) {}
+      document.getElementById("inPinAdmin").value = "";
+      document.getElementById("panelUtama").style.display = "none";
+      document.getElementById("panelLock").style.display = "block";
+      document.getElementById("btnKunciUlang").style.display = "none";
+      document.getElementById("bannerStatus").style.display = "none";
+    }
+
+    async function muatStatusBackup() {
+      try {
+        const json = await callBackupApi("backup_cek_status");
+        if (!json.success) {
+          tampilkanBanner(json.message || "Gagal memuat status.", "err");
+          if (json.authError) keluarSesiBackup();
+          return;
+        }
+        renderStatusBackup(json.data);
+      } catch (err) {
+        tampilkanBanner("Error koneksi: " + err.message, "err");
+      }
+    }
+
+    function renderStatusBackup(d) {
+      if (!d) return;
+      document.getElementById("stDbName").textContent = d.dbName || "-";
+      document.getElementById("stTotalSheets").textContent = (d.totalSheets || 0) + " tab aktif";
+      document.getElementById("stTrigger").textContent = d.triggerAktif ? "AKTIF" : "BELUM AKTIF";
+      document.getElementById("stTrigger").style.color = d.triggerAktif ? "#065f46" : "#b45309";
+      document.getElementById("stTotalDb").textContent = d.totalSnapshotDb || 0;
+      document.getElementById("stTotalKode").textContent = d.totalArsipKode || 0;
+      document.getElementById("stWaktuServer").textContent = "Sinkron terakhir server: " + (d.waktuServer || "-");
+
+      const setHref = (id, url) => {
+        const a = document.getElementById(id);
+        if (a && url) a.href = url;
+      };
+      setHref("lnkFolderDb", d.folderRootUrl);
+      setHref("lnkFolderKode", d.folderKodeUrl);
+      setHref("lnkSubGsheet", d.folderGsheetUrl);
+      setHref("lnkSubOds", d.folderOdsUrl);
+      setHref("lnkSubJson", d.folderJsonUrl);
+      setHref("lnkSubKode", d.folderKodeUrl);
+
+      const arsip = Array.isArray(d.arsipKode) ? d.arsipKode : [];
+      window._cacheArsipKode = arsip;
+      document.getElementById("tbodyArsipKode").innerHTML = arsip.length
+        ? arsip.map((f, i) => `
+          <tr>
+            <td>${i + 1}</td>
+            <td><b>${esc(f.nama)}</b></td>
+            <td>${esc(f.tanggal)}</td>
+            <td>${esc(f.ukuranKb)} KB</td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-blue btn-sm" onclick="bukaArsipKodeIdx(${i})">Lihat / Unduh</button>
+              <a href="${esc(f.url)}" target="_blank" rel="noopener" class="btn btn-white btn-sm" style="border:1px solid #cbd5e1;">Drive ↗</a>
+            </td>
+          </tr>
+        `).join("")
+        : `<tr><td colspan="5" style="text-align:center; color:var(--muted);">Belum ada arsip Kode.gs. Unggah atau tempel di Panel 2 di atas.</td></tr>`;
+
+      const logs = Array.isArray(d.logs) ? d.logs : [];
+      document.getElementById("tbodyLogBackup").innerHTML = logs.length
+        ? logs.map(r => {
+          const isOk = String(r.status || "").toUpperCase() === "OK";
+          const isGs = String(r.format || "").toUpperCase() === "GS";
+          return `
+          <tr>
+            <td style="white-space:nowrap;">${esc(r.waktu)}</td>
+            <td>${esc(r.jenis)}</td>
+            <td><span class="badge ${isGs ? 'b-gs' : 'b-db'}">${esc(r.format)}</span></td>
+            <td>${esc(r.catatan)}</td>
+            <td>${esc(r.namaFile)}</td>
+            <td>${esc(r.ukuranKb)} KB</td>
+            <td><span class="badge ${isOk ? 'b-ok' : 'b-warn'}">${esc(r.status)}</span></td>
+            <td>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener" style="color:var(--green-dark); font-weight:700;">Buka ↗</a>` : esc(r.ket)}</td>
+          </tr>`;
+        }).join("")
+        : `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Belum ada riwayat backup.</td></tr>`;
+    }
+
+    async function jalankanBackupSekarang() {
+      const btn = document.getElementById("btnBackupNow");
+      const catatan = document.getElementById("inCatatanBackup").value.trim() || "Backup manual bulanan";
+      if (!confirm("Jalankan backup lengkap DB sekarang (Google Sheets + .ODS LibreOffice + .JSON) ke Google Drive?")) return;
+
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Memproses Backup DB...";
+      try {
+        const json = await callBackupApi("backup_db_sekarang", { catatan: catatan });
+        tampilkanBanner(json.message || "Selesai.", json.success ? "ok" : "err");
+        if (json.success) {
+          document.getElementById("inCatatanBackup").value = "";
+          await muatStatusBackup();
+        }
+      } catch (err) {
+        tampilkanBanner("Error backup DB: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    }
+
+    async function unduhSnapshotJsonOffline() {
+      const btn = document.getElementById("btnUnduhJson");
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Menyiapkan .JSON...";
+      try {
+        const json = await callBackupApi("backup_export_json_langsung");
+        if (!json.success) {
+          tampilkanBanner(json.message || "Gagal membuat snapshot JSON.", "err");
+          return;
+        }
+        const blob = new Blob([JSON.stringify(json.data, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = json.fileName || "BACKUP_DB_AKADEMIK_AUSHAF.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        tampilkanBanner("✅ File " + (json.fileName || "backup JSON") + " berhasil diunduh ke komputer/perangkat Anda. Simpan di folder privat/flashdisk.", "ok");
+      } catch (err) {
+        tampilkanBanner("Gagal unduh JSON: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    }
+
+    async function ubahTriggerBulanan(aktifkan) {
+      const konf = aktif
+        ? "Aktifkan backup otomatis setiap tanggal 1 pukul 01.00–02.00 WIB?"
+        : "Nonaktifkan jadwal backup otomatis bulanan?";
+      if (!confirm(konf)) return;
+      try {
+        const action = aktif ? "backup_pasang_trigger_bulanan" : "backup_hapus_trigger_bulanan";
+        const json = await callBackupApi(action);
+        tampilkanBanner(json.message || "Selesai.", json.success ? "ok" : "err");
+        await muatStatusBackup();
+      } catch (err) {
+        tampilkanBanner("Error mengatur trigger: " + err.message, "err");
+      }
+    }
+
+    function bacaFileKodeLokal(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      namaFileKodeAsli = file.name || "Kode.gs";
+      const reader = new FileReader();
+      reader.onload = () => {
+        const teks = String(reader.result || "");
+        document.getElementById("inIsiKode").value = teks;
+        const labelEl = document.getElementById("inLabelKode");
+        if (!labelEl.value.trim()) {
+          labelEl.value = namaFileKodeAsli.replace(/\.[^.]+$/, "");
+        }
+        document.getElementById("statusKodeGs").textContent =
+          "File dimuat: " + namaFileKodeAsli + " (" + teks.split(/\r?\n/).length + " baris). Klik Simpan Arsip Kode.gs ke Drive.";
+      };
+      reader.readAsText(file, "UTF-8");
+    }
+
+    async function simpanArsipKodeGs() {
+      const kodeTeks = document.getElementById("inIsiKode").value;
+      const labelVersi = document.getElementById("inLabelKode").value.trim() || "Snapshot_Kode_gs";
+      if (!kodeTeks || kodeTeks.trim().length < 20) {
+        alert("Tempel isi Kode.gs atau unggah file .gs / .js / .txt terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btnSimpanKode");
+      const old = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "⏳ Mengarsipkan...";
+      try {
+        const json = await callBackupApi("backup_simpan_kode_gs", {
+          kodeTeks: kodeTeks,
+          labelVersi: labelVersi,
+          namaFileAsli: namaFileKodeAsli
+        });
+        if (!json.success) {
+          tampilkanBanner(json.message || "Gagal mengarsipkan Kode.gs.", "err");
+          return;
+        }
+        tampilkanBanner("✅ " + json.message, "ok");
+        document.getElementById("statusKodeGs").textContent = "✅ Tersimpan: " + json.fileName;
+        await muatStatusBackup();
+      } catch (err) {
+        tampilkanBanner("Error simpan Kode.gs: " + err.message, "err");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = old;
+      }
+    }
+
+    function unduhKodeLokalDariBox() {
+      const isi = document.getElementById("inIsiKode").value;
+      if (!isi || !isi.trim()) {
+        alert("Kotak isi Kode.gs masih kosong.");
+        return;
+      }
+      const label = (document.getElementById("inLabelKode").value.trim() || "Kode_gs_Backup")
+        .replace(/[^a-zA-Z0-9._-]+/g, "_");
+      const now = new Date();
+      const tgl = now.getFullYear() + "-" +
+        String(now.getMonth() + 1).padStart(2, "0") + "-" +
+        String(now.getDate()).padStart(2, "0");
+      unduhTeks(label + "_" + tgl + ".gs", isi);
+    }
+
+    async function bukaArsipKodeIdx(idx) {
+      const item = (window._cacheArsipKode || [])[idx];
+      if (!item) return;
+      await bukaArsipKode(item.id, item.nama);
+    }
+
+    async function bukaArsipKode(fileId, fileName) {
+      try {
+        const json = await callBackupApi("backup_unduh_kode_gs", { fileId: fileId });
+        if (!json.success) {
+          tampilkanBanner(json.message || "Gagal membaca arsip Kode.gs.", "err");
+          return;
+        }
+        modalKodeFileName = json.fileName || fileName || "Kode_gs_backup.gs";
+        document.getElementById("judulModalKode").textContent = "🔐 " + modalKodeFileName;
+        document.getElementById("isiModalKode").value = json.content || "";
+        document.getElementById("modalLihatKode").style.display = "flex";
+      } catch (err) {
+        tampilkanBanner("Error membaca arsip Kode.gs: " + err.message, "err");
+      }
+    }
+
+    function tutupModalKode() {
+      document.getElementById("modalLihatKode").style.display = "none";
+    }
+
+    async function salinIsiModalKode() {
+      const el = document.getElementById("isiModalKode");
+      try {
+        await navigator.clipboard.writeText(el.value);
+        alert("✅ Seluruh isi Kode.gs berhasil disalin!");
+      } catch (e) {
+        el.select();
+        document.execCommand("copy");
+        alert("✅ Seluruh isi Kode.gs berhasil disalin!");
+      }
+    }
+
+    function unduhIsiModalKode() {
+      const isi = document.getElementById("isiModalKode").value;
+      unduhTeks(modalKodeFileName, isi);
+    }
+
+    function unduhTeks(namaFile, isi) {
+      const blob = new Blob([isi], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = namaFile;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    // Pulihkan sesi login dalam tab yang sama (sessionStorage otomatis hilang saat tab ditutup)
+    try {
+      const savedPin = sessionStorage.getItem(PIN_SESSION_KEY);
+      if (savedPin) {
+        document.getElementById("inPinAdmin").value = savedPin;
+        masukPanelBackup();
+      }
+    } catch (e) {}
+  </script>
+</body>
+</html>
