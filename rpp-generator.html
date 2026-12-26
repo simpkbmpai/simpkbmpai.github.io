@@ -49,6 +49,10 @@
     .info-pill { background: #ecfdf5; border: 1.5px solid #86efac; color: #065f46; border-radius: 12px; padding: 10px 14px; font-size: 13px; margin: 10px 0; }
     .scan-box { background: #f5f3ff; border: 2px solid #c4b5fd; border-radius: 14px; padding: 14px; margin-top: 12px; }
     .bab-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 8px; }
+    .bab-item.is-subbab { margin-left: 18px; border-left: 4px solid #0d7a5f; background: #f0fdf4; }
+    .badge-level { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-right: 6px; }
+    .badge-bab { background: #dbeafe; color: #1e40af; }
+    .badge-subbab { background: #d1fae5; color: #065f46; }
     .preview-doc { background: #fff; border: 2px solid #cbd5e1; border-radius: 14px; padding: 22px; margin-top: 12px; }
 
     table.rpp-tbl { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0 12px; }
@@ -94,7 +98,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • PDF Teks Otomatis / Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
+      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • Ekstrak Bab &amp; Subbab • Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -158,13 +162,20 @@
           <div>
             <label>📄 Unggah PDF Buku / Kitab (Teks maupun Hasil Scan)</label>
             <input type="file" id="filePdfBuku" accept="application/pdf" onchange="ekstrakPdfBuku(event)">
-            <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">PDF berteks langsung diproses otomatis; PDF scan otomatis ke Google AI Studio (Gemini Vision).</small>
+            <small id="statusPdf" style="color:var(--muted); display:block; margin-top:4px;">PDF berteks langsung diproses sampai Subbab; PDF scan otomatis ke Gemini Vision.</small>
+          </div>
+          <div>
+            <label>🎯 Mode Pemecahan RPM (Bab / Subbab)</label>
+            <select id="selModeEkstrak" onchange="terapkanModeEkstrak()">
+              <option value="SUBBAB" selected>Per Subbab (Detail — 1 RPM per Subbab)</option>
+              <option value="BAB">Per Bab (Ringkas — 1 RPM per Bab)</option>
+            </select>
           </div>
           <div><label>Nama Guru / Tutor</label><input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor"></div>
-          <div><label>Acuan CP / Sumber Resmi</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
         </div>
 
-        <div class="grid-2" style="margin-top:6px;">
+        <div class="grid-3" style="margin-top:6px;">
+          <div><label>Acuan CP / Sumber Resmi</label><input type="text" id="pdfCpAcuan" value="Keputusan Kepala BSKAP Kemendikdasmen No. 046/H/KR/2025"></div>
           <div><label>Moda Pembelajaran</label><input type="text" id="pdfModa" value="Tatap Muka (Luring) / Terpadu TPACK"></div>
           <div><label>Tanggal Pelaksanaan</label><input type="text" id="pdfTanggalPelaksanaan" value="Semester Berjalan (Sesuai Kaldik)"></div>
         </div>
@@ -200,10 +211,10 @@
 
         <!-- CADANGAN TEMPEL TEKS DAFTAR ISI -->
         <div id="boxTempelDaftarIsi" style="display:none; background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:12px; margin-top:10px;">
-          <b style="color:#92400e; font-size:13px;">📋 Ekstrak Cepat dari Teks Daftar Isi</b>
-          <textarea id="txtDaftarIsiManual" placeholder="Tempel daftar isi buku di sini..."></textarea>
+          <b style="color:#92400e; font-size:13px;">📋 Ekstrak Cepat dari Teks Daftar Isi (Mendukung Bab &amp; Subbab)</b>
+          <textarea id="txtDaftarIsiManual" placeholder="Tempel daftar isi buku di sini (misal Bab 1..., Topik A..., Subbab 1.1...)..."></textarea>
           <div style="margin-top:6px; display:flex; gap:8px;">
-            <button type="button" onclick="prosesTeksDaftarIsiManual()" class="btn btn-amber" style="padding:6px 12px; font-size:12px;">⚡ Pecah Jadi Daftar Bab</button>
+            <button type="button" onclick="prosesTeksDaftarIsiManual()" class="btn btn-amber" style="padding:6px 12px; font-size:12px;">⚡ Pecah Jadi Bab &amp; Subbab</button>
             <button type="button" onclick="document.getElementById('boxTempelDaftarIsi').style.display='none'" class="btn btn-white" style="border:1px solid #cbd5e1; padding:6px 10px; font-size:12px;">Tutup</button>
           </div>
         </div>
@@ -215,6 +226,7 @@
               <button type="button" id="btnBukaAiStudioManual" onclick="bukaPanelAiStudioManual()" class="btn btn-white" style="border:1.5px solid #c4b5fd; color:#5b21b6; padding:5px 10px; font-size:12px; display:none;">✨ Buka AI Studio (Gemini Vision)</button>
               <button type="button" onclick="toggleBoxTempelDaftarIsi()" class="btn btn-white" style="border:1.5px solid #fcd34d; color:#92400e; padding:5px 10px; font-size:12px;">📋 Tempel Daftar Isi</button>
               <button type="button" onclick="tambahBabManual()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:5px 10px; font-size:12px;">+ Tambah Bab</button>
+              <button type="button" onclick="tambahSubbabManual()" class="btn btn-white" style="border:1.5px solid #86efac; color:#065f46; padding:5px 10px; font-size:12px;">+ Tambah Subbab</button>
             </div>
           </div>
           <div id="listBabContainer"></div>
@@ -231,7 +243,7 @@
 
       <div class="preview-doc" id="previewRppPdf">
         <div style="text-align:center; color:var(--muted); padding:20px;">
-          Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.
+          Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Subbab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.
         </div>
       </div>
     </div>
@@ -296,7 +308,7 @@
     <div class="modal-box">
       <button class="modal-close" onclick="tutupModalEditRpm()">✕</button>
       <h3 style="margin:0 0 6px; color:#0a5c48;">✏️ Modifikasi Isi RPM (Kerangka A–E) &amp; LKPD</h3>
-      <label>Pilih Modul / Bab yang Diedit</label>
+      <label>Pilih Modul / Bab / Subbab yang Diedit</label>
       <select id="selEditBabIdx" onchange="isiFormEditRpm()"></select>
       <div class="grid-2">
         <div><label>Judul Modul / Materi</label><input type="text" id="edJudulModul"></div>
@@ -373,6 +385,7 @@
     };
 
     let currentPdfDoc = null;
+    let strukturPdfTerekstrak = []; // Menyimpan hierarki Bab + Subbab asli
     let daftarBab = [];
     let modulRpmList = [];
     let currentRpmId = "RPM-" + Date.now().toString().slice(-6);
@@ -430,11 +443,12 @@
     function updateLabelDaftarBab() {
       const isArab = document.getElementById("scanModeKitab").value === "ARAB" || /arab/i.test(document.getElementById("pdfMapel").value);
       document.getElementById("labelDaftarBab").textContent = isArab
-        ? "📑 Bab / Wahdah & Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):"
-        : "📑 Bab / Subbab & Ide Pokok Terdeteksi (Bisa diedit sebelum Generate RPM):";
+        ? "📑 Bab / Wahdah & Subbab Terdeteksi (Bisa diedit sebelum Generate RPM):"
+        : "📑 Bab & Subbab Terdeteksi (Bisa diedit sebelum Generate RPM):";
     }
 
     function resetStatePdfBaru() {
+      strukturPdfTerekstrak = [];
       daftarBab = [];
       modulRpmList = [];
       document.getElementById("listBabContainer").innerHTML = "";
@@ -442,7 +456,7 @@
       document.getElementById("boxTempelDaftarIsi").style.display = "none";
       document.getElementById("btnBukaAiStudioManual").style.display = "none";
       document.getElementById("statusScanVision").textContent = "Pilih rentang halaman (maksimal 6 halaman per proses) lalu klik Baca Scan (Gemini Vision).";
-      document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+      document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Subbab</b>) lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
     }
 
     async function muatKopGlobal() {
@@ -574,8 +588,8 @@
       document.getElementById("outTotalRpp").value = `${m * f} RPM / Pertemuan (1 Semester)`;
     }
 
-    // ================= PARSER PDF TEKS + ROUTING OTOMATIS KE AI STUDIO =================
-    const SKIP_JUDUL_REGEX = /^(kata pengantar|daftar isi|daftar gambar|daftar tabel|glosarium|daftar pustaka|indeks|profil|hak cipta|panduan|prakata|sambutan|tentang buku|petunjuk)/i;
+    // ================= PARSER PDF TEKS (BAB + SUBBAB) =================
+    const SKIP_JUDUL_REGEX = /^(kata pengantar|daftar isi|daftar gambar|daftar tabel|glosarium|daftar pustaka|indeks|profil|hak cipta|panduan|prakata|sambutan|tentang buku|petunjuk|uji kompetensi|evaluasi|latihan soal|proyek belajar|peta konsep|apersepsi|refleksi)/i;
 
     function bersihkanJudulBaris(str) {
       return String(str || "")
@@ -585,30 +599,31 @@
         .trim();
     }
 
-    function ekstrakBabDariBaris(lines) {
+    function ekstrakStrukturBabDanSubbab(lines) {
       const hasil = [];
-      const seen = new Set();
+      const seenBab = new Set();
       let currentBab = null;
 
       for (let i = 0; i < lines.length; i++) {
         const raw = bersihkanJudulBaris(lines[i]);
         if (raw.length < 4 || SKIP_JUDUL_REGEX.test(raw)) continue;
 
+        // 1. Deteksi BAB / UNIT / TEMA / PELAJARAN / WAHDAH
         const mBab = raw.match(/^(?:BAB|Bab|UNIT|Unit|TEMA|Tema|PELAJARAN|Pelajaran|الوحدة)\s+([0-9]+|[IVX]+|الأولى|الثانية|الثالثة|الرابعة|الخامسة)\s*[:.\-–]?\s*(.*)$/i);
         if (mBab) {
           const nomor = mBab[1].toUpperCase();
           let judulSisa = (mBab[2] || "").trim();
           if (judulSisa.length < 4 && i + 1 < lines.length) {
             const nextLine = bersihkanJudulBaris(lines[i + 1]);
-            if (nextLine.length >= 4 && !/^(?:BAB|Bab|Topik|Subbab|UNIT|TEMA)/i.test(nextLine)) {
+            if (nextLine.length >= 4 && !/^(?:BAB|Bab|Topik|Subbab|Sub\s*Bab|UNIT|TEMA|[A-H]\.\s|\d+\.\d+)/i.test(nextLine)) {
               judulSisa = nextLine;
               i++;
             }
           }
           const key = "BAB_" + nomor;
-          if (!seen.has(key)) {
-            seen.add(key);
-            currentBab = { judul: `Bab ${nomor}${judulSisa ? ": " + judulSisa : ""}`, topikList: [] };
+          if (!seenBab.has(key)) {
+            seenBab.add(key);
+            currentBab = { judul: `Bab ${nomor}${judulSisa ? ": " + judulSisa : ""}`, subbabList: [] };
             hasil.push(currentBab);
           } else {
             currentBab = hasil.find(h => h.judul.toUpperCase().startsWith(`BAB ${nomor}`));
@@ -616,19 +631,69 @@
           continue;
         }
 
+        // 2. Deteksi SUBBAB di dalam Bab aktif
         if (currentBab) {
-          const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab)\s+([A-Z0-9]+)\s*[:.\-–]?\s*(.+)$/i);
+          let subJudul = "";
+          const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab|Bagian|Pembelajaran|Kegiatan|Materi|الدرس)\s+([A-Z0-9]+|الأول|الثاني|الثالث|الرابع)\s*[:.\-–]?\s*(.+)$/i);
+          const mNumSub = raw.match(/^(\d+\.\d+(?:\.\d+)?)\s*[:.\-–]?\s+([A-Za-zÀ-ÿ].{3,})$/);
+          const mHurufSub = raw.match(/^([A-H])\.\s+([A-Za-zÀ-ÿ].{4,85})$/);
+
           if (mTopik) {
-            const tClean = `Topik ${mTopik[1].toUpperCase()}: ${mTopik[2].trim()}`;
-            if (!currentBab.topikList.includes(tClean) && currentBab.topikList.length < 6) currentBab.topikList.push(tClean);
+            subJudul = `${mTopik[0].split(/\s+/)[0]} ${mTopik[1].toUpperCase()}: ${mTopik[2].trim()}`;
+          } else if (mNumSub) {
+            subJudul = `${mNumSub[1]} ${mNumSub[2].trim()}`;
+          } else if (mHurufSub && !/[.!?]$/.test(mHurufSub[2].trim())) {
+            subJudul = `${mHurufSub[1].toUpperCase()}. ${mHurufSub[2].trim()}`;
+          }
+
+          if (subJudul && !SKIP_JUDUL_REGEX.test(subJudul)) {
+            const norm = subJudul.toLowerCase();
+            if (!currentBab.subbabList.some(s => s.toLowerCase() === norm) && currentBab.subbabList.length < 15) {
+              currentBab.subbabList.push(subJudul);
+            }
           }
         }
       }
 
-      return hasil.map(b => ({
-        judul: b.judul,
-        idePokok: b.topikList.length ? `Membahas ${b.topikList.join("; ")}.` : `Memahami konsep inti dan penerapan materi pada ${b.judul}.`
-      }));
+      return hasil;
+    }
+
+    function bangunDaftarBabDariStruktur() {
+      const mode = document.getElementById("selModeEkstrak").value;
+      const list = [];
+
+      strukturPdfTerekstrak.forEach(b => {
+        if (mode === "SUBBAB" && b.subbabList && b.subbabList.length > 0) {
+          b.subbabList.forEach(sub => {
+            list.push({
+              tipe: "SUBBAB",
+              babInduk: b.judul,
+              judul: `${b.judul} — ${sub}`,
+              idePokok: `Memahami konsep inti dan penerapan materi ${sub} pada ${b.judul}.`
+            });
+          });
+        } else {
+          list.push({
+            tipe: "BAB",
+            babInduk: b.judul,
+            judul: b.judul,
+            idePokok: (b.subbabList && b.subbabList.length)
+              ? `Membahas ${b.subbabList.join("; ")}.`
+              : `Memahami konsep inti dan penerapan materi pada ${b.judul}.`
+          });
+        }
+      });
+
+      return list;
+    }
+
+    function terapkanModeEkstrak() {
+      if (!strukturPdfTerekstrak.length) return;
+      daftarBab = bangunDaftarBabDariStruktur();
+      modulRpmList = [];
+      renderDaftarBab();
+      const modeLabel = document.getElementById("selModeEkstrak").value === "SUBBAB" ? "Per Subbab (Detail)" : "Per Bab (Ringkas)";
+      document.getElementById("statusPdf").textContent = `✅ Mode diubah ke ${modeLabel}: ${daftarBab.length} item siap di-Generate menjadi RPM.`;
     }
 
     function gabungItemJadiBaris(items) {
@@ -687,7 +752,7 @@
         document.getElementById("scanHalMulai").value = 1;
         document.getElementById("scanHalAkhir").value = Math.min(pdf.numPages, 4);
 
-        let ditemukan = [];
+        let struktur = [];
         try {
           const outline = await pdf.getOutline();
           if (outline && outline.length > 0) {
@@ -696,32 +761,37 @@
               const title = bersihkanJudulBaris(item.title || "");
               if (!title || SKIP_JUDUL_REGEX.test(title)) continue;
               if (/^(?:BAB|Bab|UNIT|TEMA|PELAJARAN|\d+\.)/i.test(title) || (item.items && item.items.length > 0)) {
-                const sub = (item.items || []).map(c => bersihkanJudulBaris(c.title || "")).filter(t => t && !SKIP_JUDUL_REGEX.test(t)).slice(0, 6);
-                fromOutline.push({ judul: title, idePokok: sub.length ? `Membahas ${sub.join("; ")}.` : `Memahami konsep inti dan penerapan pada ${title}.` });
+                const sub = (item.items || [])
+                  .map(c => bersihkanJudulBaris(c.title || ""))
+                  .filter(t => t && !SKIP_JUDUL_REGEX.test(t))
+                  .slice(0, 15);
+                fromOutline.push({ judul: title, subbabList: sub });
               }
             }
-            if (fromOutline.length >= 2) ditemukan = fromOutline.slice(0, 20);
+            if (fromOutline.length >= 2) struktur = fromOutline.slice(0, 25);
           }
         } catch (eOutline) {}
 
         let totalKarakter = 0;
-        if (!ditemukan.length) {
-          const batasHal = Math.min(pdf.numPages, 45);
+        if (!struktur.length) {
+          const batasHal = Math.min(pdf.numPages, 50);
           const semuaBaris = [];
           for (let p = 1; p <= batasHal; p++) {
-            st.textContent = `⏳ Memeriksa teks halaman ${p} / ${batasHal} (Total ${pdf.numPages} hlm)...`;
+            st.textContent = `⏳ Memeriksa Bab & Subbab halaman ${p} / ${batasHal} (Total ${pdf.numPages} hlm)...`;
             const page = await pdf.getPage(p);
             const content = await page.getTextContent();
             const lines = gabungItemJadiBaris(content.items || []);
             lines.forEach(l => { totalKarakter += l.length; semuaBaris.push(l); });
           }
-          ditemukan = ekstrakBabDariBaris(semuaBaris);
+          struktur = ekstrakStrukturBabDanSubbab(semuaBaris);
         }
 
-        if (ditemukan.length > 0) {
-          daftarBab = ditemukan;
+        if (struktur.length > 0) {
+          strukturPdfTerekstrak = struktur;
+          const totalSub = struktur.reduce((acc, b) => acc + (b.subbabList ? b.subbabList.length : 0), 0);
+          daftarBab = bangunDaftarBabDariStruktur();
           st.style.color = "#065f46";
-          st.textContent = `✅ PDF berteks terbaca (${pdf.numPages} hlm) — ${daftarBab.length} Bab terdeteksi otomatis. Siap di-Generate!`;
+          st.textContent = `✅ PDF berteks terbaca (${pdf.numPages} hlm) — ${struktur.length} Bab & ${totalSub} Subbab terdeteksi (${daftarBab.length} item siap Generate).`;
           document.getElementById("boxScanVision").style.display = "none";
           document.getElementById("btnBukaAiStudioManual").style.display = "inline-flex";
           renderDaftarBab();
@@ -732,7 +802,7 @@
           st.style.color = "#5b21b6";
           st.textContent = totalKarakter < 80
             ? `🔍 PDF scan / gambar terdeteksi (${pdf.numPages} hlm) → dialihkan ke Google AI Studio (Gemini Vision).`
-            : `⚠️ Pola Bab otomatis belum ketemu (${pdf.numPages} hlm) → gunakan Google AI Studio (Gemini Vision) atau + Tambah Bab.`;
+            : `⚠️ Pola Bab/Subbab otomatis belum ketemu (${pdf.numPages} hlm) → gunakan Gemini Vision, Tempel Daftar Isi, atau + Tambah Bab/Subbab.`;
         }
       } catch (err) {
         st.style.color = "#b91c1c";
@@ -795,7 +865,7 @@
 
         const hasil = json.data || [];
         if (!hasil.length) {
-          st.textContent = "⚠️ Tidak ada Bab/Wahdah yang terbaca di rentang halaman tersebut.";
+          st.textContent = "⚠️ Tidak ada Bab/Subbab yang terbaca di rentang halaman tersebut.";
           return;
         }
 
@@ -818,21 +888,40 @@
       const raw = document.getElementById("txtDaftarIsiManual").value || "";
       const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       if (!lines.length) { alert("Tempel teks daftar isi terlebih dahulu."); return; }
-      let parsed = ekstrakBabDariBaris(lines);
-      if (!parsed.length) {
-        parsed = lines.map((l) => ({
+
+      const struktur = ekstrakStrukturBabDanSubbab(lines);
+      if (struktur.length > 0) {
+        strukturPdfTerekstrak = struktur;
+        daftarBab = bangunDaftarBabDariStruktur();
+      } else {
+        daftarBab = lines.map(l => ({
+          tipe: "BAB",
           judul: bersihkanJudulBaris(l),
           idePokok: `Memahami konsep inti dan penerapan pada ${bersihkanJudulBaris(l)}.`
         }));
       }
-      daftarBab = parsed;
       renderDaftarBab();
       document.getElementById("boxTempelDaftarIsi").style.display = "none";
-      document.getElementById("statusPdf").textContent = `✅ Berhasil memecah ${daftarBab.length} Bab dari teks Daftar Isi.`;
+      document.getElementById("statusPdf").textContent = `✅ Berhasil memecah ${daftarBab.length} item Bab/Subbab dari teks Daftar Isi.`;
     }
 
     function tambahBabManual() {
-      daftarBab.push({ judul: `Bab ${daftarBab.length + 1}: Topik Pembelajaran`, idePokok: "Inti pengajaran dan capaian kompetensi utama bab ini." });
+      daftarBab.push({
+        tipe: "BAB",
+        judul: `Bab ${daftarBab.length + 1}: Topik Pembelajaran`,
+        idePokok: "Inti pengajaran dan capaian kompetensi utama bab ini."
+      });
+      renderDaftarBab();
+    }
+
+    function tambahSubbabManual() {
+      const terakhir = daftarBab.length ? (daftarBab[daftarBab.length - 1].babInduk || daftarBab[daftarBab.length - 1].judul.split(" — ")[0]) : "Bab 1";
+      daftarBab.push({
+        tipe: "SUBBAB",
+        babInduk: terakhir,
+        judul: `${terakhir} — Subbab Baru`,
+        idePokok: `Memahami konsep inti dan penerapan materi subbab pada ${terakhir}.`
+      });
       renderDaftarBab();
     }
 
@@ -843,20 +932,24 @@
 
     function renderDaftarBab() {
       updateLabelDaftarBab();
-      const isArab = document.getElementById("scanModeKitab").value === "ARAB" || /arab/i.test(document.getElementById("pdfMapel").value);
-      const itemLabel = isArab ? "Bab / Wahdah" : "Bab";
-      document.getElementById("listBabContainer").innerHTML = daftarBab.map((b, i) => `
-        <div class="bab-item">
+      document.getElementById("listBabContainer").innerHTML = daftarBab.map((b, i) => {
+        const isSub = b.tipe === "SUBBAB";
+        const badge = isSub
+          ? `<span class="badge-level badge-subbab">SUBBAB</span>`
+          : `<span class="badge-level badge-bab">BAB</span>`;
+        return `
+        <div class="bab-item ${isSub ? 'is-subbab' : ''}">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <small style="font-weight:800; color:#0a5c48;">${itemLabel} #${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</small>
+            <small style="font-weight:800; color:#0a5c48;">${badge}#${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</small>
             <button type="button" class="btn-red" onclick="hapusBab(${i})">Hapus</button>
           </div>
           <div class="grid-2">
-            <div><label style="margin-top:0;">Judul ${itemLabel}</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
+            <div><label style="margin-top:0;">Judul Materi (${isSub ? 'Bab — Subbab' : 'Bab'})</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
             <div><label style="margin-top:0;">Ide Pokok / Inti Pengajaran</label><input type="text" value="${esc(b.idePokok)}" oninput="daftarBab[${i}].idePokok=this.value"></div>
           </div>
         </div>
-      `).join("");
+      `;
+      }).join("");
     }
 
     function buatObjekRpmKomplit(babObj) {
@@ -914,7 +1007,7 @@
 
     function renderPreviewRpmKomplit() {
       if (!modulRpmList.length) {
-        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
+        document.getElementById("previewRppPdf").innerHTML = `<div style="text-align:center; color:var(--muted); padding:20px;">Unggah PDF buku/kitab (atau klik <b>+ Tambah Bab / Subbab</b>), lalu klik <b>Generate RPM &amp; LKPD Komplit</b>.</div>`;
         return;
       }
       const ta = document.getElementById("pdfTA").value;
@@ -936,7 +1029,7 @@
         const isFirst = idx === 0;
         const isLast = idx === modulRpmList.length - 1;
         const pageBreakBefore = isFirst ? "" : `<p style="page-break-before: always; margin:0; padding:0; font-size:1pt; line-height:1px;">&nbsp;</p>`;
-        const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Bab Berikutnya Dimulai di Halaman Baru</span></div>`;
+        const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Modul Berikutnya Dimulai di Halaman Baru</span></div>`;
 
         return `${pageBreakBefore}
         <div class="rpm-bab-page">
@@ -1104,7 +1197,7 @@
           mapel: document.getElementById("pdfMapel").value,
           judulModul: modulRpmList[0].judulModul,
           tutor: document.getElementById("pdfTutor").value || (activeTutor ? activeTutor.nama : "Tutor"),
-          data: { daftarBab, modulRpmList }
+          data: { daftarBab, modulRpmList, strukturPdfTerekstrak }
         })
       });
       const json = await res.json();
@@ -1132,6 +1225,7 @@
       const r = (window._cacheDraftRpm || [])[idx];
       if (!r || !r.data) return;
       currentRpmId = r.idRpm;
+      strukturPdfTerekstrak = r.data.strukturPdfTerekstrak || [];
       daftarBab = r.data.daftarBab || [];
       modulRpmList = r.data.modulRpmList || [];
       document.getElementById("pdfTA").value = r.tahunAjaran || "2026/2027";
