@@ -98,7 +98,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • Ekstrak Bab &amp; Subbab • Rinci CP BSKAP (AI) • Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
+      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • Rinci CP BSKAP &amp; Soal Kombinasi (AI) • Ekstrak Bab &amp; Subbab • Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -167,8 +167,9 @@
           <div>
             <label>🎯 Mode Pemecahan RPM (Bab / Subbab)</label>
             <select id="selModeEkstrak" onchange="terapkanModeEkstrak()">
-              <option value="SUBBAB" selected>Per Subbab (Detail — 1 RPM per Subbab)</option>
-              <option value="BAB">Per Bab (Ringkas — 1 RPM per Bab)</option>
+              <option value="LENGKAP" selected>Subbab + Evaluasi Akhir Bab (Lengkap)</option>
+              <option value="SUBBAB">Per Subbab saja (5 PG + 5 Esai)</option>
+              <option value="BAB">Per Bab saja (10 PG + 5 Esai + 5 Uraian)</option>
             </select>
           </div>
           <div><label>Nama Guru / Tutor</label><input type="text" id="pdfTutor" placeholder="Nama Guru / Tutor"></div>
@@ -233,7 +234,7 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
             <button type="button" onclick="generateRpmKomplit()" class="btn btn-green">⚡ Generate RPM &amp; LKPD Komplit</button>
-            <button type="button" id="btnRinciCpAi" onclick="rinciCpBskapDenganAi()" class="btn btn-purple">✨ Rinci CP BSKAP (AI)</button>
+            <button type="button" id="btnRinciCpAi" onclick="rinciCpBskapDenganAi()" class="btn btn-purple">✨ Rinci CP &amp; Soal Kombinasi (AI)</button>
             <button type="button" onclick="bukaModalEditRpm()" class="btn btn-amber">✏️ Modifikasi / Edit Isi RPM &amp; LKPD</button>
             <button type="button" onclick="simpanDraftRpmLengkap()" class="btn btn-dark">💾 Simpan Draft ke Database</button>
             <button type="button" id="btnUnduhRpmDoc" onclick="downloadDoc('previewRppPdf', 'RPM_LKPD_' + document.getElementById('pdfMapel').value, this)" class="btn btn-blue">📄 Unduh (.doc)</button>
@@ -386,7 +387,7 @@
     };
 
     let currentPdfDoc = null;
-    let strukturPdfTerekstrak = [];
+    let strukturPdfTerekstrak = []; // Menyimpan hierarki Bab + Subbab asli
     let daftarBab = [];
     let modulRpmList = [];
     let currentRpmId = "RPM-" + Date.now().toString().slice(-6);
@@ -609,6 +610,7 @@
         const raw = bersihkanJudulBaris(lines[i]);
         if (raw.length < 4 || SKIP_JUDUL_REGEX.test(raw)) continue;
 
+        // 1. Deteksi BAB / UNIT / TEMA / PELAJARAN / WAHDAH
         const mBab = raw.match(/^(?:BAB|Bab|UNIT|Unit|TEMA|Tema|PELAJARAN|Pelajaran|الوحدة)\s+([0-9]+|[IVX]+|الأولى|الثانية|الثالثة|الرابعة|الخامسة)\s*[:.\-–]?\s*(.*)$/i);
         if (mBab) {
           const nomor = mBab[1].toUpperCase();
@@ -631,6 +633,7 @@
           continue;
         }
 
+        // 2. Deteksi SUBBAB di dalam Bab aktif
         if (currentBab) {
           let subJudul = "";
           const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab|Bagian|Pembelajaran|Kegiatan|Materi|الدرس)\s+([A-Z0-9]+|الأول|الثاني|الثالث|الرابع)\s*[:.\-–]?\s*(.+)$/i);
@@ -662,7 +665,27 @@
       const list = [];
 
       strukturPdfTerekstrak.forEach(b => {
-        if (mode === "SUBBAB" && b.subbabList && b.subbabList.length > 0) {
+        const adaSub = b.subbabList && b.subbabList.length > 0;
+        if (mode === "LENGKAP") {
+          if (adaSub) {
+            b.subbabList.forEach(sub => {
+              list.push({
+                tipe: "SUBBAB",
+                babInduk: b.judul,
+                judul: `${b.judul} — ${sub}`,
+                idePokok: `Memahami konsep inti dan penerapan materi ${sub} pada ${b.judul}.`
+              });
+            });
+          }
+          list.push({
+            tipe: "BAB",
+            babInduk: b.judul,
+            judul: adaSub ? `${b.judul} — Evaluasi Akhir Bab` : b.judul,
+            idePokok: adaSub
+              ? `Merangkum dan mengevaluasi seluruh materi: ${b.subbabList.join("; ")}.`
+              : `Memahami konsep inti dan evaluasi menyeluruh materi pada ${b.judul}.`
+          });
+        } else if (mode === "SUBBAB" && adaSub) {
           b.subbabList.forEach(sub => {
             list.push({
               tipe: "SUBBAB",
@@ -676,7 +699,7 @@
             tipe: "BAB",
             babInduk: b.judul,
             judul: b.judul,
-            idePokok: (b.subbabList && b.subbabList.length)
+            idePokok: adaSub
               ? `Membahas ${b.subbabList.join("; ")}.`
               : `Memahami konsep inti dan penerapan materi pada ${b.judul}.`
           });
@@ -691,7 +714,10 @@
       daftarBab = bangunDaftarBabDariStruktur();
       modulRpmList = [];
       renderDaftarBab();
-      const modeLabel = document.getElementById("selModeEkstrak").value === "SUBBAB" ? "Per Subbab (Detail)" : "Per Bab (Ringkas)";
+      const modeVal = document.getElementById("selModeEkstrak").value;
+      const modeLabel = modeVal === "LENGKAP"
+        ? "Subbab + Akhir Bab (Lengkap)"
+        : (modeVal === "SUBBAB" ? "Per Subbab (5 PG + 5 Esai)" : "Per Bab (10 PG + 5 Esai + 5 Uraian)");
       document.getElementById("statusPdf").textContent = `✅ Mode diubah ke ${modeLabel}: ${daftarBab.length} item siap di-Generate menjadi RPM.`;
     }
 
@@ -934,16 +960,22 @@
       document.getElementById("listBabContainer").innerHTML = daftarBab.map((b, i) => {
         const isSub = b.tipe === "SUBBAB";
         const badge = isSub
-          ? `<span class="badge-level badge-subbab">SUBBAB</span>`
-          : `<span class="badge-level badge-bab">BAB</span>`;
+          ? `<span class="badge-level badge-subbab">SUBBAB • 5 PG + 5 Esai</span>`
+          : `<span class="badge-level badge-bab">AKHIR BAB • 10 PG + 5 Esai + 5 Uraian</span>`;
         return `
         <div class="bab-item ${isSub ? 'is-subbab' : ''}">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-            <small style="font-weight:800; color:#0a5c48;">${badge}#${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</small>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+            <small style="font-weight:800; color:#0a5c48; display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              ${badge}<span>#${i+1} ${b.mufradat ? '✨ (Hasil Gemini Vision)' : ''}</span>
+              <select style="width:auto; padding:2px 6px; font-size:11px; border-radius:6px;" onchange="daftarBab[${i}].tipe=this.value; if (modulRpmList[${i}] && !modulRpmList[${i}]._aiCpLkpdDone) modulRpmList[${i}].tipe=this.value; renderDaftarBab();">
+                <option value="SUBBAB" ${isSub ? 'selected' : ''}>SUBBAB (5 PG + 5 Esai)</option>
+                <option value="BAB" ${!isSub ? 'selected' : ''}>AKHIR BAB (10 PG + 5 Esai + 5 Uraian)</option>
+              </select>
+            </small>
             <button type="button" class="btn-red" onclick="hapusBab(${i})">Hapus</button>
           </div>
           <div class="grid-2">
-            <div><label style="margin-top:0;">Judul Materi (${isSub ? 'Bab — Subbab' : 'Bab'})</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
+            <div><label style="margin-top:0;">Judul Materi (${isSub ? 'Bab — Subbab' : 'Bab / Evaluasi Akhir Bab'})</label><input type="text" value="${esc(b.judul)}" oninput="daftarBab[${i}].judul=this.value"></div>
             <div><label style="margin-top:0;">Ide Pokok / Inti Pengajaran</label><input type="text" value="${esc(b.idePokok)}" oninput="daftarBab[${i}].idePokok=this.value"></div>
           </div>
         </div>
@@ -967,6 +999,9 @@
       return {
         judulModul: babObj.judul,
         babTopik: babObj.judul,
+        tipe: (babObj.tipe === "SUBBAB" || babObj.tipe === "BAB")
+          ? babObj.tipe
+          : ((/evaluasi akhir bab/i.test(babObj.judul) || !/—/.test(babObj.judul)) ? "BAB" : "SUBBAB"),
         alokasi: `${alokasi} (${rppPerBab} Pertemuan)`,
         cpSumber: cp,
         cpFase: kls,
@@ -1019,26 +1054,38 @@
       const kelas = document.getElementById("pdfKelas").value.trim();
       const cpSumber = document.getElementById("pdfCpAcuan").value.trim();
 
-      const batchSize = 8;
       let totalSukses = 0;
 
       try {
-        for (let start = 0; start < modulRpmList.length; start += batchSize) {
-          const end = Math.min(modulRpmList.length, start + batchSize);
-          btn.textContent = `⏳ Merinci CP ${start + 1}–${end} / ${modulRpmList.length}...`;
-          if (st) {
-            st.style.color = "#5b21b6";
-            st.textContent = `⏳ AI sedang merinci CP BSKAP untuk modul ${start + 1}–${end} dari ${modulRpmList.length}...`;
+        for (let start = 0; start < modulRpmList.length; start++) {
+          if (modulRpmList[start]._aiCpLkpdDone) {
+            totalSukses++;
+            continue;
           }
 
-          const batchItems = [];
-          for (let i = start; i < end; i++) {
-            batchItems.push({
-              index: i,
-              judul: modulRpmList[i].judulModul,
-              idePokok: modulRpmList[i].cpFokus || modulRpmList[i].bermakna
-            });
+          const tipeRaw = (
+            (daftarBab[start] && daftarBab[start].tipe) ||
+            modulRpmList[start].tipe ||
+            ((/evaluasi akhir bab/i.test(modulRpmList[start].judulModul) || !/—/.test(modulRpmList[start].judulModul)) ? "BAB" : "SUBBAB")
+          );
+          const tipeModul = String(tipeRaw).toUpperCase() === "SUBBAB" ? "SUBBAB" : "BAB";
+
+          const labelPaket = tipeModul === "BAB"
+            ? "10 PG + 5 Esai + 5 Uraian"
+            : "5 PG + 5 Esai";
+
+          btn.textContent = `⏳ AI ${tipeModul} (${start + 1} / ${modulRpmList.length})...`;
+          if (st) {
+            st.style.color = "#5b21b6";
+            st.textContent = `⏳ Menyusun CP BSKAP & soal ${labelPaket} untuk modul ${start + 1} dari ${modulRpmList.length}...`;
           }
+
+          const batchItems = [{
+            index: start,
+            tipe: tipeModul,
+            judul: modulRpmList[start].judulModul,
+            idePokok: modulRpmList[start].cpFokus || modulRpmList[start].bermakna
+          }];
 
           const res = await fetch(API_URL, {
             method: "POST",
@@ -1053,18 +1100,92 @@
           });
           const json = await res.json();
           if (!json.success) {
-            alert("⚠️ " + (json.message || "Gagal merinci CP BSKAP."));
+            alert("⚠️ Berhenti di modul #" + (start + 1) + ": " + (json.message || "Gagal merinci CP & soal.") + "\nKlik tombol lagi untuk melanjutkan.");
             break;
           }
 
           (json.data || []).forEach(it => {
-            const idx = Number(it.index);
-            if (!isNaN(idx) && modulRpmList[idx]) {
-              if (it.cpElemen) modulRpmList[idx].cpElemen = it.cpElemen;
-              if (it.cpRumusan) modulRpmList[idx].cpRumusan = it.cpRumusan;
-              if (it.cpFokus) modulRpmList[idx].cpFokus = it.cpFokus;
-              totalSukses++;
+            const idx = (it.index !== undefined && !isNaN(Number(it.index)) && modulRpmList[Number(it.index)])
+              ? Number(it.index)
+              : start;
+            if (!modulRpmList[idx]) return;
+
+            modulRpmList[idx].tipe = tipeModul;
+            if (it.cpElemen) modulRpmList[idx].cpElemen = it.cpElemen;
+            if (it.cpRumusan) modulRpmList[idx].cpRumusan = it.cpRumusan;
+            if (it.cpFokus) modulRpmList[idx].cpFokus = it.cpFokus;
+
+            const arrPg = Array.isArray(it.soalPg) ? it.soalPg : [];
+            const arrEsai = Array.isArray(it.soalEsai) ? it.soalEsai : [];
+            const arrUraian = (tipeModul === "BAB" && Array.isArray(it.soalUraian)) ? it.soalUraian : [];
+
+            let lkpdText = "";
+            if (it.aktivitasKelompok) {
+              lkpdText += "Aktivitas 1 (Kelompok):\n" + String(it.aktivitasKelompok).trim() + "\n\n";
             }
+
+            if (arrPg.length > 0) {
+              lkpdText += `Bagian A — Pilihan Ganda (${arrPg.length} Soal):\n`;
+              lkpdText += "Pilihlah satu jawaban yang paling tepat (A, B, C, atau D)!\n\n";
+              lkpdText += arrPg.map((s, sIdx) => {
+                const no = s.no || (sIdx + 1);
+                return `${no}. ${String(s.tanya || "").trim()}\nA. ${String(s.a || "").trim()}\nB. ${String(s.b || "").trim()}\nC. ${String(s.c || "").trim()}\nD. ${String(s.d || "").trim()}`;
+              }).join("\n\n") + "\n\n";
+            }
+
+            if (arrEsai.length > 0) {
+              lkpdText += `Bagian B — Soal Esai / Jawaban Singkat (${arrEsai.length} Soal):\n`;
+              lkpdText += "Jawablah dengan singkat dan tepat!\n";
+              lkpdText += arrEsai.map((s, sIdx) => `${s.no || (sIdx + 1)}. ${String(s.tanya || "").trim()}`).join("\n") + "\n\n";
+            }
+
+            if (arrUraian.length > 0) {
+              lkpdText += `Bagian C — Soal Uraian (${arrUraian.length} Soal):\n`;
+              lkpdText += "Jelaskan jawabanmu secara lengkap dan runtut!\n";
+              lkpdText += arrUraian.map((s, sIdx) => `${s.no || (sIdx + 1)}. ${String(s.tanya || "").trim()}`).join("\n");
+            }
+
+            if (lkpdText.trim()) modulRpmList[idx].lkpd = lkpdText.trim();
+
+            modulRpmList[idx]._komposisiSoal = {
+              tipe: tipeModul,
+              pg: arrPg.length,
+              esai: arrEsai.length,
+              uraian: arrUraian.length
+            };
+
+            const bagianKunci = [];
+            if (arrPg.length > 0) {
+              bagianKunci.push(
+                "A. Kunci Pilihan Ganda:\n" +
+                arrPg.map((s, sIdx) => {
+                  const no = s.no || (sIdx + 1);
+                  const k = String(s.kunci || "-").trim().toUpperCase();
+                  const b = String(s.bahas || "").trim();
+                  return `${no}. ${k}${b ? " — " + b : ""}`;
+                }).join("\n")
+              );
+            }
+            if (arrEsai.length > 0) {
+              bagianKunci.push(
+                "B. Kunci Jawaban Esai:\n" +
+                arrEsai.map((s, sIdx) => `${s.no || (sIdx + 1)}. ${String(s.kunci || "-").trim()}`).join("\n")
+              );
+            }
+            if (arrUraian.length > 0) {
+              bagianKunci.push(
+                "C. Pokok Jawaban / Rubrik Uraian:\n" +
+                arrUraian.map((s, sIdx) => `${s.no || (sIdx + 1)}. ${String(s.rubrik || "-").trim()}`).join("\n")
+              );
+            }
+
+            if (bagianKunci.length > 0) {
+              const baseLampiran = String(modulRpmList[idx].lampiran || "").split("\n5. Kunci Jawaban")[0];
+              modulRpmList[idx].lampiran = baseLampiran + "\n5. Kunci Jawaban & Pedoman Penskoran (Pegangan Tutor):\n" + bagianKunci.join("\n\n");
+            }
+
+            modulRpmList[idx]._aiCpLkpdDone = true;
+            totalSukses++;
           });
 
           renderPreviewRpmKomplit();
@@ -1072,10 +1193,10 @@
 
         if (st && totalSukses > 0) {
           st.style.color = "#065f46";
-          st.textContent = `✅ CP BSKAP berhasil dirinci otomatis oleh AI untuk ${totalSukses} Bab/Subbab!`;
+          st.textContent = `✅ Selesai: CP BSKAP, Soal Kombinasi & Kunci Jawaban terisi pada ${totalSukses} dari ${modulRpmList.length} Bab/Subbab!`;
         }
       } catch (err) {
-        alert("❌ Error jaringan: " + err.message);
+        alert("❌ Error jaringan: " + err.message + "\nKlik tombol lagi untuk melanjutkan modul yang belum selesai.");
       } finally {
         btn.disabled = false;
         btn.textContent = oldLabel;
@@ -1107,6 +1228,48 @@
         const isLast = idx === modulRpmList.length - 1;
         const pageBreakBefore = isFirst ? "" : `<p style="page-break-before: always; margin:0; padding:0; font-size:1pt; line-height:1px;">&nbsp;</p>`;
         const pemisahLayar = isLast ? "" : `<div class="pemisah-halaman-screen no-print"><span>✂️ Batas Halaman Cetak — Modul Berikutnya Dimulai di Halaman Baru</span></div>`;
+
+        const komp = m._komposisiSoal || null;
+        let lembarJawabHtml = "";
+        if (komp && (komp.pg > 0 || komp.esai > 0 || komp.uraian > 0)) {
+          if (komp.pg > 0) {
+            const cols = 5;
+            const rowsPerCol = Math.ceil(komp.pg / cols);
+            lembarJawabHtml += `<br><br><b>Lembar Jawaban Bagian A — Pilihan Ganda (Silang A/B/C/D):</b>
+              <table width="100%" border="1" cellspacing="0" cellpadding="3" style="width:100%; border-collapse:collapse; font-size:8pt; margin-top:4px;">
+                <tr>
+                  ${[0, 1, 2, 3, 4].map(c => {
+                    const nums = [];
+                    for (let r = 1; r <= rowsPerCol; r++) {
+                      const no = c * rowsPerCol + r;
+                      if (no <= komp.pg) nums.push(`${no}. A &nbsp; B &nbsp; C &nbsp; D`);
+                    }
+                    return `<td width="20%" valign="top" style="border:1px solid #64748b; padding:3px 5px; line-height:1.5;">${nums.join("<br>") || "&nbsp;"}</td>`;
+                  }).join("")}
+                </tr>
+              </table>`;
+          }
+          if (komp.esai > 0) {
+            lembarJawabHtml += `<br>${komp.pg > 0 ? "" : "<br>"}<b>Lembar Jawaban Bagian B — Esai / Jawaban Singkat:</b><br>` +
+              Array.from({ length: komp.esai }, (_, k) =>
+                `${k + 1}. ........................................................................................................................<br>` +
+                `&nbsp;&nbsp;&nbsp;........................................................................................................................`
+              ).join("<br>");
+          }
+          if (komp.uraian > 0) {
+            lembarJawabHtml += `<br><br><b>Lembar Jawaban Bagian C — Uraian:</b><br>` +
+              Array.from({ length: komp.uraian }, (_, k) =>
+                `${k + 1}. ........................................................................................................................<br>` +
+                `&nbsp;&nbsp;&nbsp;........................................................................................................................<br>` +
+                `&nbsp;&nbsp;&nbsp;........................................................................................................................`
+              ).join("<br>");
+          }
+        } else {
+          lembarJawabHtml = `<br><br>Jawaban:<br>
+            1. ........................................................................................................................<br>
+            2. ........................................................................................................................<br>
+            3. ........................................................................................................................`;
+        }
 
         return `${pageBreakBefore}
         <div class="rpm-bab-page">
@@ -1198,11 +1361,7 @@
               <td bgcolor="#ffffff" style="background-color:#ffffff; border:1.5pt solid #0a5c48; padding:10px; font-size:9pt; line-height:1.5;">
                 <b>LEMBAR KERJA PESERTA DIDIK (LKPD) — ${esc(m.babTopik)}</b><br>
                 Nama: ...................................... &nbsp;|&nbsp; Kelas: ${esc(kls)} &nbsp;|&nbsp; Tanggal: ......................<br><br>
-                ${escBr(m.lkpd)}<br><br>
-                Jawaban:<br>
-                1. ........................................................................................................................<br>
-                2. ........................................................................................................................<br>
-                3. ........................................................................................................................
+                ${escBr(m.lkpd)}${lembarJawabHtml}
               </td>
             </tr>
           </table>
