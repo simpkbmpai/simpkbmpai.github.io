@@ -98,7 +98,7 @@
   <div class="topbar no-print">
     <div>
       <h1>📚 Generator RPM &amp; LKPD Komplit</h1>
-      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • Ekstrak Bab &amp; Subbab • Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
+      <small style="color:#a7f3d0;">Kerangka RPM Terbaru (A–E + Lampiran) • Ekstrak Bab &amp; Subbab • Rinci CP BSKAP (AI) • Scan AI Studio • Mengaji • Tahfidz • Siap LibreOffice (.doc)</small>
     </div>
     <div class="topbar-actions">
       <a href="portal-tutor.html" class="btn btn-white">← Portal Tutor</a>
@@ -233,6 +233,7 @@
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
             <button type="button" onclick="generateRpmKomplit()" class="btn btn-green">⚡ Generate RPM &amp; LKPD Komplit</button>
+            <button type="button" id="btnRinciCpAi" onclick="rinciCpBskapDenganAi()" class="btn btn-purple">✨ Rinci CP BSKAP (AI)</button>
             <button type="button" onclick="bukaModalEditRpm()" class="btn btn-amber">✏️ Modifikasi / Edit Isi RPM &amp; LKPD</button>
             <button type="button" onclick="simpanDraftRpmLengkap()" class="btn btn-dark">💾 Simpan Draft ke Database</button>
             <button type="button" id="btnUnduhRpmDoc" onclick="downloadDoc('previewRppPdf', 'RPM_LKPD_' + document.getElementById('pdfMapel').value, this)" class="btn btn-blue">📄 Unduh (.doc)</button>
@@ -385,7 +386,7 @@
     };
 
     let currentPdfDoc = null;
-    let strukturPdfTerekstrak = []; // Menyimpan hierarki Bab + Subbab asli
+    let strukturPdfTerekstrak = [];
     let daftarBab = [];
     let modulRpmList = [];
     let currentRpmId = "RPM-" + Date.now().toString().slice(-6);
@@ -608,7 +609,6 @@
         const raw = bersihkanJudulBaris(lines[i]);
         if (raw.length < 4 || SKIP_JUDUL_REGEX.test(raw)) continue;
 
-        // 1. Deteksi BAB / UNIT / TEMA / PELAJARAN / WAHDAH
         const mBab = raw.match(/^(?:BAB|Bab|UNIT|Unit|TEMA|Tema|PELAJARAN|Pelajaran|الوحدة)\s+([0-9]+|[IVX]+|الأولى|الثانية|الثالثة|الرابعة|الخامسة)\s*[:.\-–]?\s*(.*)$/i);
         if (mBab) {
           const nomor = mBab[1].toUpperCase();
@@ -631,7 +631,6 @@
           continue;
         }
 
-        // 2. Deteksi SUBBAB di dalam Bab aktif
         if (currentBab) {
           let subJudul = "";
           const mTopik = raw.match(/^(?:Topik|TOPIK|Subbab|SUBBAB|Sub\s*Bab|Bagian|Pembelajaran|Kegiatan|Materi|الدرس)\s+([A-Z0-9]+|الأول|الثاني|الثالث|الرابع)\s*[:.\-–]?\s*(.+)$/i);
@@ -1003,6 +1002,84 @@
       if (!daftarBab.length) tambahBabManual();
       modulRpmList = daftarBab.map(b => buatObjekRpmKomplit(b));
       renderPreviewRpmKomplit();
+    }
+
+    async function rinciCpBskapDenganAi() {
+      if (!modulRpmList.length) {
+        alert("Klik '⚡ Generate RPM & LKPD Komplit' terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btnRinciCpAi");
+      const st = document.getElementById("statusPdf");
+      const oldLabel = btn.textContent;
+      btn.disabled = true;
+
+      const mapel = document.getElementById("pdfMapel").value.trim();
+      const kelas = document.getElementById("pdfKelas").value.trim();
+      const cpSumber = document.getElementById("pdfCpAcuan").value.trim();
+
+      const batchSize = 8;
+      let totalSukses = 0;
+
+      try {
+        for (let start = 0; start < modulRpmList.length; start += batchSize) {
+          const end = Math.min(modulRpmList.length, start + batchSize);
+          btn.textContent = `⏳ Merinci CP ${start + 1}–${end} / ${modulRpmList.length}...`;
+          if (st) {
+            st.style.color = "#5b21b6";
+            st.textContent = `⏳ AI sedang merinci CP BSKAP untuk modul ${start + 1}–${end} dari ${modulRpmList.length}...`;
+          }
+
+          const batchItems = [];
+          for (let i = start; i < end; i++) {
+            batchItems.push({
+              index: i,
+              judul: modulRpmList[i].judulModul,
+              idePokok: modulRpmList[i].cpFokus || modulRpmList[i].bermakna
+            });
+          }
+
+          const res = await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({
+              action: "rinci_cp_bskap_gemini",
+              mapel,
+              kelas,
+              cpSumber,
+              items: batchItems
+            })
+          });
+          const json = await res.json();
+          if (!json.success) {
+            alert("⚠️ " + (json.message || "Gagal merinci CP BSKAP."));
+            break;
+          }
+
+          (json.data || []).forEach(it => {
+            const idx = Number(it.index);
+            if (!isNaN(idx) && modulRpmList[idx]) {
+              if (it.cpElemen) modulRpmList[idx].cpElemen = it.cpElemen;
+              if (it.cpRumusan) modulRpmList[idx].cpRumusan = it.cpRumusan;
+              if (it.cpFokus) modulRpmList[idx].cpFokus = it.cpFokus;
+              totalSukses++;
+            }
+          });
+
+          renderPreviewRpmKomplit();
+        }
+
+        if (st && totalSukses > 0) {
+          st.style.color = "#065f46";
+          st.textContent = `✅ CP BSKAP berhasil dirinci otomatis oleh AI untuk ${totalSukses} Bab/Subbab!`;
+        }
+      } catch (err) {
+        alert("❌ Error jaringan: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = oldLabel;
+      }
     }
 
     function renderPreviewRpmKomplit() {
