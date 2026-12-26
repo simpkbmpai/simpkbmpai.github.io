@@ -532,6 +532,17 @@
             <button type="button" onclick="bukaModalSupervisiTna()" class="btn-action indigo">Buka Supervisi & Matriks →</button>
           </div>
         </div>
+<!-- BACKUP DB & BRANKAS KODE.GS (KHUSUS YAYASAN) -->
+<div class="tutor-card" id="cardBackupDb" style="border: 2px solid #0a5c48; background: #eef8f4; display: none;">
+  <div>
+    <div class="tutor-card-icon" style="background:#d1fae5; color:#0a5c48;">🛡️</div>
+    <h3>Backup DB &amp; Brankas Kode.gs</h3>
+    <p>Pantau jadwal backup bulanan otomatis (Tgl 1), buat snapshot DB (GSheet / .ODS / .JSON), dan arsipkan backend <code>Kode.gs</code>.</p>
+  </div>
+  <div class="card-actions">
+    <a href="backup-db.html" class="btn-action" style="background:#0a5c48;">Buka Panel Backup →</a>
+  </div>
+</div>
 
         <div class="tutor-card" id="cardAbsenGps" style="border: 2px solid #f59e0b; background: #fffbeb;">
           <div>
@@ -1438,6 +1449,17 @@
       document.getElementById("cardProfilUtuh").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardSupervisiTna").style.display = hak.pejabat ? "flex" : "none";
       document.getElementById("cardDirektoriJabatan").style.display = hak.direktori ? "flex" : "none";
+      // Backup DB & Brankas Kode.gs (khusus tampilan Yayasan)
+const elCardBackup = document.getElementById("cardBackupDb");
+if (elCardBackup) {
+  const infoRoleBackup = [
+    activeTutor.role,
+    activeTutor.role_tambahan,
+    activeTutor.jabatan
+  ].filter(Boolean).join(" ").toLowerCase();
+  elCardBackup.style.display = infoRoleBackup.includes("yayasan") ? "flex" : "none";
+}
+
     }
 
     function terapkanFilterTampilanUnit(mode) { if (mode === "ALL") { terapkanHakAksesPortal(); return; } const isPaud = (mode === "DAYCARE_PAUD"); document.getElementById("cardRppHariIni").style.display = isPaud ? "flex" : "none"; document.getElementById("cardBukuPenghubung").style.display = isPaud ? "flex" : "none"; document.getElementById("cardScanMapel").style.display = !isPaud ? "flex" : "none"; }
