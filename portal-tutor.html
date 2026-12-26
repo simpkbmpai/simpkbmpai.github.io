@@ -232,7 +232,6 @@
       </div>
 
       <div class="dashboard-grid">
-        <!-- Seluruh kartu dashboard tetap dipertahankan -->
         <div class="tutor-card" id="cardRppHariIni" style="border: 2px solid #9f1239; background: #fff1f2; display: none;">
           <div>
             <div class="tutor-card-icon" style="background:#ffe4e6; color:#9f1239;">🩺</div>
@@ -578,7 +577,6 @@
     </div>
   </div>
 
-  <!-- Seluruh modal lain tetap dipertahankan -->
   <div id="modalRppHariIni" class="modal-overlay">
     <div class="modal-box" style="max-width:960px;">
       <button class="modal-close" onclick="tutupModal('modalRppHariIni')">✕</button>
@@ -1494,9 +1492,105 @@
     async function loadMonitoringData(bulanKey) { const res = await fetch(`${API_URL}?action=get_monitoring_wali&bulanKey=${encodeURIComponent(bulanKey)}`); const json = await res.json(); if (json.success) document.getElementById("monitoringTableBody").innerHTML = (json.data || []).map(s => `<tr><td>${s.nama}</td><td>${s.sudahTtd ? "✅" : "⚠️"}</td><td>-</td></tr>`).join(""); }
     async function loadResponOrtuTutor() { const res = await fetch(`${API_URL}?action=get_respon_ortu`); const json = await res.json(); document.getElementById("listResponOrtuTutor").innerHTML = (json.data || []).map(m => `<div><b>${m.namaSantri}:</b> ${m.pesanOrtu}</div>`).join(""); }
 
+    // ================= ENGINE PANTAUAN CCTV =================
     let hlsCctvInstance = null;
-    async function bukaModalCCTV() { document.getElementById("modalCctv").style.display = "flex"; hentikanStreamCctv(); }
-    function hentikanStreamCctv() { const video = document.getElementById("videoPlayerCctv"); if (hlsCctvInstance) { hlsCctvInstance.destroy(); hlsCctvInstance = null; } if (video) { video.pause(); video.removeAttribute("src"); video.load(); } }
+
+    async function bukaModalCCTV() {
+      document.getElementById("modalCctv").style.display = "flex";
+      hentikanStreamCctv();
+
+      const alertBox = document.getElementById("cctvStatusAlert");
+      const btnContainer = document.getElementById("cctvRoomButtons");
+      const videoContainer = document.getElementById("cctvVideoContainer");
+
+      videoContainer.style.display = "none";
+      btnContainer.innerHTML = "";
+      alertBox.style.display = "block";
+      alertBox.style.background = "#e0f2fe";
+      alertBox.style.color = "#0369a1";
+      alertBox.style.border = "1px solid #bae6fd";
+      alertBox.innerHTML = "⏳ Menghubungkan ke kamera CCTV...";
+
+      const hak = activeTutor ? hitungGabunganHakAkses(activeTutor) : {};
+      const unitTutor = (activeTutor && (activeTutor.unit_penempatan || activeTutor.unit)) || "all";
+      const isTopPimpinan = Boolean(hak.switcher || hak.yayasanOut);
+
+      try {
+        const res = await fetch(`${API_URL}?action=get_cctv_list&role=${isTopPimpinan ? "yayasan" : "tutor"}&jenjang=${encodeURIComponent(isTopPimpinan ? "all" : unitTutor)}`);
+        const json = await res.json();
+        const daftarKamera = json.data || [];
+
+        if (!json.success || daftarKamera.length === 0) {
+          alertBox.style.background = "#fef3c7";
+          alertBox.style.color = "#92400e";
+          alertBox.style.border = "1px solid #fde68a";
+          alertBox.innerHTML = json.pesanJadwal
+            ? `<b>⏰ Di Luar Jam Tayang:</b> ${json.pesanJadwal}<br><small>(Waktu server: ${json.waktuServer})</small>`
+            : "Belum ada kamera aktif yang tersedia untuk unit Anda.";
+          return;
+        }
+
+        alertBox.style.display = "none";
+        videoContainer.style.display = "block";
+
+        daftarKamera.forEach((cam, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn-cam-pill" + (idx === 0 ? " active" : "");
+          btn.textContent = `📹 ${cam.namaRuangan}`;
+          btn.onclick = () => {
+            document.querySelectorAll(".btn-cam-pill").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            putarStreamCctv(cam.urlStream, cam.namaRuangan);
+          };
+          btnContainer.appendChild(btn);
+        });
+
+        putarStreamCctv(daftarKamera[0].urlStream, daftarKamera[0].namaRuangan);
+      } catch (err) {
+        alertBox.style.background = "#fee2e2";
+        alertBox.style.color = "#b91c1c";
+        alertBox.style.border = "1px solid #fecaca";
+        alertBox.innerHTML = "❌ Gagal memuat daftar CCTV: " + err.message;
+      }
+    }
+
+    function putarStreamCctv(urlM3u8, label) {
+      const video = document.getElementById("videoPlayerCctv");
+      document.getElementById("cctvRoomCaption").textContent = `● LIVE • ${label}`;
+
+      if (hlsCctvInstance) {
+        hlsCctvInstance.destroy();
+        hlsCctvInstance = null;
+      }
+
+      if (Hls.isSupported()) {
+        hlsCctvInstance = new Hls({ lowLatencyMode: true });
+        hlsCctvInstance.loadSource(urlM3u8);
+        hlsCctvInstance.attachMedia(video);
+        hlsCctvInstance.on(Hls.Events.MANIFEST_PARSED, function () {
+          video.play().catch(() => {});
+        });
+      } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = urlM3u8;
+        video.addEventListener("loadedmetadata", function () {
+          video.play().catch(() => {});
+        });
+      }
+    }
+
+    function hentikanStreamCctv() {
+      const video = document.getElementById("videoPlayerCctv");
+      if (hlsCctvInstance) {
+        hlsCctvInstance.destroy();
+        hlsCctvInstance = null;
+      }
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
+      }
+    }
 
     async function bukaModalAbsenStatus() { document.getElementById("modalAbsenStatus").style.display = "flex"; document.getElementById("absenStatusTanggal").valueAsDate = new Date(); const list = await pastikanSantriTermuat(); document.getElementById("absenStatusSantri").innerHTML = list.map(s => `<option value="${s.nis}">${s.nama}</option>`).join(""); }
     document.getElementById("formAbsenStatus").addEventListener("submit", async function(e) { e.preventDefault(); const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify({ action: "simpan_absensi_status", nis: document.getElementById("absenStatusSantri").value, tanggal: document.getElementById("absenStatusTanggal").value, status: document.getElementById("absenStatusPilihan").value, keterangan: document.getElementById("absenStatusKet").value.trim(), tutor: activeTutor ? activeTutor.nama : "Tutor" }) }); const json = await res.json(); if (json.success) { alert("✅ " + json.message); tutupModal("modalAbsenStatus"); } });
