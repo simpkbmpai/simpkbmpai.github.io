@@ -259,23 +259,35 @@
       size: A4 portrait;
       margin: 8mm;
     }
-    @media print {
-      body { background: #fff !important; }
+       @media print {
+      html, body {
+        background: #fff !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       .no-print { display: none !important; }
       .cards-wrapper {
-        margin: 0;
-        padding: 0;
-        max-width: 100%;
-        gap: 6mm;
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
       }
       .card-pair {
-        gap: 8mm;
-        flex-wrap: nowrap;
-        width: 100%;
-        justify-content: center;
-        margin-bottom: 4mm;
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: center !important;
+        gap: 8mm !important;
+        width: 100% !important;
+        margin: 0 auto 6mm auto !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
-      .id-card {
+
+    .id-card {
         width: 54mm;
         height: 85.6mm;
         border-radius: 10px;
@@ -504,7 +516,7 @@
         });
       });
 
-      setTimeout(() => { window.print(); }, 500);
+      setTimeout(() => { window.print(); }, 1500);
     }
 
     const savedSiswa = localStorage.getItem("siswaAuth");
