@@ -113,7 +113,7 @@
       <div class="panel">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
           <h3 style="margin:0;">1️⃣ Status Database &amp; Jadwal Backup Bulanan</h3>
-          <button type="button" onclick="muatStatusBackup()" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:6px 12px; font-size:12px;">🔄 Segarkan Status</button>
+          <button type="button" id="btnSegarkanStatus" onclick="muatStatusBackup(true)" class="btn btn-white" style="border:1.5px solid #cbd5e1; padding:6px 12px; font-size:12px;">🔄 Segarkan Status</button>
         </div>
 
         <div class="grid-4">
@@ -276,6 +276,7 @@
     let pinAktif = "";
     let namaFileKodeAsli = "Kode.gs";
     let modalKodeFileName = "Kode_gs_backup.gs";
+    let timerResetSegarkan = null;
 
     function esc(s) {
       return String(s == null ? "" : s)
@@ -343,6 +344,15 @@
     }
 
     function keluarSesiBackup() {
+      if (timerResetSegarkan) {
+        clearTimeout(timerResetSegarkan);
+        timerResetSegarkan = null;
+      }
+      const btnSeg = document.getElementById("btnSegarkanStatus");
+      if (btnSeg) {
+        btnSeg.disabled = false;
+        btnSeg.textContent = "🔄 Segarkan Status";
+      }
       pinAktif = "";
       try { sessionStorage.removeItem(PIN_SESSION_KEY); } catch (e) {}
       document.getElementById("inPinAdmin").value = "";
@@ -352,7 +362,21 @@
       document.getElementById("bannerStatus").style.display = "none";
     }
 
-    async function muatStatusBackup() {
+    async function muatStatusBackup(dariTombol) {
+      const btn = document.getElementById("btnSegarkanStatus");
+      const labelAsli = "🔄 Segarkan Status";
+      let suksesSegarkan = false;
+
+      if (timerResetSegarkan) {
+        clearTimeout(timerResetSegarkan);
+        timerResetSegarkan = null;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "⏳ Menyegarkan...";
+      }
+
       try {
         const json = await callBackupApi("backup_cek_status");
         if (!json.success) {
@@ -361,8 +385,26 @@
           return;
         }
         renderStatusBackup(json.data);
+        suksesSegarkan = true;
+        if (dariTombol) {
+          const waktu = (json.data && json.data.waktuServer) ? json.data.waktuServer : "baru saja";
+          tampilkanBanner("✅ Status berhasil disegarkan (" + waktu + ").", "ok");
+        }
       } catch (err) {
         tampilkanBanner("Error koneksi: " + err.message, "err");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          if (dariTombol && suksesSegarkan) {
+            btn.textContent = "✅ Status Terbaru";
+            timerResetSegarkan = setTimeout(() => {
+              btn.textContent = labelAsli;
+              timerResetSegarkan = null;
+            }, 1800);
+          } else {
+            btn.textContent = labelAsli;
+          }
+        }
       }
     }
 
@@ -481,6 +523,16 @@
         ? "Aktifkan backup otomatis setiap tanggal 1 pukul 01.00–02.00 WIB?"
         : "Nonaktifkan jadwal backup otomatis bulanan?";
       if (!confirm(konf)) return;
+
+      const btnAktif = document.getElementById("btnAktifTrigger");
+      const btnMati = document.getElementById("btnMatiTrigger");
+      const btnTarget = aktif ? btnAktif : btnMati;
+      const oldText = btnTarget ? btnTarget.textContent : "";
+
+      if (btnAktif) btnAktif.disabled = true;
+      if (btnMati) btnMati.disabled = true;
+      if (btnTarget) btnTarget.textContent = aktif ? "⏳ Mengaktifkan..." : "⏳ Menonaktifkan...";
+
       try {
         const action = aktif ? "backup_pasang_trigger_bulanan" : "backup_hapus_trigger_bulanan";
         const json = await callBackupApi(action);
@@ -488,6 +540,10 @@
         await muatStatusBackup();
       } catch (err) {
         tampilkanBanner("Error mengatur trigger: " + err.message, "err");
+      } finally {
+        if (btnTarget) btnTarget.textContent = oldText;
+        if (btnAktif) btnAktif.disabled = false;
+        if (btnMati) btnMati.disabled = false;
       }
     }
 
