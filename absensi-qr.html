@@ -98,6 +98,26 @@
     }
     .result-success { background: #ecfdf5; color: #065f46; border: 1.5px solid #a7f3d0; }
     .result-error { background: #fef2f2; color: #991b1b; border: 1.5px solid #fecaca; }
+
+    /* MODAL LOKASI TUGAS LUAR */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.65); z-index: 999;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto;
+      border-radius: 20px; padding: 20px; text-align: left; position: relative;
+    }
+    .modal-close {
+      position: absolute; right: 14px; top: 14px; background: #fee2e2; color: #b91c1c;
+      border: 0; width: 30px; height: 30px; border-radius: 50%; font-weight: 900; cursor: pointer;
+    }
+    .modal-box label { display: block; font-size: 12px; font-weight: 800; color: var(--green-dark); margin: 8px 0 3px; }
+    .modal-box input { width: 100%; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 13px; }
+    .lokasi-item {
+      background: #f8fcfa; border: 1px solid var(--line); border-radius: 12px; padding: 10px;
+      margin-top: 8px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
   </style>
 </head>
 <body>
@@ -111,7 +131,7 @@
     <div class="card">
       <img src="logo-pkbm.png" alt="Logo" style="width:58px;height:58px;object-fit:contain;margin-bottom:6px;">
       <h1>Absensi Digital QR Code</h1>
-      <p>Presensi Kehadiran & Kepulangan (Gedung G2 & I5)</p>
+      <p>Presensi Kehadiran & Kepulangan (Gedung G2, I5 & Lokasi Tugas Luar)</p>
 
       <div class="badge-user" id="userBadge">Memuat Data User...</div>
 
@@ -135,21 +155,83 @@
 
       <button id="btnRefreshGps" class="btn-action" style="margin-top:6px;" type="button">🔄 Perbarui Posisi GPS Saya</button>
 
+      <button id="btnBukaLokasiDinas" onclick="bukaModalLokasiDinas()" class="btn-action"
+        style="margin-top:8px; background:#1d4ed8; display:none;" type="button">
+        📍 Kelola Koordinat Tugas Luar / Luar Kota
+      </button>
+
       <div id="resultBox" class="result-box"></div>
+    </div>
+  </div>
+
+  <!-- MODAL KELOLA LOKASI TUGAS LUAR / LUAR KOTA -->
+  <div id="modalLokasiDinas" class="modal-overlay">
+    <div class="modal-box">
+      <button type="button" class="modal-close" onclick="tutupModalLokasiDinas()">✕</button>
+      <h3 style="margin:0 0 4px; color:var(--green-dark);">📍 Koordinat Tugas Luar Sekolah / Luar Kota</h3>
+      <p style="margin:0 0 10px; font-size:12px; color:var(--muted);">
+        Masukkan titik Latitude &amp; Longitude lokasi penugasan. Radius standar otomatis <b>100 meter</b>.
+      </p>
+
+      <form id="formLokasiDinas">
+        <label>Nama Lokasi / Kegiatan Tugas</label>
+        <input type="text" id="lokNama" placeholder="Contoh: Rapat Dinas di Hotel Santika Surabaya" required>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label>Latitude</label>
+            <input type="number" step="any" id="lokLat" placeholder="-7.257472" required>
+          </div>
+          <div>
+            <label>Longitude</label>
+            <input type="number" step="any" id="lokLng" placeholder="112.752090" required>
+          </div>
+        </div>
+
+        <button type="button" onclick="ambilGpsSaatIniKeForm()" class="btn-action"
+          style="margin-top:8px; background:#0f766e; padding:8px; font-size:12px;">
+          📡 Ambil Koordinat GPS Posisi Saya Sekarang
+        </button>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+          <div>
+            <label>Radius (Meter)</label>
+            <input type="number" id="lokRadius" value="100" min="20" max="1000" required>
+          </div>
+          <div>
+            <label>Tgl Mulai</label>
+            <input type="date" id="lokMulai">
+          </div>
+          <div>
+            <label>Tgl Selesai</label>
+            <input type="date" id="lokSelesai">
+          </div>
+        </div>
+
+        <label>Berlaku Untuk NIP (Kosongkan / ALL = Semua Tutor)</label>
+        <input type="text" id="lokTargetNip" value="ALL" placeholder="ALL atau tutor01, tutor02">
+
+        <button type="submit" id="btnSimpanLokasiDinas" class="btn-action" style="margin-top:12px;">
+          💾 Simpan Lokasi Tugas
+        </button>
+      </form>
+
+      <hr style="margin:14px 0; border:0; border-top:1px solid var(--line);">
+      <b style="font-size:12.5px; color:var(--green-dark);">Daftar Lokasi Tugas Luar Tersimpan:</b>
+      <div id="listLokasiDinasBox" style="margin-top:6px;">Memuat...</div>
     </div>
   </div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzS-yWhEgo1N76pIwPOvonXIyqHCQiOp6v36jjOn4otbE7KpQPIIg84kaIsbM87Wrkh/exec";
 
-    // TITIK KOORDINAT RESMI KEDUA GEDUNG PKBM
-    const LOCATIONS = [
-      { name: "Gedung G2 (Daycare, PAUD & Kantor)", lat: -7.3841099, lng: 112.718273 },
-      { name: "Gedung I5 (Paket A Kesetaraan)", lat: -7.3869413, lng: 112.717721 }
+    // RADIUS STANDAR 100 METER + 2 TITIK GEDUNG UTAMA TETAP UTUH
+    const DEFAULT_RADIUS_METER = 100;
+    const BASE_LOCATIONS = [
+      { name: "Gedung G2 (Daycare, PAUD & Kantor)", lat: -7.3841099, lng: 112.718273, radius: 100 },
+      { name: "Gedung I5 (Paket A Kesetaraan)", lat: -7.3869413, lng: 112.717721, radius: 100 }
     ];
-
-    // Toleransi radius disesuaikan ke 120 meter
-    const MAX_ALLOWED_DISTANCE_METERS = 120;
+    let LOCATIONS = [...BASE_LOCATIONS];
 
     // Jam Realtime
     setInterval(() => {
@@ -204,6 +286,28 @@
       btnMasuk.className = "type-btn";
     });
 
+    // TAMPILKAN TOMBOL KELOLA LOKASI TUGAS LUAR UNTUK PIMPINAN/ADMIN
+    const roleLower = String(user.role || "").toLowerCase();
+    const bolehAturLokasi = role === "tutor" && (
+      roleLower.includes("yayasan") || roleLower.includes("admin") ||
+      roleLower.includes("kepala pkbm") || roleLower.includes("kurikulum")
+    );
+    if (bolehAturLokasi) {
+      document.getElementById("btnBukaLokasiDinas").style.display = "block";
+    }
+
+    // MUAT LOKASI TUGAS DINAS AKTIF DARI GOOGLE SHEETS (db_lokasi_tugas)
+    async function muatLokasiDinasAktif() {
+      LOCATIONS = [...BASE_LOCATIONS];
+      try {
+        const res = await fetch(`${API_URL}?action=get_lokasi_tugas_dinas&nip=${encodeURIComponent(idUser)}`);
+        const json = await res.json();
+        if (json.success && Array.isArray(json.data)) {
+          json.data.forEach(item => LOCATIONS.push(item));
+        }
+      } catch (e) {}
+    }
+
     // RUMUS HAVERSINE JARAK GPS
     function getDistanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371e3;
@@ -229,10 +333,10 @@
     const resultBox = document.getElementById("resultBox");
     const btnRefreshGps = document.getElementById("btnRefreshGps");
 
-    // VALIDASI POSISI GPS
-    function checkUserLocation() {
+    // VALIDASI POSISI GPS (TERMASUK LOKASI TUGAS LUAR)
+    async function checkUserLocation() {
       gpsStatusBox.className = "gps-status-box";
-      gpsStatusBox.innerHTML = "<b>📡 Mengukur Titik GPS Akurat...</b><div>Pastikan GPS perangkat aktif dan sinyal stabil.</div>";
+      gpsStatusBox.innerHTML = "<b>📡 Mengukur Titik GPS & Memuat Lokasi Tugas...</b><div>Pastikan GPS perangkat aktif dan sinyal stabil.</div>";
       scannerContainer.style.display = "none";
       if (html5QrCode && isScanning) {
         html5QrCode.stop().then(() => { isScanning = false; }).catch(() => {});
@@ -243,6 +347,8 @@
         gpsStatusBox.innerHTML = "❌ Browser/Perangkat Anda tidak mendukung sensor GPS Geolocation.";
         return;
       }
+
+      await muatLokasiDinasAktif();
 
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -264,14 +370,15 @@
           nearestLocation = bestGedung;
           nearestDistance = minDistance;
 
-          const effectiveTolerance = Math.max(MAX_ALLOWED_DISTANCE_METERS, isMobile ? MAX_ALLOWED_DISTANCE_METERS : accuracy);
+          const baseRadius = (nearestLocation && nearestLocation.radius) ? Number(nearestLocation.radius) : DEFAULT_RADIUS_METER;
+          const effectiveTolerance = Math.max(baseRadius, isMobile ? baseRadius : accuracy);
 
           if (nearestDistance <= effectiveTolerance) {
             gpsStatusBox.className = "gps-status-box in-range";
             gpsStatusBox.innerHTML = `
-              <b>✅ Lokasi Terverifikasi di Area Sekolah!</b>
+              <b>✅ Lokasi Terverifikasi!</b>
               <div>• Lokasi: <b>${nearestLocation.name}</b></div>
-              <div>• Jarak: <b>${nearestDistance} Meter</b> (Perangkat: ${deviceType})</div>
+              <div>• Jarak: <b>${nearestDistance} Meter</b> dari batas ${baseRadius}m (Perangkat: ${deviceType})</div>
             `;
             scannerContainer.style.display = "block";
             startQRScanner();
@@ -280,7 +387,7 @@
             gpsStatusBox.innerHTML = `
               <b>❌ Akses Absensi Terkunci (Di Luar Jangkauan)!</b>
               <div>Anda berjarak <b>${nearestDistance} Meter</b> dari titik terdekat (<b>${nearestLocation.name}</b>).</div>
-              <div style="margin-top:4px; font-size:12px;">Maksimal jarak yang diizinkan adalah ${MAX_ALLOWED_DISTANCE_METERS} meter. Silakan mendekat ke area kelas/gedung sekolah.</div>
+              <div style="margin-top:4px; font-size:12px;">Maksimal jarak yang diizinkan adalah ${baseRadius} meter. Silakan mendekat ke lokasi atau minta Admin menambahkan koordinat tugas luar.</div>
             `;
           }
         },
@@ -306,7 +413,7 @@
         });
     }
 
-    // SAAT QR CODE TERDETEKSI (MENGIRIM DATA SESUAI KODE GOOGLE APPS SCRIPT)
+    // SAAT QR CODE TERDETEKSI
     let isSubmitting = false;
     async function onScanSuccess(decodedText) {
       if (isSubmitting) return;
@@ -321,20 +428,16 @@
       resultBox.innerHTML = `⏳ Mencatat Absensi <b>${tipeAbsen}</b> ke database...`;
 
       const qrValue = decodedText.trim();
-      
-      // NAMA AKSI DISESUAIKAN PERSIS DENGAN KODE SCRIPT PKBM
       const targetAction = (role === "tutor") ? "absen_mandiri_tutor" : "absensi_qr";
       
       const payload = {
         action: targetAction,
-        nip: idUser,                  // Format NIP/User sesuai Apps Script
-        nama: namaUser,               // Format Nama
-        tipeAbsen: tipeAbsen,         // Format Tipe Absen
-        lokasiGedung: nearestLocation ? nearestLocation.name : "Gedung PKBM", // Format Lokasi
-        jarakMeter: nearestDistance,  // Format Jarak
-        perangkat: deviceType,        // Format Perangkat
-        
-        // Data pendukung tambahan (jika santri yang scan)
+        nip: idUser,
+        nama: namaUser,
+        tipeAbsen: tipeAbsen,
+        lokasiGedung: nearestLocation ? nearestLocation.name : "Gedung PKBM",
+        jarakMeter: nearestDistance,
+        perangkat: deviceType,
         nis: idUser,
         role: role,
         kelas: role === "tutor" ? "Tutor" : `${jenjangUser} (${kelasUser})`,
@@ -343,8 +446,6 @@
 
       try {
         const requestUrl = `${API_URL}?action=${encodeURIComponent(targetAction)}`;
-        
-        // Google Apps Script membaca data JSON dari e.postData.contents
         const res = await fetch(requestUrl, {
           method: "POST",
           headers: { "Content-Type": "text/plain" },
@@ -375,6 +476,88 @@
           checkUserLocation(); 
         }, 3500);
       }
+    }
+
+    // ================= FUNGSI MODAL LOKASI TUGAS LUAR =================
+    function bukaModalLokasiDinas() {
+      document.getElementById("modalLokasiDinas").style.display = "flex";
+      muatDaftarLokasiDinasAdmin();
+    }
+    function tutupModalLokasiDinas() {
+      document.getElementById("modalLokasiDinas").style.display = "none";
+      checkUserLocation();
+    }
+
+    function ambilGpsSaatIniKeForm() {
+      if (!navigator.geolocation) return alert("GPS tidak didukung di perangkat ini.");
+      navigator.geolocation.getCurrentPosition(pos => {
+        document.getElementById("lokLat").value = pos.coords.latitude.toFixed(6);
+        document.getElementById("lokLng").value = pos.coords.longitude.toFixed(6);
+      }, err => alert("Gagal ambil GPS: " + err.message), { enableHighAccuracy: true });
+    }
+
+    async function muatDaftarLokasiDinasAdmin() {
+      const box = document.getElementById("listLokasiDinasBox");
+      box.innerHTML = "⏳ Memuat...";
+      const res = await fetch(`${API_URL}?action=get_lokasi_tugas_dinas&all=true`);
+      const json = await res.json();
+      const list = (json && json.data) || [];
+      box.innerHTML = list.length ? list.map(l => `
+        <div class="lokasi-item">
+          <div>
+            <b>${l.name}</b> (${l.radius}m)<br>
+            <span>${l.lat}, ${l.lng} • Target: ${l.targetNip}</span><br>
+            <small>${l.tglMulai || "-"} s.d. ${l.tglSelesai || "-"}</small>
+          </div>
+          <button type="button" onclick="hapusLokasiDinas('${l.idLokasi}')"
+            style="background:#fee2e2;color:#b91c1c;border:0;padding:5px 9px;border-radius:8px;font-weight:bold;cursor:pointer;">
+            Hapus
+          </button>
+        </div>
+      `).join("") : "<small style='color:#6b7280;'>Belum ada lokasi tugas luar kota.</small>";
+    }
+
+    document.getElementById("formLokasiDinas").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("btnSimpanLokasiDinas");
+      btn.disabled = true; btn.textContent = "⏳ Menyimpan...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            action: "simpan_lokasi_tugas_dinas",
+            namaLokasi: document.getElementById("lokNama").value.trim(),
+            lat: Number(document.getElementById("lokLat").value),
+            lng: Number(document.getElementById("lokLng").value),
+            radius: Number(document.getElementById("lokRadius").value || 100),
+            tglMulai: document.getElementById("lokMulai").value,
+            tglSelesai: document.getElementById("lokSelesai").value,
+            targetNip: document.getElementById("lokTargetNip").value.trim() || "ALL",
+            dibuatOleh: namaUser
+          })
+        });
+        const json = await res.json();
+        alert(json.message);
+        if (json.success) {
+          e.target.reset();
+          document.getElementById("lokRadius").value = 100;
+          document.getElementById("lokTargetNip").value = "ALL";
+          muatDaftarLokasiDinasAdmin();
+        }
+      } finally {
+        btn.disabled = false; btn.textContent = "💾 Simpan Lokasi Tugas";
+      }
+    });
+
+    async function hapusLokasiDinas(idLokasi) {
+      if (!confirm("Hapus lokasi tugas luar ini?")) return;
+      await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({ action: "hapus_lokasi_tugas_dinas", idLokasi })
+      });
+      muatDaftarLokasiDinasAdmin();
     }
 
     btnRefreshGps.addEventListener("click", checkUserLocation);
