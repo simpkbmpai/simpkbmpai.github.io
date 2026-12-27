@@ -288,10 +288,10 @@
 
     // TAMPILKAN TOMBOL KELOLA LOKASI TUGAS LUAR UNTUK PIMPINAN/ADMIN
     const roleLower = String(user.role || "").toLowerCase();
-    const bolehAturLokasi = role === "tutor" && (
-      roleLower.includes("yayasan") || roleLower.includes("admin") ||
-      roleLower.includes("kepala pkbm") || roleLower.includes("kurikulum")
+       const bolehAturLokasi = role === "tutor" && (
+      roleLower.includes("yayasan") || roleLower.includes("kepala pkbm")
     );
+
     if (bolehAturLokasi) {
       document.getElementById("btnBukaLokasiDinas").style.display = "block";
     }
